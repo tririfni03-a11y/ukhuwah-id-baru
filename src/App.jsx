@@ -251,8 +251,6 @@ const handleAuth = async () => {
       </div>
     );
   }
-
-  
   
 if (session) {
   const participantName =
