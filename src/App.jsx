@@ -301,25 +301,33 @@ export default function App() {
   </div>
 
   {/* TIGA NILAI UTAMA */}
-  <div className="creator-values">
-    <div className="creator-value">
-      <span>♡</span>
-      <h4>Peduli</h4>
-      <p>Peka terhadap perasaan dan keadaan sesama.</p>
-    </div>
-
-    <div className="creator-value">
-      <span>✧</span>
-      <h4>Menghargai</h4>
-      <p>Menghormati setiap perbedaan dan keberagaman.</p>
-    </div>
-
-    <div className="creator-value">
-      <span>✦</span>
-      <h4>Melindungi</h4>
-      <p>Bersama mencegah bullying dan membangun kepedulian.</p>
-    </div>
+  
+<div className="creator-values">
+  <div className="creator-value">
+    <span>♡</span>
+    <h4>Peduli</h4>
+    <p>Peka terhadap perasaan dan keadaan sesama.</p>
   </div>
+
+  <div className="creator-value">
+    <span>✧</span>
+    <h4>Menghargai</h4>
+    <p>Menerima perbedaan dan menghargai pendapat orang lain.</p>
+  </div>
+
+  <div className="creator-value">
+    <span>✦</span>
+    <h4>Melindungi</h4>
+    <p>Bersama mencegah bullying dan menjaga sesama.</p>
+  </div>
+
+  <div className="creator-value">
+    <span>❖</span>
+    <h4>Menghormati</h4>
+    <p>Menjaga sikap dan memperlakukan setiap orang dengan baik.</p>
+  </div>
+</div>
+
 
   {/* KOLOM HARAPAN */}
   <div className="creator-hope">
