@@ -488,3 +488,15 @@ footer {
     padding: 30px 24px;
   }
 }
+
+/* ===== BACKGROUND FOTO ANTI-BULLYING ===== */
+.hero {
+  background:
+    linear-gradient(
+      rgba(39, 68, 53, 0.48),
+      rgba(39, 68, 53, 0.55)
+    ),
+    url("https://raw.githubusercontent.com/tririfni03-a11y/ukhuwah-id-baru/main/bullying-campus.jpg.jpeg")
+    center center / cover no-repeat;
+}
+
