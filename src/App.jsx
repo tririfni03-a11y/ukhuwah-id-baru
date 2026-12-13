@@ -2,8 +2,74 @@ import React, { useState } from 'react';
 import { supabase } from './supabase';
 import './style.css';
 export default function App() {
-  const [mode, setMode] = useState('login');
-  const [showLogin, setShowLogin] = useState(false);
+  
+const [mode, setMode] = useState('login');
+const [showLogin, setShowLogin] = useState(false);
+
+const [fullName, setFullName] = useState('');
+const [nim, setNim] = useState('');
+const [angkatan, setAngkatan] = useState('');
+const [institution, setInstitution] = useState('');
+const [studyProgram, setStudyProgram] = useState('');
+const [email, setEmail] = useState('');
+const [password, setPassword] = useState('');
+const [authMessage, setAuthMessage] = useState('');
+const [loading, setLoading] = useState(false);
+
+const handleAuth = async () => {
+  setAuthMessage('');
+
+  if (!email || !password) {
+    setAuthMessage('Email dan password wajib diisi.');
+    return;
+  }
+
+  setLoading(true);
+
+  try {
+    if (mode === 'register') {
+      if (!fullName || !nim || !angkatan || !institution || !studyProgram) {
+        setAuthMessage('Semua data pendaftaran wajib diisi.');
+        setLoading(false);
+        return;
+      }
+
+      const { error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+          data: {
+            full_name: fullName,
+            nim,
+            angkatan,
+            institution,
+            study_program: studyProgram
+          }
+        }
+      });
+
+      if (error) throw error;
+
+      setAuthMessage(
+        'Pendaftaran berhasil. Silakan periksa email untuk konfirmasi akun jika diminta.'
+      );
+    } else {
+      const { error } = await supabase.auth.signInWithPassword({
+        email,
+        password
+      });
+
+      if (error) throw error;
+
+      setAuthMessage('Login berhasil!');
+      window.location.reload();
+    }
+  } catch (error) {
+    setAuthMessage(error.message || 'Terjadi kesalahan.');
+  } finally {
+    setLoading(false);
+  }
+};
 
   const openLogin = () => {
     setMode('login');
@@ -191,50 +257,98 @@ export default function App() {
                 : 'Bergabunglah dalam ruang kebersamaan UKHUWAH.ID.'}
             </p>
 
-            {mode === 'register' && (
-              <>
-                <label>
-                  Nama lengkap
-                  <input
-                    type="text"
-                    placeholder="Masukkan nama lengkap"
-                  />
-                </label>
+            
+{mode === 'register' && (
+  <>
+    <label>
+      Nama lengkap
+      <input
+        type="text"
+        placeholder="Masukkan nama lengkap"
+        value={fullName}
+        onChange={(e) => setFullName(e.target.value)}
+      />
+    </label>
 
-                <label>
-                  Institusi
-                  <input
-                    type="text"
-                    placeholder="Nama institusi"
-                  />
-                </label>
+    <label>
+      NIM
+      <input
+        type="text"
+        placeholder="Masukkan NIM"
+        value={nim}
+        onChange={(e) => setNim(e.target.value)}
+      />
+    </label>
 
-                <label>
-                  Program studi
-                  <input
-                    type="text"
-                    placeholder="Nama program studi"
-                  />
-                </label>
-              </>
-            )}
+    <label>
+      Angkatan
+      <input
+        type="text"
+        placeholder="Contoh: 2024"
+        value={angkatan}
+        onChange={(e) => setAngkatan(e.target.value)}
+      />
+    </label>
 
-            <label>
-              Email
-              <input type="email" placeholder="nama@email.com" />
-            </label>
+    <label>
+      Institusi
+      <input
+        type="text"
+        placeholder="Nama institusi"
+        value={institution}
+        onChange={(e) => setInstitution(e.target.value)}
+      />
+    </label>
 
-            <label>
-              Password
-              <input
-                type="password"
-                placeholder="Masukkan password"
-              />
-            </label>
+    <label>
+      Program studi
+      <input
+        type="text"
+        placeholder="Nama program studi"
+        value={studyProgram}
+        onChange={(e) => setStudyProgram(e.target.value)}
+      />
+    </label>
+  </>
+)}
 
-            <button className="primary-button" type="button">
-              {mode === 'login' ? 'Masuk' : 'Daftar Akun'}
-            </button>
+<label>
+  Email
+  <input
+    type="email"
+    placeholder="nama@email.com"
+    value={email}
+    onChange={(e) => setEmail(e.target.value)}
+  />
+</label>
+
+<label>
+  Password
+  <input
+    type="password"
+    placeholder="Masukkan password"
+    value={password}
+    onChange={(e) => setPassword(e.target.value)}
+  />
+</label>
+
+{authMessage && (
+  <p className="auth-message">{authMessage}</p>
+)}
+
+<button
+  className="primary-button"
+  type="button"
+  onClick={handleAuth}
+  disabled={loading}
+>
+  {loading
+    ? 'Memproses...'
+    : mode === 'login'
+      ? 'Masuk'
+      : 'Daftar Akun'}
+</button>
+
 
             <p className="switch-mode">
               {mode === 'login'
