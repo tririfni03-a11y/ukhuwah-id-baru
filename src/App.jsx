@@ -745,11 +745,7 @@ if (session) {
                 </label>
               </>
             )}
-
-            <label>
-              Email
-              <input
-                
+           
 {mode === 'register' && (
   <label>
     Email
