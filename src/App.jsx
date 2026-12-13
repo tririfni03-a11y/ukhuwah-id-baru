@@ -55,113 +55,46 @@ export default function App() {
         </div>
       </section>
 
-      <section className="comic-section">
-        <div className="comic-heading">
-          <span className="eyebrow">CERITA DAN REFLEKSI</span>
-          <h2>Satu Candaan, Banyak Luka.</h2>
-          <p>
-            Pernahkah kita menganggap sesuatu sebagai candaan,
-            padahal justru menyakiti perasaan orang lain?
-          </p>
-        </div>
+      
+<section className="comic-section">
+  <div className="comic-heading">
+    <span className="eyebrow">CERITA DAN REFLEKSI</span>
+    <h2>Satu Candaan, Banyak Luka.</h2>
+    <p>
+      Pernahkah kita menganggap sesuatu sebagai candaan,
+      padahal justru menyakiti perasaan orang lain?
+    </p>
+  </div>
 
-        <div className="comic-grid">
-          <article className="comic-panel panel-one">
-            <div className="comic-number">01</div>
-            <div className="comic-scene scene-one">
-              <span className="scene-label">SEBUAH CELAAN</span>
-              <div className="scene-characters">
-                <span>🧑🏻</span>
-                <span>🧑🏻</span>
-                <span>👩🏻‍🦰</span>
-              </div>
-            </div>
-            <div className="comic-copy">
-              <h3>Hanya Bercanda?</h3>
-              <p>
-                Sekelompok mahasiswa mengejek penampilan
-                dan merendahkan temannya di lingkungan kampus.
-              </p>
-            </div>
-          </article>
+  <div className="comic-image-wrapper">
+    <img
+      src="/comic-bullying.jpeg"
+      alt="Komik edukasi pencegahan bullying di kampus"
+      className="comic-image"
+    />
+  </div>
 
-          <article className="comic-panel panel-two">
-            <div className="comic-number">02</div>
-            <div className="scene-two scene-placeholder">
-              <span className="scene-label">DIAM DALAM SEDIH</span>
-              <div className="scene-characters">
-                <span>👩🏻‍🦰</span>
-                <span className="thought">...</span>
-              </div>
-            </div>
-            <div className="comic-copy">
-              <h3>Luka yang Tak Terlihat</h3>
-              <p>
-                Korban merasa sedih, kehilangan rasa percaya diri,
-                dan mulai menjauh dari lingkungan pertemanannya.
-              </p>
-            </div>
-          </article>
+  <div className="comic-message">
+    <span className="eyebrow">PESAN UNTUK KITA</span>
+    <h3>
+      Jangan jadikan luka orang lain sebagai bahan candaan.
+    </h3>
+    <p>
+      Mulai dari diri sendiri, mari membangun lingkungan
+      yang peduli, saling menghargai, dan bebas dari bullying.
+    </p>
+  </div>
 
-          <article className="comic-panel panel-three">
-            <div className="comic-number">03</div>
-            <div className="scene-three scene-placeholder">
-              <span className="scene-label">BERANI PEDULI</span>
-              <div className="scene-characters">
-                <span>👩🏻</span>
-                <span>👩🏻‍🦰</span>
-              </div>
-            </div>
-            <div className="comic-copy">
-              <h3>Jangan Tinggalkan Sendiri</h3>
-              <p>
-                Seorang teman hadir, mendengarkan, memberi dukungan,
-                dan mengajak mencari bantuan.
-              </p>
-            </div>
-          </article>
-
-          <article className="comic-panel panel-four">
-            <div className="comic-number">04</div>
-            <div className="scene-four scene-placeholder">
-              <span className="scene-label">BERSAMA LEBIH BAIK</span>
-              <div className="scene-characters">
-                <span>🧑🏻</span>
-                <span>👩🏻</span>
-                <span>👩🏻‍🦰</span>
-              </div>
-            </div>
-            <div className="comic-copy">
-              <h3>Ubah Sikap, Bangun Ukhuwah</h3>
-              <p>
-                Mereka belajar menghargai perbedaan dan menciptakan
-                lingkungan pertemanan yang lebih aman.
-              </p>
-            </div>
-          </article>
-        </div>
-
-        <div className="comic-message">
-          <span className="eyebrow">PESAN UNTUK KITA</span>
-          <h3>
-            Jangan jadikan luka orang lain sebagai bahan candaan.
-          </h3>
-          <p>
-            Mulai dari diri sendiri, mari membangun lingkungan
-            yang peduli, saling menghargai, dan bebas dari bullying.
-          </p>
-        </div>
-
-        <div className="comic-action">
-          <button
-            className="primary-button"
-            type="button"
-            onClick={openLogin}
-          >
-            Mulai Perjalanan Belajar
-          </button>
-        </div>
-      </section>
+  <div className="comic-action">
+    <button
+      className="primary-button"
+      type="button"
+      onClick={openLogin}
+    >
+      Mulai Perjalanan Belajar
+    </button>
+  </div>
+</section>
 
       {showLogin && (
         <div
