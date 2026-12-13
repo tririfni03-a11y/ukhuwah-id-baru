@@ -273,6 +273,24 @@ export default function App() {
   />
 </div>
 
+
+<div className="creator-hope">
+  <span className="creator-label">SEBUAH HARAPAN</span>
+  <h3>Bersama Membangun Lingkungan yang Lebih Peduli</h3>
+  <p>
+    UKHUWAH.ID hadir sebagai ruang pembelajaran untuk
+    menumbuhkan kesadaran, kepedulian, dan sikap saling
+    menghargai. Melalui materi, refleksi, dan kegiatan
+    pembelajaran, diharapkan setiap peserta mampu menjadi
+    bagian dari perubahan positif serta ikut menciptakan
+    lingkungan kampus yang bebas dari bullying.
+  </p>
+  <div className="creator-hope-quote">
+    “Perbedaan bukan alasan untuk merendahkan,
+    melainkan kesempatan untuk saling memahami.”
+  </div>
+</div>
+
     <div className="creator-info">
       <span className="creator-label">PENCIPTA & PENGEMBANG</span>
       <h3>Tri Rifni Rosita</h3>
