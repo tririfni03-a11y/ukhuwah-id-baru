@@ -1028,65 +1028,62 @@ footer {
 
 /* ===== KARTU NILAI UKHUWAH.ID ===== */
 
+
+/* ===== 4 KARTU NILAI UKHUWAH.ID ===== */
+
 .creator-values {
   width: 100%;
-  max-width: 1000px;
+  max-width: 1100px;
   margin: 30px auto 35px;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
 }
 
 .creator-value {
   min-width: 0;
-  padding: 27px 18px;
+  padding: 20px 10px;
   text-align: center;
-  border-radius: 18px;
-  border: 1px solid rgba(197, 166, 106, 0.5);
-  background: linear-gradient(145deg, #315D4B, #527A63);
-  box-shadow: 0 10px 24px rgba(31, 65, 49, 0.16);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  border-radius: 16px;
+  border: 1px solid rgba(197, 166, 106, 0.6);
+  background: linear-gradient(145deg, #315D4B, #648B72);
+  box-shadow: 0 8px 18px rgba(31, 65, 49, 0.16);
+  transition: transform 0.25s ease;
 }
 
 .creator-value:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 15px 30px rgba(31, 65, 49, 0.23);
+  transform: translateY(-4px);
 }
 
 .creator-value span {
   display: inline-flex;
-  width: 48px;
-  height: 48px;
+  width: 38px;
+  height: 38px;
   align-items: center;
   justify-content: center;
   border-radius: 50%;
   background: #E5D2A5;
   color: #315D4B;
-  font-size: 27px;
-  margin-bottom: 10px;
+  font-size: 22px;
+  margin-bottom: 8px;
 }
 
 .creator-value h4 {
-  margin: 7px 0;
+  margin: 5px 0;
   color: #FFFFFF;
-  font-size: 17px;
+  font-size: 14px;
   font-weight: 800;
 }
 
 .creator-value p {
   margin: 0;
   color: #F0F4ED;
-  font-size: 12px;
-  line-height: 1.8;
+  font-size: 11px;
+  line-height: 1.6;
 }
 
 @media (max-width: 600px) {
   .creator-values {
-    grid-template-columns: 1fr;
-    gap: 13px;
-  }
-
-  .creator-value {
-    padding: 23px 18px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
