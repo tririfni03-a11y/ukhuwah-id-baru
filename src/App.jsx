@@ -690,8 +690,18 @@ if (session) {
                 : 'Bergabunglah dalam ruang kebersamaan UKHUWAH.ID.'}
             </p>
 
-            {mode === 'register' && (
+            <label>   Password
               <>
+                <label>
+  Username
+  <input
+    type="text"
+    placeholder={mode === 'register' ? 'Buat username baru' : 'Masukkan username'}
+    value={username}
+    onChange={(e) => setUsername(e.target.value)}
+    autoComplete="username"
+  />
+</label>
                 <label>
                   Nama lengkap
                   <input
@@ -743,8 +753,20 @@ if (session) {
                 </label>
               </>
             )}
-           
-{mode === 'register' && (
+ {mode === 'login' && (
+  <label>
+    Username
+    <input
+      type="text"
+      placeholder="Masukkan username"
+      value={username}
+      onChange={(e) => setUsername(e.target.value)}
+      autoComplete="username"
+    />
+  </label>
+)}
+              
+<label>   Password
   <label>
     Email
     <input
@@ -755,17 +777,6 @@ if (session) {
     />
   </label>
 )}
-
-<label>
-  Username
-  <input
-    type="text"
-    placeholder={mode === 'register' ? 'Buat username baru' : 'Masukkan username'}
-    value={username}
-    onChange={(e) => setUsername(e.target.value)}
-    autoComplete="username"
-  />
-</label>
 
             <label>
               Password
