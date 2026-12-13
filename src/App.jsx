@@ -266,9 +266,9 @@ export default function App() {
   </div>
 
   <div className="creator-card">
-    <div className="creator-photo">
+<div className="creator-photo">
   <img
-    src="/profil pencipta.jpeg"
+    src="/profil-pencipta.jpg"
     alt="Tri Rifni Rosita"
   />
 </div>
