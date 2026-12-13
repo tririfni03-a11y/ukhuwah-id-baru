@@ -753,7 +753,8 @@ if (session) {
                 </label>
               </>
             )}
- {mode === 'login' && (
+ 
+{mode === 'login' && (
   <label>
     Username
     <input
@@ -765,8 +766,8 @@ if (session) {
     />
   </label>
 )}
-              
-<label>   Password
+
+{mode === 'register' && (
   <label>
     Email
     <input
@@ -778,15 +779,15 @@ if (session) {
   </label>
 )}
 
-            <label>
-              Password
-              <input
-                type="password"
-                placeholder="Masukkan password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-              />
-            </label>
+<label>
+  Password
+  <input
+    type="password"
+    placeholder="Masukkan password"
+    value={password}
+    onChange={(e) => setPassword(e.target.value)}
+  />
+</label>
 
             {authMessage && (
               <p className="auth-message">{authMessage}</p>
