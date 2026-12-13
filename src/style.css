@@ -1025,42 +1025,68 @@ footer {
 
 /* ===== NILAI PROFIL PENCIPTA ===== */
 
+
+/* ===== KARTU NILAI UKHUWAH.ID ===== */
+
 .creator-values {
+  width: 100%;
+  max-width: 1000px;
+  margin: 30px auto 35px;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  margin-top: 25px;
+  gap: 18px;
 }
 
 .creator-value {
   min-width: 0;
-  padding: 17px 12px;
+  padding: 27px 18px;
   text-align: center;
-  background: #F0F4ED;
-  border: 1px solid rgba(100, 139, 114, 0.2);
-  border-radius: 15px;
+  border-radius: 18px;
+  border: 1px solid rgba(197, 166, 106, 0.5);
+  background: linear-gradient(145deg, #315D4B, #527A63);
+  box-shadow: 0 10px 24px rgba(31, 65, 49, 0.16);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.creator-value:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(31, 65, 49, 0.23);
 }
 
 .creator-value span {
-  color: #B99A60;
-  font-size: 25px;
+  display: inline-flex;
+  width: 48px;
+  height: 48px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #E5D2A5;
+  color: #315D4B;
+  font-size: 27px;
+  margin-bottom: 10px;
 }
 
 .creator-value h4 {
-  margin: 8px 0 6px;
-  color: #315D4B;
-  font-size: 14px;
+  margin: 7px 0;
+  color: #FFFFFF;
+  font-size: 17px;
+  font-weight: 800;
 }
 
 .creator-value p {
   margin: 0;
-  color: #647469;
-  font-size: 11px;
-  line-height: 1.6;
+  color: #F0F4ED;
+  font-size: 12px;
+  line-height: 1.8;
 }
 
 @media (max-width: 600px) {
   .creator-values {
     grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .creator-value {
+    padding: 23px 18px;
   }
 }
