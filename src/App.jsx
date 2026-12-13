@@ -305,6 +305,26 @@ export default function App() {
       <div className="creator-motto">
         "Bertumbuh Bersama, Membangun Ukhuwah."
       </div>
+
+      
+<div className="creator-values">
+  <div className="creator-value">
+    <span>♡</span>
+    <h4>Peduli</h4>
+    <p>Peka terhadap perasaan dan keadaan sesama.</p>
+  </div>
+
+  <div className="creator-value">
+    <span>✧</span>
+    <h4>Menghargai</h4>
+    <p>Menghormati setiap perbedaan dan keberagaman.</p>
+  </div>
+
+  <div className="creator-value">
+    <span>✦</span>
+    <h4>Melindungi</h4>
+    <p>Bersama mencegah bullying dan membangun kepedulian.</p>
+  </div>
     </div>
   </div>
 </section>
