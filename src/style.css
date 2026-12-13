@@ -526,3 +526,55 @@ footer {
     transition: none !important;
   }
 }
+/* ===== NAVBAR HIJAU EMERALD ===== */
+.navbar {
+  background: linear-gradient(110deg, #123f30, #176044) !important;
+  border-bottom: 1px solid rgba(189, 155, 94, 0.45);
+}
+
+.brand {
+  color: #ffffff !important;
+}
+
+.brand-icon {
+  background: linear-gradient(145deg, #bd9b5e, #dfc58e) !important;
+  color: #123f30 !important;
+}
+
+.brand-dot {
+  color: #dfc58e !important;
+}
+
+.nav-label {
+  color: #e5d5ae !important;
+}
+
+/* ===== TULISAN HERO DI TENGAH ===== */
+.hero {
+  justify-content: center !important;
+  text-align: center !important;
+}
+
+.hero-content {
+  width: min(850px, 100%) !important;
+  margin: 0 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+}
+
+.hero-content > p {
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+.hero-note {
+  border-left: 0 !important;
+  border-bottom: 2px solid #d4b477;
+}
+
+.hero-login-button {
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
