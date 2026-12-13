@@ -162,15 +162,16 @@ export default function App() {
           'Pendaftaran berhasil. Silakan periksa email untuk konfirmasi akun jika diminta.'
         );
       } else {
-        const { error } = await supabase.auth.signInWithPassword({
-          email,
-          password
-        });
+       const { data, error } = await supabase.auth.signInWithPassword({
+  email,
+  password
+});
 
-        if (error) throw error;
+if (error) throw error;
 
-        setAuthMessage('Login berhasil!');
-        setShowLogin(false);
+setSession(data.session);
+setAuthMessage('Login berhasil!');
+setShowLogin(false);
       }
     } catch (error) {
       setAuthMessage(error.message || 'Terjadi kesalahan.');
