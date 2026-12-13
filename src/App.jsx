@@ -56,22 +56,48 @@ export default function App() {
       </section>
 
       
+
 <section className="comic-section">
   <div className="comic-heading">
-    <span className="eyebrow">CERITA DAN REFLEKSI</span>
-    <h2>Satu Candaan, Banyak Luka.</h2>
+    <span className="eyebrow">MENGENAL UKHUWAH.ID</span>
+    <h2>Setiap Orang Berhak Merasa Aman dan Dihargai.</h2>
     <p>
-      Pernahkah kita menganggap sesuatu sebagai candaan,
-      padahal justru menyakiti perasaan orang lain?
+      Kampus bukan hanya tempat menuntut ilmu,
+      tetapi juga tempat membangun persahabatan,
+      menumbuhkan kepedulian, dan saling menguatkan.
     </p>
   </div>
 
-  <div className="comic-image-wrapper">
-    <img
-      src="/comic-bullying.jpeg"
-      alt="Komik edukasi pencegahan bullying di kampus"
-      className="comic-image"
-    />
+  <div className="reflection-content">
+    <div className="reflection-item">
+      <span>01</span>
+      <h3>Mulai dari Kesadaran</h3>
+      <p>
+        Memahami bahwa perkataan dan tindakan kita
+        dapat memengaruhi perasaan orang lain.
+        Jangan menganggap penghinaan sebagai candaan.
+      </p>
+    </div>
+
+    <div className="reflection-item">
+      <span>02</span>
+      <h3>Tumbuhkan Kepedulian</h3>
+      <p>
+        Belajar mendengarkan, menghargai perbedaan,
+        dan hadir memberikan dukungan kepada teman
+        yang membutuhkan.
+      </p>
+    </div>
+
+    <div className="reflection-item">
+      <span>03</span>
+      <h3>Bangun Lingkungan Positif</h3>
+      <p>
+        Bersama-sama menciptakan lingkungan kampus
+        yang ramah, saling menghormati, dan bebas
+        dari segala bentuk perundungan.
+      </p>
+    </div>
   </div>
 
   <div className="comic-message">
@@ -95,6 +121,7 @@ export default function App() {
     </button>
   </div>
 </section>
+
 
       {showLogin && (
         <div
