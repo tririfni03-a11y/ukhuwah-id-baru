@@ -269,7 +269,7 @@ export default function App() {
 <div className="creator-photo">
   <img
     src="/profil-pencipta.jpg"
-    alt="Tri Rifni Rosita"
+    alt="Foto Pencipta UKHUWAH.ID"
   />
 </div>
 
