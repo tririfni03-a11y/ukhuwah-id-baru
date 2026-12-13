@@ -791,3 +791,111 @@ footer {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ===== PROFIL PENCIPTA UKHUWAH.ID ===== */
+.creator-section {
+  padding: 85px 8%;
+  background: #eef3ed;
+}
+
+.creator-heading {
+  max-width: 700px;
+  margin: 0 auto 40px;
+  text-align: center;
+}
+
+.creator-heading h2 {
+  color: #123f30;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(30px, 4vw, 42px);
+  margin: 15px 0;
+}
+
+.creator-heading p {
+  color: #718077;
+  line-height: 1.8;
+}
+
+.creator-card {
+  max-width: 950px;
+  margin: auto;
+  padding: 38px;
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  align-items: center;
+  gap: 38px;
+  background: white;
+  border: 1px solid #dfe8dc;
+  border-radius: 22px;
+  box-shadow: 0 15px 40px rgba(23, 63, 48, .08);
+}
+
+.creator-photo {
+  min-height: 270px;
+  display: grid;
+  place-items: center;
+  border-radius: 17px;
+  background: linear-gradient(145deg, #174f39, #789681);
+  border: 1px solid #bd9b5e;
+}
+
+.creator-photo span {
+  color: #e5cf9d;
+  font-family: 'Playfair Display', serif;
+  font-size: 76px;
+}
+
+.creator-label {
+  color: #bd9b5e;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.creator-info h3 {
+  margin: 13px 0;
+  color: #123f30;
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+}
+
+.creator-line {
+  width: 65px;
+  height: 3px;
+  margin: 18px 0;
+  background: #bd9b5e;
+}
+
+.creator-info p {
+  color: #718077;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.creator-motto {
+  margin-top: 22px;
+  color: #456b53;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 15px;
+}
+
+@media (max-width: 768px) {
+  .creator-section {
+    padding: 65px 6%;
+  }
+
+  .creator-card {
+    grid-template-columns: 1fr;
+    padding: 25px;
+    gap: 25px;
+  }
+
+  .creator-photo {
+    min-height: 220px;
+  }
+
+  .creator-info h3 {
+    font-size: 26px;
+  }
+}
