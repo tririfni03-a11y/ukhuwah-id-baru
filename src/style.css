@@ -1516,3 +1516,313 @@ footer {
     font-size: 11px;
   }
 }
+
+/* ==========================================
+   UKHUWAH.ID — ELEGANT ISLAMIC DASHBOARD
+   Emerald • Sage • Champagne Gold
+========================================== */
+
+.participant-dashboard {
+  background: #f3f5ee !important;
+  color: #173f32 !important;
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* SIDEBAR */
+.participant-sidebar {
+  background:
+    radial-gradient(circle at 10% 10%, rgba(204, 174, 112, .16), transparent 28%),
+    linear-gradient(165deg, #073d30 0%, #105744 55%, #174b3c 100%) !important;
+  border-right: 1px solid rgba(224, 198, 143, .25);
+  box-shadow: 8px 0 35px rgba(12, 55, 42, .09);
+}
+
+.participant-brand h2 {
+  color: #fff8e9 !important;
+  font-family: 'Playfair Display', serif;
+  letter-spacing: .5px;
+}
+
+.participant-brand p {
+  color: #d9dfc8 !important;
+}
+
+.participant-menu-label {
+  color: #d9c18e !important;
+  letter-spacing: 2px;
+}
+
+.participant-nav {
+  border: 1px solid transparent !important;
+  border-radius: 15px !important;
+  transition: all .25s ease;
+}
+
+.participant-nav:hover {
+  background: rgba(255,255,255,.10) !important;
+  transform: translateX(4px);
+}
+
+.participant-nav.active {
+  background: linear-gradient(110deg, #e8d4a7, #f6e9ca) !important;
+  color: #174b39 !important;
+  box-shadow: 0 8px 22px rgba(0,0,0,.12);
+}
+
+/* TOPBAR */
+.participant-topbar {
+  background: rgba(255,255,255,.94) !important;
+  border-bottom: 1px solid #e7e8dc;
+  backdrop-filter: blur(14px);
+}
+
+.participant-topbar-title {
+  color: #124b38 !important;
+  font-family: 'Playfair Display', serif;
+  font-size: 24px !important;
+}
+
+.participant-topbar-subtitle {
+  color: #829083 !important;
+}
+
+.participant-user {
+  color: #315c49 !important;
+}
+
+.participant-logout {
+  border: 1px solid #c9ad76 !important;
+  border-radius: 13px !important;
+  background: #fffdf7 !important;
+  color: #17513d !important;
+}
+
+/* MAIN CONTENT */
+.participant-content {
+  background:
+    radial-gradient(ellipse at 90% 5%, rgba(216, 199, 155, .13), transparent 35%),
+    #f3f5ee !important;
+}
+
+/* HERO */
+.participant-hero {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(190, 169, 119, .28);
+  border-radius: 30px !important;
+  background:
+    radial-gradient(circle at 90% 15%, rgba(255,255,255,.65), transparent 25%),
+    linear-gradient(115deg, #dceadd 0%, #edf0df 52%, #f4e9cf 100%) !important;
+  box-shadow: 0 18px 45px rgba(31, 76, 54, .09);
+}
+
+.participant-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .16;
+  background-image:
+    repeating-linear-gradient(45deg, transparent 0 28px, #a58a55 29px 30px, transparent 31px 56px);
+  mask-image: linear-gradient(90deg, transparent 45%, black 100%);
+}
+
+.participant-hero-copy {
+  position: relative;
+  z-index: 1;
+}
+
+.participant-eyebrow {
+  color: #9a7942 !important;
+  letter-spacing: 2.5px;
+  font-weight: 800;
+}
+
+.participant-hero h1 {
+  color: #124534 !important;
+  font-family: 'Playfair Display', serif !important;
+  line-height: 1.18 !important;
+  letter-spacing: -.8px;
+}
+
+.participant-hero p {
+  color: #536e5d !important;
+  line-height: 1.85;
+}
+
+.participant-primary-button {
+  border: none !important;
+  border-radius: 14px !important;
+  background: linear-gradient(120deg, #0d6046, #18805c) !important;
+  color: white !important;
+  box-shadow: 0 9px 22px rgba(14, 92, 64, .20);
+  transition: all .25s ease;
+}
+
+.participant-primary-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 13px 27px rgba(14, 92, 64, .25);
+}
+
+/* HERO ILLUSTRATION AREA */
+.participant-hero-art {
+  position: relative;
+  z-index: 1;
+  border: 1px solid rgba(197, 166, 106, .3);
+  border-radius: 28px !important;
+  background: rgba(255, 255, 255, .58) !important;
+  box-shadow: 0 12px 35px rgba(64, 75, 49, .08);
+}
+
+/* FOUR VALUES */
+.participant-values {
+  gap: 18px !important;
+}
+
+.participant-value-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(40, 78, 55, .07);
+  border-radius: 23px !important;
+  box-shadow: 0 9px 25px rgba(35, 67, 47, .055);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.participant-value-card::after {
+  content: "";
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  right: -35px;
+  bottom: -35px;
+  border: 1px solid rgba(180, 148, 88, .23);
+  border-radius: 50%;
+}
+
+.participant-value-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(35, 67, 47, .10);
+}
+
+.participant-value-icon {
+  font-size: 32px !important;
+  margin-bottom: 12px;
+}
+
+.participant-value-card h3 {
+  color: #15543e !important;
+  font-family: 'Playfair Display', serif;
+}
+
+.participant-value-card p {
+  color: #647568 !important;
+  line-height: 1.7;
+}
+
+/* LEARNING JOURNEY */
+.participant-learning-heading h2 {
+  color: #164b38 !important;
+  font-family: 'Playfair Display', serif;
+}
+
+.participant-learning-heading small {
+  color: #7b897c !important;
+}
+
+.participant-learning-heading > span {
+  color: #9b7941 !important;
+  background: #f4ead4;
+  border: 1px solid #e5d5b3;
+  border-radius: 30px;
+  padding: 9px 15px;
+}
+
+.participant-weeks {
+  gap: 17px !important;
+}
+
+.participant-week-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #e4e8dc !important;
+  border-radius: 21px !important;
+  background: linear-gradient(145deg, #fffefa, #edf3e9) !important;
+  box-shadow: 0 8px 23px rgba(30, 65, 44, .055);
+  transition: all .25s ease;
+}
+
+.participant-week-card:hover {
+  transform: translateY(-5px);
+  border-color: #c5ad79 !important;
+  box-shadow: 0 15px 30px rgba(30, 65, 44, .11);
+}
+
+.participant-week-icon {
+  border-radius: 16px !important;
+  background: linear-gradient(145deg, #dcebdd, #f2e8d0) !important;
+}
+
+.participant-week-info small {
+  color: #a1844f !important;
+  letter-spacing: 1.5px;
+  font-weight: 800;
+}
+
+.participant-week-info h3 {
+  color: #174d39 !important;
+  font-family: 'Playfair Display', serif;
+}
+
+.participant-week-link {
+  color: #197052 !important;
+  font-weight: 700;
+}
+
+/* MESSAGE */
+.participant-message,
+.participant-section-card {
+  border: 1px solid #e4e5d8 !important;
+  border-radius: 23px !important;
+  background: linear-gradient(120deg, #e4eee2, #f8f0df) !important;
+  box-shadow: 0 10px 25px rgba(35, 67, 47, .05);
+}
+
+.participant-message strong {
+  color: #15543e !important;
+}
+
+.participant-message p,
+.participant-section-card p {
+  color: #607467 !important;
+  line-height: 1.8;
+}
+
+.participant-section-card h1,
+.participant-section-card h2 {
+  color: #164b38 !important;
+  font-family: 'Playfair Display', serif;
+}
+
+/* RESPONSIVE */
+@media (max-width: 700px) {
+  .participant-hero {
+    border-radius: 22px !important;
+  }
+
+  .participant-hero h1 {
+    font-size: 30px !important;
+  }
+
+  .participant-values {
+    gap: 12px !important;
+  }
+
+  .participant-value-card,
+  .participant-week-card {
+    border-radius: 17px !important;
+  }
+
+  .participant-topbar-title {
+    font-size: 20px !important;
+  }
+}
