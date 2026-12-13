@@ -255,6 +255,7 @@ export default function App() {
         </div>
       )}
 
+
 <section className="creator-section">
   <div className="creator-heading">
     <span className="eyebrow">DI BALIK UKHUWAH.ID</span>
@@ -265,36 +266,25 @@ export default function App() {
     </p>
   </div>
 
+  {/* FOTO DAN PROFIL PENCIPTA */}
   <div className="creator-card">
-<div className="creator-photo">
-  <img
-    src="/profil-pencipta.jpg.jpeg"
-    alt="Foto Pencipta UKHUWAH.ID"
-  />
-</div>
 
-
-<div className="creator-hope">
-  <span className="creator-label">SEBUAH HARAPAN</span>
-  <h3>Bersama Membangun Lingkungan yang Lebih Peduli</h3>
-  <p>
-    UKHUWAH.ID hadir sebagai ruang pembelajaran untuk
-    menumbuhkan kesadaran, kepedulian, dan sikap saling
-    menghargai. Melalui materi, refleksi, dan kegiatan
-    pembelajaran, diharapkan setiap peserta mampu menjadi
-    bagian dari perubahan positif serta ikut menciptakan
-    lingkungan kampus yang bebas dari bullying.
-  </p>
-  <div className="creator-hope-quote">
-    “Perbedaan bukan alasan untuk merendahkan,
-    melainkan kesempatan untuk saling memahami.”
-  </div>
-</div>
+    <div className="creator-photo">
+      <img
+        src="/profil-pencipta.jpg.jpeg"
+        alt="Foto Pencipta UKHUWAH.ID"
+      />
+    </div>
 
     <div className="creator-info">
-      <span className="creator-label">PENCIPTA & PENGEMBANG</span>
+      <span className="creator-label">
+        PENCIPTA & PENGEMBANG
+      </span>
+
       <h3>Tri Rifni Rosita</h3>
+
       <div className="creator-line"></div>
+
       <p>
         UKHUWAH.ID dikembangkan sebagai ruang
         pembelajaran untuk menumbuhkan kepedulian,
@@ -302,32 +292,60 @@ export default function App() {
         serta meningkatkan kesadaran tentang pencegahan
         bullying di lingkungan kampus.
       </p>
+
       <div className="creator-motto">
         "Bertumbuh Bersama, Membangun Ukhuwah."
       </div>
+    </div>
 
-      
-<div className="creator-values">
-  <div className="creator-value">
-    <span>♡</span>
-    <h4>Peduli</h4>
-    <p>Peka terhadap perasaan dan keadaan sesama.</p>
   </div>
 
-  <div className="creator-value">
-    <span>✧</span>
-    <h4>Menghargai</h4>
-    <p>Menghormati setiap perbedaan dan keberagaman.</p>
-  </div>
+  {/* TIGA NILAI UTAMA */}
+  <div className="creator-values">
+    <div className="creator-value">
+      <span>♡</span>
+      <h4>Peduli</h4>
+      <p>Peka terhadap perasaan dan keadaan sesama.</p>
+    </div>
 
-  <div className="creator-value">
-    <span>✦</span>
-    <h4>Melindungi</h4>
-    <p>Bersama mencegah bullying dan membangun kepedulian.</p>
-  </div>
+    <div className="creator-value">
+      <span>✧</span>
+      <h4>Menghargai</h4>
+      <p>Menghormati setiap perbedaan dan keberagaman.</p>
+    </div>
+
+    <div className="creator-value">
+      <span>✦</span>
+      <h4>Melindungi</h4>
+      <p>Bersama mencegah bullying dan membangun kepedulian.</p>
     </div>
   </div>
+
+  {/* KOLOM HARAPAN */}
+  <div className="creator-hope">
+    <span className="creator-label">SEBUAH HARAPAN</span>
+
+    <h3>
+      Bersama Membangun Lingkungan yang Lebih Peduli
+    </h3>
+
+    <p>
+      UKHUWAH.ID hadir sebagai ruang pembelajaran untuk
+      menumbuhkan kesadaran, kepedulian, dan sikap saling
+      menghargai. Melalui materi, refleksi, dan kegiatan
+      pembelajaran, diharapkan setiap peserta mampu menjadi
+      bagian dari perubahan positif serta ikut menciptakan
+      lingkungan kampus yang bebas dari bullying.
+    </p>
+
+    <div className="creator-hope-quote">
+      “Perbedaan bukan alasan untuk merendahkan,
+      melainkan kesempatan untuk saling memahami.”
+    </div>
+  </div>
+
 </section>
+
 
       <footer>
         © 2026 UKHUWAH.ID · Ruang Kebersamaan
