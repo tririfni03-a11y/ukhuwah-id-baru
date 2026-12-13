@@ -766,7 +766,7 @@ if (session) {
   Username
   <input
     type="text"
-    placeholder="Buat username"
+    placeholder={mode === 'register' ? 'Buat username baru' : 'Masukkan username'}
     value={username}
     onChange={(e) => setUsername(e.target.value)}
     autoComplete="username"
