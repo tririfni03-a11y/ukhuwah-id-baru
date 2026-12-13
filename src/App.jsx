@@ -268,7 +268,7 @@ export default function App() {
   <div className="creator-card">
 <div className="creator-photo">
   <img
-    src="/profil-pencipta.jpg"
+    src="/profil-pencipta.jpg.jpeg"
     alt="Foto Pencipta UKHUWAH.ID"
   />
 </div>
