@@ -57,57 +57,92 @@ export default function App() {
 
       
 
+
 <section className="comic-section">
   <div className="comic-heading">
-    <span className="eyebrow">MENGENAL UKHUWAH.ID</span>
-    <h2>Setiap Orang Berhak Merasa Aman dan Dihargai.</h2>
+    <span className="eyebrow">CERITA DAN REFLEKSI</span>
+    <h2>Sebuah Cerita, Sebuah Kesadaran.</h2>
     <p>
-      Kampus bukan hanya tempat menuntut ilmu,
-      tetapi juga tempat membangun persahabatan,
-      menumbuhkan kepedulian, dan saling menguatkan.
+      Karena setiap perkataan memiliki arti,
+      dan setiap orang berhak diperlakukan dengan baik.
     </p>
   </div>
 
-  <div className="reflection-content">
-    <div className="reflection-item">
-      <span>01</span>
-      <h3>Mulai dari Kesadaran</h3>
-      <p>
-        Memahami bahwa perkataan dan tindakan kita
-        dapat memengaruhi perasaan orang lain.
-        Jangan menganggap penghinaan sebagai candaan.
-      </p>
-    </div>
+  <div className="comic-grid story-grid">
+    <article className="comic-panel story-panel panel-one">
+      <div className="comic-number">01</div>
+      <div className="story-scene">
+        <span className="scene-label">SEBUAH CELAAN</span>
+        <span className="story-symbol">“ ”</span>
+        <p>“Ah, dia memang berbeda dari kita.”</p>
+      </div>
+      <div className="comic-copy">
+        <h3>Candaan yang Melukai</h3>
+        <p>
+          Sesuatu yang dianggap lucu oleh sebagian orang
+          belum tentu menyenangkan bagi orang lain.
+        </p>
+      </div>
+    </article>
 
-    <div className="reflection-item">
-      <span>02</span>
-      <h3>Tumbuhkan Kepedulian</h3>
-      <p>
-        Belajar mendengarkan, menghargai perbedaan,
-        dan hadir memberikan dukungan kepada teman
-        yang membutuhkan.
-      </p>
-    </div>
+    <article className="comic-panel story-panel panel-two">
+      <div className="comic-number">02</div>
+      <div className="story-scene">
+        <span className="scene-label">LUKA YANG TAK TERLIHAT</span>
+        <span className="story-symbol">...</span>
+        <p>“Aku hanya ingin dihargai.”</p>
+      </div>
+      <div className="comic-copy">
+        <h3>Perasaan yang Terabaikan</h3>
+        <p>
+          Perundungan dapat membuat seseorang merasa
+          tidak nyaman, tersisih, dan kehilangan rasa aman.
+        </p>
+      </div>
+    </article>
 
-    <div className="reflection-item">
-      <span>03</span>
-      <h3>Bangun Lingkungan Positif</h3>
-      <p>
-        Bersama-sama menciptakan lingkungan kampus
-        yang ramah, saling menghormati, dan bebas
-        dari segala bentuk perundungan.
-      </p>
-    </div>
+    <article className="comic-panel story-panel panel-three">
+      <div className="comic-number">03</div>
+      <div className="story-scene">
+        <span className="scene-label">SEBUAH KEPEDULIAN</span>
+        <span className="story-symbol">♡</span>
+        <p>“Kamu tidak harus menghadapi ini sendiri.”</p>
+      </div>
+      <div className="comic-copy">
+        <h3>Hadir untuk Sesama</h3>
+        <p>
+          Mendengarkan tanpa menghakimi dan memberi
+          dukungan dapat menjadi awal sebuah perubahan.
+        </p>
+      </div>
+    </article>
+
+    <article className="comic-panel story-panel panel-four">
+      <div className="comic-number">04</div>
+      <div className="story-scene">
+        <span className="scene-label">BERSAMA LEBIH BAIK</span>
+        <span className="story-symbol">✦</span>
+        <p>“Mari saling menghargai dan menguatkan.”</p>
+      </div>
+      <div className="comic-copy">
+        <h3>Membangun Ukhuwah</h3>
+        <p>
+          Lingkungan kampus yang positif tumbuh dari
+          kepedulian dan sikap saling menghormati.
+        </p>
+      </div>
+    </article>
   </div>
 
   <div className="comic-message">
     <span className="eyebrow">PESAN UNTUK KITA</span>
     <h3>
-      Jangan jadikan luka orang lain sebagai bahan candaan.
+      Ukhuwah bukan tentang siapa yang paling kuat,
+      tetapi bagaimana kita saling menguatkan.
     </h3>
     <p>
-      Mulai dari diri sendiri, mari membangun lingkungan
-      yang peduli, saling menghargai, dan bebas dari bullying.
+      Mari wujudkan lingkungan kampus yang ramah,
+      peduli, dan bebas dari bullying.
     </p>
   </div>
 
