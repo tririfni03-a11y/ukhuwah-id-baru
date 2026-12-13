@@ -267,8 +267,11 @@ export default function App() {
 
   <div className="creator-card">
     <div className="creator-photo">
-      <span>TR</span>
-    </div>
+  <img
+    src="/profil-pencipta.jpg"
+    alt="Tri Rifni Rosita"
+  />
+</div>
 
     <div className="creator-info">
       <span className="creator-label">PENCIPTA & PENGEMBANG</span>
