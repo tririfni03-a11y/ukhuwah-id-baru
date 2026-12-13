@@ -12,6 +12,7 @@ export default function App() {
   const [institution, setInstitution] = useState('');
   const [studyProgram, setStudyProgram] = useState('');
   const [email, setEmail] = useState('');
+  const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [authMessage, setAuthMessage] = useState('');
   const [loading, setLoading] = useState(false);
@@ -118,67 +119,112 @@ export default function App() {
     'Evaluasi, Refleksi, dan Sertifikat'
   ];
 
-  const handleAuth = async () => {
-    setAuthMessage('');
+  
+const handleAuth = async () => {
+  setAuthMessage('');
 
-    if (!email || !password) {
-      setAuthMessage('Email dan password wajib diisi.');
+  if (!password) {
+    setAuthMessage('Password wajib diisi.');
+    return;
+  }
+
+  if (mode === 'register') {
+    if (
+      !fullName ||
+      !nim ||
+      !angkatan ||
+      !institution ||
+      !studyProgram ||
+      !email ||
+      !username.trim()
+    ) {
+      setAuthMessage('Semua data pendaftaran wajib diisi.');
+      return;
+    }
+
+    const cleanUsername = username.trim().toLowerCase();
+
+    if (!/^[a-z0-9_]{3,20}$/.test(cleanUsername)) {
+      setAuthMessage(
+        'Username harus 3–20 karakter, hanya huruf kecil, angka, dan garis bawah.'
+      );
       return;
     }
 
     setLoading(true);
 
     try {
-      if (mode === 'register') {
-        if (
-          !fullName ||
-          !nim ||
-          !angkatan ||
-          !institution ||
-          !studyProgram
-        ) {
-          setAuthMessage('Semua data pendaftaran wajib diisi.');
-          setLoading(false);
-          return;
-        }
-
-        const { error } = await supabase.auth.signUp({
-          email,
-          password,
-          options: {
-            data: {
-              full_name: fullName,
-              nim,
-              angkatan,
-              institution,
-              study_program: studyProgram
-            }
+      const { error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+          data: {
+            full_name: fullName,
+            nim,
+            angkatan,
+            institution,
+            study_program: studyProgram,
+            username: cleanUsername
           }
-        });
+        }
+      });
 
-        if (error) throw error;
+      if (error) throw error;
 
-        setAuthMessage(
-          'Pendaftaran berhasil. Silakan periksa email untuk konfirmasi akun jika diminta.'
-        );
-      } else {
-       const { data, error } = await supabase.auth.signInWithPassword({
-  email,
-  password
-});
-
-if (error) throw error;
-
-setSession(data.session);
-setAuthMessage('Login berhasil!');
-setShowLogin(false);
-      }
+      setAuthMessage(
+        'Pendaftaran berhasil. Silakan periksa email untuk konfirmasi akun.'
+      );
     } catch (error) {
-      setAuthMessage(error.message || 'Terjadi kesalahan.');
+      setAuthMessage(error.message || 'Pendaftaran gagal.');
     } finally {
       setLoading(false);
     }
-  };
+
+    return;
+  }
+
+  if (!username.trim()) {
+    setAuthMessage('Username wajib diisi.');
+    return;
+  }
+
+  setLoading(true);
+
+  try {
+    const { data, error } = await supabase.functions.invoke(
+      'login-username',
+      {
+        body: {
+          username: username.trim().toLowerCase(),
+          password
+        }
+      }
+    );
+
+    if (error) throw error;
+
+    if (!data?.access_token || !data?.refresh_token) {
+      throw new Error('Sesi login tidak berhasil dibuat.');
+    }
+
+    const { data: sessionData, error: sessionError } =
+      await supabase.auth.setSession({
+        access_token: data.access_token,
+        refresh_token: data.refresh_token
+      });
+
+    if (sessionError) throw sessionError;
+
+    setSession(sessionData.session);
+    setAuthMessage('Login berhasil!');
+    setShowLogin(false);
+
+  } catch (error) {
+    setAuthMessage(error.message || 'Login gagal. Periksa username dan password.');
+  } finally {
+    setLoading(false);
+  }
+};
 
   const openLogin = () => {
     setMode('login');
@@ -703,12 +749,29 @@ if (session) {
             <label>
               Email
               <input
-                type="email"
-                placeholder="nama@email.com"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-              />
-            </label>
+                
+{mode === 'register' && (
+  <label>
+    Email
+    <input
+      type="email"
+      placeholder="nama@email.com"
+      value={email}
+      onChange={(e) => setEmail(e.target.value)}
+    />
+  </label>
+)}
+
+<label>
+  Username
+  <input
+    type="text"
+    placeholder="Buat username"
+    value={username}
+    onChange={(e) => setUsername(e.target.value)}
+    autoComplete="username"
+  />
+</label>
 
             <label>
               Password
