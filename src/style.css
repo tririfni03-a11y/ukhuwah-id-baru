@@ -899,3 +899,61 @@ footer {
     font-size: 26px;
   }
 }
+
+/* ===== PROFIL PENCIPTA: DUA KOLOM ===== */
+
+.creator-card {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 35px;
+  display: grid;
+  grid-template-columns: minmax(200px, 0.8fr) minmax(0, 1.5fr);
+  gap: 35px;
+  align-items: center;
+  overflow: hidden;
+}
+
+.creator-photo {
+  width: 100%;
+  min-width: 0;
+  min-height: 280px;
+  overflow: hidden;
+}
+
+.creator-info {
+  width: 100%;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.creator-info h3 {
+  font-size: clamp(22px, 3vw, 30px);
+  overflow-wrap: anywhere;
+}
+
+.creator-info p {
+  width: 100%;
+  max-width: 100%;
+  line-height: 1.8;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.creator-motto {
+  max-width: 100%;
+  line-height: 1.7;
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 700px) {
+  .creator-card {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 22px;
+    gap: 24px;
+  }
+
+  .creator-photo {
+    min-height: 210px;
+  }
+}
