@@ -255,6 +255,39 @@ export default function App() {
         </div>
       )}
 
+<section className="creator-section">
+  <div className="creator-heading">
+    <span className="eyebrow">DI BALIK UKHUWAH.ID</span>
+    <h2>Mengenal Pencipta</h2>
+    <p>
+      Sebuah gagasan untuk membangun ruang pertemanan
+      yang lebih positif dan penuh kepedulian.
+    </p>
+  </div>
+
+  <div className="creator-card">
+    <div className="creator-photo">
+      <span>TR</span>
+    </div>
+
+    <div className="creator-info">
+      <span className="creator-label">PENCIPTA & PENGEMBANG</span>
+      <h3>Tri Rifni Rosita</h3>
+      <div className="creator-line"></div>
+      <p>
+        UKHUWAH.ID dikembangkan sebagai ruang
+        pembelajaran untuk menumbuhkan kepedulian,
+        membangun lingkungan pertemanan yang positif,
+        serta meningkatkan kesadaran tentang pencegahan
+        bullying di lingkungan kampus.
+      </p>
+      <div className="creator-motto">
+        "Bertumbuh Bersama, Membangun Ukhuwah."
+      </div>
+    </div>
+  </div>
+</section>
+
       <footer>
         © 2026 UKHUWAH.ID · Ruang Kebersamaan
       </footer>
