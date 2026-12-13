@@ -206,6 +206,7 @@ setShowLogin(false);
     );
   }
 
+  
   if (session) {
     const participantName =
       profile?.full_name ||
@@ -213,269 +214,445 @@ setShowLogin(false);
       session.user?.email ||
       'Peserta';
 
+    const values = [
+      { icon: '🤝', title: 'Peduli', desc: 'Kepedulian membuat kita lebih kuat.', color: '#edf3e8' },
+      { icon: '🛡️', title: 'Menghargai', desc: 'Perbedaan bukan alasan untuk merendahkan.', color: '#e9f1f1' },
+      { icon: '🫶', title: 'Melindungi', desc: 'Bersama menciptakan lingkungan aman.', color: '#f5eae5' },
+      { icon: '💚', title: 'Menghormati', desc: 'Rasa hormat membangun kedamaian.', color: '#f8f0df' }
+    ];
+
+    const weekIcons = ['📣', '🚫', '💭', '🗣️', '⚠️', '🛡️', '🌱', '🏅'];
+
+    const menuItems = [
+      { name: 'Beranda', icon: '⌂' },
+      { name: 'Pembelajaran', icon: '▤' },
+      { name: 'Perpustakaan Materi', icon: '▣' },
+      { name: 'Pengumpulan Tugas', icon: '➤' },
+      { name: 'Kuis', icon: '✓' },
+      { name: 'Refleksi Diri', icon: '♡' },
+      { name: 'Progres', icon: '▥' },
+      { name: 'Profil', icon: '●' }
+    ];
+
+    const cardStyle = {
+      background: '#fff',
+      border: '1px solid #e6e9df',
+      borderRadius: 18,
+      padding: 20,
+      boxShadow: '0 5px 18px rgba(25, 65, 47, 0.05)'
+    };
+
+    const headingStyle = {
+      color: '#176044',
+      fontWeight: 800
+    };
+
     return (
       <main style={{
         minHeight: '100vh',
-        background: '#f7f8f5',
+        background: '#f4f6ef',
         color: '#203c31',
         fontFamily: 'inherit'
       }}>
-        <header style={{
-          background: '#123f30',
-          color: '#fff',
-          padding: '18px 5%',
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          flexWrap: 'wrap',
-          gap: 12
-        }}>
-          <div>
-            <h2 style={{ margin: 0 }}>UKHUWAH.ID</h2>
-            <small>Ruang Kebersamaan</small>
-          </div>
-
-          <button
-            onClick={handleLogout}
-            style={{
-              border: '1px solid #d6c18c',
-              background: 'transparent',
-              color: '#fff',
-              padding: '10px 18px',
-              borderRadius: 9,
-              cursor: 'pointer'
-            }}
-          >
-            Keluar
-          </button>
-        </header>
-
         <div style={{
           display: 'flex',
-          minHeight: 'calc(100vh - 75px)'
+          minHeight: '100vh'
         }}>
           <aside style={{
-            width: 235,
+            width: 245,
             flexShrink: 0,
-            background: '#fff',
-            padding: 20,
-            borderRight: '1px solid #e4e9e3'
+            background: 'linear-gradient(180deg, #123f30, #176044)',
+            color: '#fff',
+            padding: '28px 18px',
+            display: 'flex',
+            flexDirection: 'column'
           }}>
+            <div style={{ padding: '0 10px 28px' }}>
+              <h2 style={{ margin: 0, fontSize: 23 }}>🌿 UKHUWAH.ID</h2>
+              <small style={{ color: '#d6dfd2' }}>Ruang Kebersamaan</small>
+            </div>
+
             <p style={{
-              color: '#789681',
-              fontSize: 12,
+              color: '#b8cbbb',
+              fontSize: 11,
               fontWeight: 800,
-              letterSpacing: 1
+              letterSpacing: 1.5,
+              paddingLeft: 10
             }}>
               MENU PESERTA
             </p>
 
-            {[
-              'Beranda',
-              'Pembelajaran',
-              'Perpustakaan Materi',
-              'Pengumpulan Tugas',
-              'Kuis',
-              'Refleksi Diri',
-              'Progres',
-              'Profil'
-            ].map((menu) => (
+            {menuItems.map((item) => (
               <button
-                key={menu}
-                onClick={() => setActiveMenu(menu)}
+                key={item.name}
+                onClick={() => setActiveMenu(item.name)}
                 style={{
-                  display: 'block',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 13,
                   width: '100%',
                   textAlign: 'left',
-                  padding: '12px 14px',
-                  marginBottom: 7,
+                  padding: '13px 14px',
+                  marginBottom: 6,
                   border: 'none',
-                  borderRadius: 9,
+                  borderRadius: 12,
                   cursor: 'pointer',
-                  background: activeMenu === menu ? '#e6eee7' : 'transparent',
-                  color: activeMenu === menu ? '#176044' : '#40564a',
-                  fontWeight: activeMenu === menu ? 800 : 500
+                  background: activeMenu === item.name ? '#f3dfb5' : 'transparent',
+                  color: activeMenu === item.name ? '#164c38' : '#f4f5ef',
+                  fontWeight: activeMenu === item.name ? 800 : 500,
+                  fontSize: 14
                 }}
               >
-                {menu}
+                <span style={{ fontSize: 21, width: 25 }}>{item.icon}</span>
+                {item.name}
               </button>
             ))}
+
+            <div style={{
+              marginTop: 'auto',
+              padding: 16,
+              color: '#f4dfb5',
+              textAlign: 'center',
+              fontFamily: 'Georgia, serif',
+              fontStyle: 'italic',
+              lineHeight: 1.6
+            }}>
+              Bersama kita ciptakan lingkungan kampus yang saling menghargai.
+            </div>
           </aside>
 
-          <section style={{
-            flex: 1,
-            padding: '32px 5%',
-            minWidth: 0
-          }}>
-            {activeMenu === 'Beranda' && (
-              <>
-                <p style={{
-                  color: '#789681',
-                  fontWeight: 700
-                }}>
-                  RUANG KEBERSAMAAN
-                </p>
-
-                <h1 style={{
-                  color: '#176044',
-                  fontSize: 'clamp(25px, 4vw, 38px)',
-                  marginBottom: 8
-                }}>
-                  Selamat Datang, {participantName}!
-                </h1>
-
-                <p>
-                  Mari bertumbuh bersama dan membangun lingkungan
-                  pertemanan yang positif.
-                </p>
-
-                <div style={{
-                  marginTop: 28,
-                  padding: 24,
-                  background: '#fff',
-                  borderRadius: 16,
-                  border: '1px solid #e4e9e3'
-                }}>
-                  <h3 style={{ color: '#176044', marginTop: 0 }}>
-                    Perjalanan Pembelajaran UKHUWAH.ID
-                  </h3>
-                  <p>
-                    Ikuti pembelajaran selama delapan minggu untuk
-                    memahami, mencegah, dan bangkit dari bullying.
-                  </p>
-
-                  <button
-                    onClick={() => setActiveMenu('Pembelajaran')}
-                    style={{
-                      background: '#176044',
-                      color: '#fff',
-                      border: 'none',
-                      borderRadius: 9,
-                      padding: '12px 20px',
-                      cursor: 'pointer',
-                      fontWeight: 700
-                    }}
-                  >
-                    Mulai Pembelajaran
-                  </button>
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <header style={{
+              background: '#fff',
+              padding: '16px 4%',
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              gap: 12,
+              flexWrap: 'wrap',
+              borderBottom: '1px solid #e8eadf'
+            }}>
+              <div>
+                <strong style={{ color: '#176044' }}>Ruang Kebersamaan</strong>
+                <div style={{ fontSize: 12, color: '#829185' }}>
+                  Belajar peduli, tumbuh bersama.
                 </div>
-              </>
-            )}
+              </div>
 
-            {activeMenu === 'Pembelajaran' && (
-              <>
-                <h1 style={{ color: '#176044' }}>Pembelajaran</h1>
-                <p>Materi pembelajaran UKHUWAH.ID selama delapan minggu.</p>
-
-                <div style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-                  gap: 16,
-                  marginTop: 24
-                }}>
-                  {weeks.map((week, index) => (
-                    <button
-                      key={index}
-                      onClick={() => {
-                        setSelectedWeek(index + 1);
-                        setActiveMenu('Detail Minggu');
-                      }}
-                      style={{
-                        textAlign: 'left',
-                        padding: 20,
-                        border: '1px solid #dce6dc',
-                        borderRadius: 14,
-                        background: '#fff',
-                        cursor: 'pointer',
-                        color: '#203c31'
-                      }}
-                    >
-                      <strong style={{ color: '#789681' }}>
-                        MINGGU {index + 1}
-                      </strong>
-                      <h3 style={{ marginBottom: 0 }}>
-                        {week}
-                      </h3>
-                    </button>
-                  ))}
-                </div>
-              </>
-            )}
-
-            {activeMenu === 'Detail Minggu' && (
-              <>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                <span style={{ fontSize: 13, color: '#315443' }}>
+                  Halo, {participantName}
+                </span>
                 <button
-                  onClick={() => setActiveMenu('Pembelajaran')}
+                  onClick={handleLogout}
                   style={{
-                    border: 'none',
-                    background: 'transparent',
+                    background: '#fff',
                     color: '#176044',
+                    border: '1px solid #bd9b5e',
+                    borderRadius: 10,
+                    padding: '10px 16px',
                     cursor: 'pointer',
                     fontWeight: 700
                   }}
                 >
-                  ← Kembali ke Pembelajaran
+                  Keluar
                 </button>
+              </div>
+            </header>
 
-                <h1 style={{ color: '#176044' }}>
-                  Minggu {selectedWeek}
-                </h1>
+            <section style={{ padding: '28px 4%' }}>
+              {activeMenu === 'Beranda' && (
+                <>
+                  <div style={{
+                    background: 'linear-gradient(110deg, #dcebdc, #f8efd9)',
+                    borderRadius: 22,
+                    padding: '30px 28px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: 20,
+                    flexWrap: 'wrap',
+                    overflow: 'hidden'
+                  }}>
+                    <div style={{ flex: '1 1 280px' }}>
+                      <span style={{
+                        color: '#64856b',
+                        fontSize: 12,
+                        fontWeight: 800,
+                        letterSpacing: 1.5
+                      }}>
+                        KAMPANYE ANTI-BULLYING
+                      </span>
+                      <h1 style={{
+                        color: '#123f30',
+                        fontSize: 'clamp(27px, 4vw, 42px)',
+                        lineHeight: 1.15,
+                        margin: '12px 0'
+                      }}>
+                        Bersama Melawan Bullying, Membangun Ukhuwah.
+                      </h1>
+                      <p style={{ color: '#405c4b', lineHeight: 1.7 }}>
+                        Karena kita semua berharga dan berhak merasa aman.
+                        Mari membangun pertemanan yang positif.
+                      </p>
+                      <button
+                        onClick={() => setActiveMenu('Pembelajaran')}
+                        style={{
+                          background: '#176044',
+                          color: '#fff',
+                          border: 'none',
+                          borderRadius: 30,
+                          padding: '13px 22px',
+                          cursor: 'pointer',
+                          fontWeight: 800
+                        }}
+                      >
+                        Mulai Pembelajaran →
+                      </button>
+                    </div>
 
-                <h2>{weeks[selectedWeek - 1]}</h2>
+                    <div style={{
+                      flex: '0 1 300px',
+                      minHeight: 190,
+                      borderRadius: 20,
+                      background: 'rgba(255,255,255,0.55)',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      fontSize: 65,
+                      gap: 5
+                    }}>
+                      <span>👨🏻‍🎓</span>
+                      <span>👩🏻‍🎓</span>
+                      <span>🧕🏻</span>
+                    </div>
+                  </div>
 
-                <p>
-                  Materi, tugas, dan kuis untuk minggu ini akan
-                  ditampilkan di bagian pembelajaran.
-                </p>
-              </>
-            )}
+                  <div style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(175px, 1fr))',
+                    gap: 14,
+                    marginTop: 22
+                  }}>
+                    {values.map((value) => (
+                      <div key={value.title} style={{
+                        ...cardStyle,
+                        background: value.color
+                      }}>
+                        <div style={{ fontSize: 30 }}>{value.icon}</div>
+                        <h3 style={{ ...headingStyle, margin: '10px 0 5px' }}>
+                          {value.title}
+                        </h3>
+                        <p style={{
+                          fontSize: 13,
+                          lineHeight: 1.5,
+                          margin: 0,
+                          color: '#53675a'
+                        }}>
+                          {value.desc}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
 
-            {activeMenu === 'Perpustakaan Materi' && (
-              <>
-                <h1 style={{ color: '#176044' }}>Perpustakaan Materi</h1>
-                <p>Kumpulan materi pembelajaran UKHUWAH.ID.</p>
-              </>
-            )}
+                  <div style={{ marginTop: 30 }}>
+                    <div style={{
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      flexWrap: 'wrap',
+                      gap: 10
+                    }}>
+                      <h2 style={headingStyle}>🌱 Perjalanan Pembelajaran</h2>
+                      <span style={{ fontSize: 13, color: '#829185' }}>
+                        8 Minggu Pembelajaran
+                      </span>
+                    </div>
 
-            {activeMenu === 'Pengumpulan Tugas' && (
-              <>
-                <h1 style={{ color: '#176044' }}>Pengumpulan Tugas</h1>
-                <p>Bagian pengumpulan tugas peserta.</p>
-              </>
-            )}
+                    <div style={{
+                      display: 'grid',
+                      gridTemplateColumns: 'repeat(auto-fit, minmax(205px, 1fr))',
+                      gap: 14,
+                      marginTop: 14
+                    }}>
+                      {weeks.map((week, index) => (
+                        <button
+                          key={index}
+                          onClick={() => {
+                            setSelectedWeek(index + 1);
+                            setActiveMenu('Detail Minggu');
+                          }}
+                          style={{
+                            ...cardStyle,
+                            textAlign: 'left',
+                            cursor: 'pointer',
+                            color: '#203c31',
+                            transition: 'transform .2s'
+                          }}
+                        >
+                          <div style={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: 13
+                          }}>
+                            <div style={{
+                              width: 58,
+                              height: 58,
+                              borderRadius: 15,
+                              background: index % 2 === 0 ? '#e9f0df' : '#f7eddb',
+                              display: 'grid',
+                              placeItems: 'center',
+                              fontSize: 30,
+                              flexShrink: 0
+                            }}>
+                              {weekIcons[index]}
+                            </div>
+                            <div>
+                              <small style={{
+                                color: '#789681',
+                                fontWeight: 800
+                              }}>
+                                MINGGU {index + 1}
+                              </small>
+                              <h3 style={{
+                                margin: '5px 0 0',
+                                fontSize: 15,
+                                color: '#176044'
+                              }}>
+                                {week}
+                              </h3>
+                            </div>
+                          </div>
+                          <div style={{
+                            marginTop: 16,
+                            color: '#9a7840',
+                            fontSize: 12,
+                            fontWeight: 800
+                          }}>
+                            Lihat Pembelajaran →
+                          </div>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
 
-            {activeMenu === 'Kuis' && (
-              <>
-                <h1 style={{ color: '#176044' }}>Kuis</h1>
-                <p>Bagian kuis pembelajaran mingguan.</p>
-              </>
-            )}
+                  <div style={{
+                    marginTop: 24,
+                    padding: 22,
+                    borderRadius: 18,
+                    background: 'linear-gradient(100deg, #e4eddd, #f4ead5)',
+                    color: '#315443',
+                    lineHeight: 1.7
+                  }}>
+                    <strong>💚 Pesan untuk kita semua</strong>
+                    <p style={{ marginBottom: 0 }}>
+                      Tidak harus menjadi orang paling kuat untuk melindungi
+                      seseorang. Cukup berani peduli dan tidak membiarkan
+                      perundungan terjadi.
+                    </p>
+                  </div>
+                </>
+              )}
 
-            {activeMenu === 'Refleksi Diri' && (
-              <>
-                <h1 style={{ color: '#176044' }}>Refleksi Diri</h1>
-                <p>Bagian refleksi perjalanan pembelajaran.</p>
-              </>
-            )}
+              {activeMenu === 'Pembelajaran' && (
+                <>
+                  <h1 style={headingStyle}>Perjalanan Pembelajaran</h1>
+                  <p>Jelajahi delapan minggu pembelajaran UKHUWAH.ID.</p>
+                  <div style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
+                    gap: 16
+                  }}>
+                    {weeks.map((week, index) => (
+                      <button
+                        key={index}
+                        onClick={() => {
+                          setSelectedWeek(index + 1);
+                          setActiveMenu('Detail Minggu');
+                        }}
+                        style={{ ...cardStyle, textAlign: 'left', cursor: 'pointer' }}
+                      >
+                        <div style={{ fontSize: 35 }}>{weekIcons[index]}</div>
+                        <small style={{ color: '#789681', fontWeight: 800 }}>
+                          MINGGU {index + 1}
+                        </small>
+                        <h3 style={headingStyle}>{week}</h3>
+                        <span style={{ color: '#9a7840', fontWeight: 700 }}>
+                          Buka Minggu →
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                </>
+              )}
 
-            {activeMenu === 'Progres' && (
-              <>
-                <h1 style={{ color: '#176044' }}>Progres Pembelajaran</h1>
-                <p>Perkembangan pembelajaran peserta akan ditampilkan di sini.</p>
-              </>
-            )}
+              {activeMenu === 'Detail Minggu' && (
+                <div style={cardStyle}>
+                  <button
+                    onClick={() => setActiveMenu('Pembelajaran')}
+                    style={{
+                      border: 'none',
+                      background: 'transparent',
+                      color: '#176044',
+                      cursor: 'pointer',
+                      fontWeight: 800
+                    }}
+                  >
+                    ← Kembali ke Pembelajaran
+                  </button>
+                  <div style={{ fontSize: 48, marginTop: 20 }}>
+                    {weekIcons[selectedWeek - 1]}
+                  </div>
+                  <h1 style={headingStyle}>Minggu {selectedWeek}</h1>
+                  <h2>{weeks[selectedWeek - 1]}</h2>
+                  <p>
+                    Materi, tugas, dan kuis minggu ini akan tersedia
+                    setelah materi diunggah oleh admin.
+                  </p>
+                </div>
+              )}
 
-            {activeMenu === 'Profil' && (
-              <>
-                <h1 style={{ color: '#176044' }}>Profil Peserta</h1>
+              {activeMenu === 'Perpustakaan Materi' && (
+                <div style={cardStyle}>
+                  <h1 style={headingStyle}>📚 Perpustakaan Materi</h1>
+                  <p>Kumpulan materi pembelajaran UKHUWAH.ID.</p>
+                </div>
+              )}
 
-                <div style={{
-                  background: '#fff',
-                  padding: 22,
-                  borderRadius: 14,
-                  border: '1px solid #e4e9e3',
-                  maxWidth: 550
-                }}>
+              {activeMenu === 'Pengumpulan Tugas' && (
+                <div style={cardStyle}>
+                  <h1 style={headingStyle}>📝 Pengumpulan Tugas</h1>
+                  <p>Tempat mengumpulkan tugas pembelajaran mingguan.</p>
+                </div>
+              )}
+
+              {activeMenu === 'Kuis' && (
+                <div style={cardStyle}>
+                  <h1 style={headingStyle}>✏️ Kuis Pembelajaran</h1>
+                  <p>Uji pemahamanmu setelah menyelesaikan tugas mingguan.</p>
+                </div>
+              )}
+
+              {activeMenu === 'Refleksi Diri' && (
+                <div style={cardStyle}>
+                  <h1 style={headingStyle}>💭 Refleksi Diri</h1>
+                  <p>Ruang untuk merenungkan pengalaman dan pembelajaranmu.</p>
+                </div>
+              )}
+
+              {activeMenu === 'Progres' && (
+                <div style={cardStyle}>
+                  <h1 style={headingStyle}>📊 Progres Pembelajaran</h1>
+                  <p>
+                    Informasi progres akan ditampilkan setelah fitur
+                    pencatatan progres terhubung ke database.
+                  </p>
+                </div>
+              )}
+
+              {activeMenu === 'Profil' && (
+                <div style={{ ...cardStyle, maxWidth: 600 }}>
+                  <h1 style={headingStyle}>👤 Profil Peserta</h1>
                   <p><strong>Nama:</strong> {participantName}</p>
                   <p><strong>NIM:</strong> {profile?.nim || '-'}</p>
                   <p><strong>Angkatan:</strong> {profile?.angkatan || '-'}</p>
@@ -483,13 +660,14 @@ setShowLogin(false);
                   <p><strong>Program Studi:</strong> {profile?.study_program || '-'}</p>
                   <p><strong>Email:</strong> {session.user?.email || '-'}</p>
                 </div>
-              </>
-            )}
-          </section>
+              )}
+            </section>
+          </div>
         </div>
       </main>
     );
   }
+
     return (
     <main className="app">
       <nav className="navbar">
