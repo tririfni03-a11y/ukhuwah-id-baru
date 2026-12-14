@@ -1752,7 +1752,22 @@ const handleDeleteMaterial = async (item) => {
     <h2>{previewMaterial.title}</h2>
     <p>{previewMaterial.description}</p>
 
-    {previewUrl && (
+    
+{previewUrl && (
+  <>
+    {/\.(png|jpg|jpeg|gif|webp)$/i.test(previewMaterial.file_url) ? (
+      <img
+        src={previewUrl}
+        alt={previewMaterial.title}
+        style={{
+          width: '100%',
+          maxHeight: 600,
+          objectFit: 'contain',
+          borderRadius: 12,
+          background: 'white'
+        }}
+      />
+    ) : /\.(pdf)$/i.test(previewMaterial.file_url) ? (
       <iframe
         src={previewUrl}
         title={previewMaterial.title}
@@ -1764,7 +1779,24 @@ const handleDeleteMaterial = async (item) => {
           background: 'white'
         }}
       />
+    ) : /\.(mp4|webm|ogg)$/i.test(previewMaterial.file_url) ? (
+      <video
+        src={previewUrl}
+        controls
+        style={{ width: '100%', maxHeight: 600 }}
+      />
+    ) : (
+      <a
+        href={previewUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Buka atau unduh file materi
+      </a>
     )}
+  </>
+)}
+
 
     {profile?.role !== 'admin' && (
       <button
