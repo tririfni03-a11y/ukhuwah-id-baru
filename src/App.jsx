@@ -111,6 +111,8 @@ const [taskDueDate, setTaskDueDate] = useState('');
 const [taskLoading, setTaskLoading] = useState(false);
 const [tasks, setTasks] = useState([]);
   const [taskSubmissions, setTaskSubmissions] = useState([]);
+  const [participants, setParticipants] = useState([]);
+const [participantLoading, setParticipantLoading] = useState(false);
 const [submissionLoading, setSubmissionLoading] = useState(false);
   const [quizWeek, setQuizWeek] = useState('2');
 const [quizTitle, setQuizTitle] = useState('');
@@ -190,6 +192,31 @@ const loadTaskSubmissions = async () => {
     setSubmissionLoading(false);
   }
 };
+
+  
+const [participants, setParticipants] = useState([]);
+const [participantLoading, setParticipantLoading] = useState(false);
+
+const loadParticipants = async () => {
+  setParticipantLoading(true);
+
+  try {
+    const { data, error } = await supabase
+      .from('profiles')
+      .select('*')
+      .order('created_at', { ascending: false });
+
+    if (error) throw error;
+
+    setParticipants(data || []);
+  } catch (error) {
+    console.error('Gagal memuat data peserta:', error);
+    alert(`Gagal memuat data peserta: ${error.message}`);
+  } finally {
+    setParticipantLoading(false);
+  }
+};
+
   
   const loadQuizzes = async () => {
   const { data, error } = await supabase
@@ -797,7 +824,10 @@ const handleDeleteMaterial = async (item) => {
         <p>Periksa tugas yang dikirim peserta.</p>
       </button>
 
-      <button onClick={() => setActiveMenu('Data Peserta')}>
+      <button onClick={() => {
+  setActiveMenu('Data Peserta');
+  loadParticipants();
+}}>
         <span>👥</span>
         <h3>Data Peserta</h3>
         <p>Lihat data peserta program.</p>
@@ -1197,6 +1227,50 @@ const handleDeleteMaterial = async (item) => {
             <p>Umpan balik: {item.feedback || '-'}</p>
           </div>
         ))
+      )}
+    </div>
+  </div>
+)}
+
+          
+{activeMenu === 'Data Peserta' && (
+  <div className="admin-dashboard">
+    <div className="participant-hero">
+      <div className="participant-hero-copy">
+        <span className="participant-eyebrow">
+          ADMINISTRATOR UKHUWAH.ID
+        </span>
+        <h1>Data Peserta</h1>
+        <p>Informasi peserta yang terdaftar dalam program UKHUWAH.ID.</p>
+      </div>
+    </div>
+
+    <div className="material-list">
+      <h2>Daftar Peserta Terdaftar</h2>
+
+      {participantLoading ? (
+        <p>Memuat data peserta...</p>
+      ) : participants.length === 0 ? (
+        <p>Belum ada peserta terdaftar.</p>
+      ) : (
+        <div className="material-week">
+          {participants.map((item, index) => (
+            <div key={item.id} className="material-item">
+              <h3>{index + 1}. {item.full_name || 'Nama belum diisi'}</h3>
+              <p>Username: {item.username || '-'}</p>
+              <p>NIM: {item.nim || '-'}</p>
+              <p>Institusi: {item.institutions || '-'}</p>
+              <p>Program Studi: {item.study_program || '-'}</p>
+              <p>Angkatan: {item.angkatan || '-'}</p>
+              <p>
+                Tanggal Pendaftaran:{' '}
+                {item.created_at
+                  ? new Date(item.created_at).toLocaleDateString('id-ID')
+                  : '-'}
+              </p>
+            </div>
+          ))}
+        </div>
       )}
     </div>
   </div>
