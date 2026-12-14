@@ -34,7 +34,7 @@ const [materialLoading, setMaterialLoading] = useState(false);
     .from('materials')
     .select('*')
     .eq('is_active', true)
-    .order('week', { ascending: true })
+    .order('week_id', { ascending: true })
     .order('created_at', { ascending: true });
 
   if (error) {
@@ -44,7 +44,6 @@ const [materialLoading, setMaterialLoading] = useState(false);
 
   setMaterials(data || []);
 };
-
   const handleUploadMaterial = async (e) => {
   e.preventDefault();
 
@@ -83,7 +82,7 @@ const [materialLoading, setMaterialLoading] = useState(false);
     const { error: insertError } = await supabase
       .from('materials')
       .insert({
-        week: Number(materialWeek),
+        week_id: Number(materialWeek),
         title: materialTitle,
         category: materialCategory,
         description: materialDescription,
