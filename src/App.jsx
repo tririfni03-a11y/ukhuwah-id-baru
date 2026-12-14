@@ -12,7 +12,6 @@ export default function App() {
   const [institution, setInstitution] = useState('');
   const [studyProgram, setStudyProgram] = useState('');
   const [email, setEmail] = useState('');
-  const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [authMessage, setAuthMessage] = useState('');
   const [loading, setLoading] = useState(false);
@@ -120,42 +119,32 @@ export default function App() {
   ];
 
   
+
 const handleAuth = async () => {
   setAuthMessage('');
 
-  if (!password) {
-    setAuthMessage('Password wajib diisi.');
+  if (!email.trim() || !password) {
+    setAuthMessage('Email dan password wajib diisi.');
     return;
   }
 
-  if (mode === 'register') {
-    if (
-      !fullName ||
-      !nim ||
-      !angkatan ||
-      !institution ||
-      !studyProgram ||
-      !email ||
-      !username.trim()
-    ) {
-      setAuthMessage('Semua data pendaftaran wajib diisi.');
-      return;
-    }
+  setLoading(true);
 
-    const cleanUsername = username.trim().toLowerCase();
+  try {
+    if (mode === 'register') {
+      if (
+        !fullName ||
+        !nim ||
+        !angkatan ||
+        !institution ||
+        !studyProgram
+      ) {
+        setAuthMessage('Semua data pendaftaran wajib diisi.');
+        return;
+      }
 
-    if (!/^[a-z0-9_]{3,20}$/.test(cleanUsername)) {
-      setAuthMessage(
-        'Username harus 3–20 karakter, hanya huruf kecil, angka, dan garis bawah.'
-      );
-      return;
-    }
-
-    setLoading(true);
-
-    try {
       const { error } = await supabase.auth.signUp({
-        email,
+        email: email.trim(),
         password,
         options: {
           data: {
@@ -163,8 +152,7 @@ const handleAuth = async () => {
             nim,
             angkatan,
             institution,
-            study_program: studyProgram,
-            username: cleanUsername
+            study_program: studyProgram
           }
         }
       });
@@ -172,55 +160,27 @@ const handleAuth = async () => {
       if (error) throw error;
 
       setAuthMessage(
-        'Pendaftaran berhasil. Silakan periksa email untuk konfirmasi akun.'
+        'Pendaftaran berhasil. Silakan periksa email untuk konfirmasi akun jika diminta.'
       );
-    } catch (error) {
-      setAuthMessage(error.message || 'Pendaftaran gagal.');
-    } finally {
-      setLoading(false);
+
+      return;
     }
 
-    return;
-  }
-
-  if (!username.trim()) {
-    setAuthMessage('Username wajib diisi.');
-    return;
-  }
-
-  setLoading(true);
-
-  try {
-    const { data, error } = await supabase.functions.invoke(
-      'login-username',
-      {
-        body: {
-          username: username.trim().toLowerCase(),
-          password
-        }
-      }
-    );
+    const { data, error } =
+      await supabase.auth.signInWithPassword({
+        email: email.trim(),
+        password
+      });
 
     if (error) throw error;
 
-    if (!data?.access_token || !data?.refresh_token) {
-      throw new Error('Sesi login tidak berhasil dibuat.');
+    if (data.session) {
+      setShowLogin(false);
+      setAuthMessage('');
     }
 
-    const { data: sessionData, error: sessionError } =
-      await supabase.auth.setSession({
-        access_token: data.access_token,
-        refresh_token: data.refresh_token
-      });
-
-    if (sessionError) throw sessionError;
-
-    setSession(sessionData.session);
-    setAuthMessage('Login berhasil!');
-    setShowLogin(false);
-
   } catch (error) {
-    setAuthMessage(error.message || 'Login gagal. Periksa username dan password.');
+    setAuthMessage(error.message || 'Terjadi kesalahan.');
   } finally {
     setLoading(false);
   }
@@ -657,50 +617,18 @@ if (session) {
       </section>
 
             
-{showLogin && (
-  <div
-    className="login-overlay"
-    onClick={(event) => {
-      if (event.target === event.currentTarget) closeLogin();
-    }}
-  >
-    <div
-      className="login-card"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="login-title"
-    >
-      <button
-        className="login-close"
-        type="button"
-        onClick={closeLogin}
-        aria-label="Tutup"
-      >
-        ×
-      </button>
 
-      <span className="card-eyebrow">SELAMAT DATANG</span>
-
-      <h2 id="login-title">
-        {mode === 'login' ? 'Masuk ke Akun' : 'Buat Akun Baru'}
-      </h2>
-
-      <p className="card-description">
-        {mode === 'login'
-          ? 'Lanjutkan perjalanan belajar dan bertumbuh bersama.'
-          : 'Bergabunglah dalam ruang kebersamaan UKHUWAH.ID.'}
-      </p>
-
-      <label>
-        Username
-        <input
-          type="text"
-          placeholder={mode === 'register' ? 'Buat username baru' : 'Masukkan username'}
-          value={username}
-          onChange={(e) => setUsername(e.target.value)}
-          autoComplete="username"
-        />
-      </label>
+<label>
+  Email
+  <input
+    type="email"
+    placeholder="Masukkan alamat email"
+    value={email}
+    onChange={(e) => setEmail(e.target.value)}
+    autoComplete="email"
+    required
+  />
+</label>
 
       {mode === 'register' && (
         <>
