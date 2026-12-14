@@ -96,6 +96,10 @@ export default function App() {
   const [activeMenu, setActiveMenu] = useState('Beranda');
   const [selectedWeek, setSelectedWeek] = useState(1);
   const [materials, setMaterials] = useState([]);
+  const [reflectionText, setReflectionText] = useState('');
+const [reflectionLoading, setReflectionLoading] = useState(false);
+const [savedReflections, setSavedReflections] = useState([]);
+  const [reflectionWeek, setReflectionWeek] = useState(2);
   const [previewMaterial, setPreviewMaterial] = useState(null);
 const [previewUrl, setPreviewUrl] = useState('');
 const [materialWeek, setMaterialWeek] = useState('2');
@@ -145,6 +149,86 @@ const [quizzes, setQuizzes] = useState([]);
 
   setMaterials(data || []);
 };
+  
+  const loadReflections = async () => {
+  const userId = session?.user?.id;
+  if (!userId) return;
+
+  const { data, error } = await supabase
+    .from('reflections')
+    .select('*')
+    .eq('user_id', userId)
+    .gte('week_id', 2)
+    .lte('week_id', 7)
+    .order('week_id', { ascending: true });
+
+  if (error) {
+    console.error('Gagal memuat refleksi:', error.message);
+    return;
+  }
+
+  setSavedReflections(data || []);
+};
+  
+  const handleSaveReflection = async () => {
+  const userId = session?.user?.id;
+
+  if (!userId) {
+    alert('Silakan login terlebih dahulu.');
+    return;
+  }
+
+  if (reflectionWeek < 2 || reflectionWeek > 7) {
+    alert('Refleksi hanya tersedia untuk minggu 2 sampai 7.');
+    return;
+  }
+
+  if (!reflectionText.trim()) {
+    alert('Silakan isi refleksi terlebih dahulu.');
+    return;
+  }
+
+  setReflectionLoading(true);
+
+  try {
+    const { data: existing, error: findError } = await supabase
+      .from('reflections')
+      .select('id')
+      .eq('user_id', userId)
+      .eq('week_id', reflectionWeek)
+      .maybeSingle();
+
+    if (findError) throw findError;
+
+    const result = existing
+      ? await supabase
+          .from('reflections')
+          .update({ reflection_text: reflectionText.trim() })
+          .eq('id', existing.id)
+      : await supabase
+          .from('reflections')
+          .insert({
+            user_id: userId,
+            week_id: reflectionWeek,
+            reflection_text: reflectionText.trim()
+          });
+
+    if (result.error) throw result.error;
+
+    alert('Refleksi berhasil disimpan.');
+    await loadReflections();
+  } catch (error) {
+    console.error('Gagal menyimpan refleksi:', error.message);
+    alert('Refleksi belum berhasil disimpan. Silakan coba lagi.');
+  } finally {
+    setReflectionLoading(false);
+  }
+};
+  useEffect(() => {
+  if (session?.user?.id && activeMenu === 'Refleksi Diri') {
+    loadReflections();
+  }
+}, [session?.user?.id, activeMenu]);
   
   const loadTasks = async () => {
   const { data, error } = await supabase
@@ -1710,12 +1794,86 @@ const handleDeleteMaterial = async (item) => {
             </div>
           )}
 
-          {activeMenu === 'Refleksi Diri' && (
-            <div className="participant-section-card">
-              <h1>💭 Refleksi Diri</h1>
-              <p>Ruang untuk merenungkan pengalaman pembelajaranmu.</p>
-            </div>
-          )}
+          
+{activeMenu === 'Refleksi Diri' && (
+  <div className="participant-section-card">
+    <h1>💭 Refleksi Diri</h1>
+    <p>Ruang untuk merenungkan pengalaman pembelajaranmu.</p>
+
+    <label>Pilih Minggu Pembelajaran</label>
+    <select
+      value={reflectionWeek}
+      onChange={(e) => {
+        const week = Number(e.target.value);
+        setReflectionWeek(week);
+        const saved = savedReflections.find(
+          (item) => Number(item.week_id) === week
+        );
+        setReflectionText(saved?.reflection_text || '');
+      }}
+    >
+      <option value={2}>Minggu 2 - Apa Itu Bullying?</option>
+      <option value={3}>Minggu 3 - Mengapa Terjadi Bullying?</option>
+      <option value={4}>Minggu 4 - Mengapa Menjadi Pembully?</option>
+      <option value={5}>Minggu 5 - Apa Bahaya Bullying?</option>
+      <option value={6}>Minggu 6 - Cara Mencegah Bullying!</option>
+      <option value={7}>Minggu 7 - Ayo Bangkit dari Bullying!</option>
+    </select>
+
+    <h3>Pertanyaan Refleksi</h3>
+    {({
+      2: [
+        'Apa pemahaman baru yang kamu peroleh tentang bullying?',
+        'Mengapa perilaku yang dianggap bercanda bisa menyakiti orang lain?',
+        'Apa yang akan kamu lakukan agar tidak melakukan bullying?'
+      ],
+      3: [
+        'Menurutmu, faktor apa saja yang dapat menyebabkan bullying?',
+        'Bagaimana lingkungan pertemanan memengaruhi perilaku seseorang?',
+        'Apa yang bisa kita lakukan untuk menciptakan lingkungan positif?'
+      ],
+      4: [
+        'Mengapa seseorang bisa melakukan bullying kepada orang lain?',
+        'Mengapa penting memahami perasaan orang yang menjadi sasaran bullying?',
+        'Bagaimana cara mengubah perilaku yang menyakiti orang lain?'
+      ],
+      5: [
+        'Apa dampak bullying bagi orang yang mengalaminya?',
+        'Mengapa kita tidak boleh menganggap bullying sebagai hal sepele?',
+        'Bagaimana cara memberikan dukungan kepada teman?'
+      ],
+      6: [
+        'Apa tindakan sederhana yang bisa kamu lakukan untuk mencegah bullying?',
+        'Bagaimana cara menegur teman dengan santun ketika ia melakukan bullying?',
+        'Apa peran kita dalam membangun pertemanan yang saling menghargai?'
+      ],
+      7: [
+        'Apa pelajaran terpenting yang kamu peroleh dari pembelajaran ini?',
+        'Bagaimana cara mendukung teman yang pernah mengalami bullying?',
+        'Komitmen apa yang ingin kamu terapkan setelah mengikuti program ini?'
+      ]
+    }[reflectionWeek] || []).map((question, index) => (
+      <p key={index}>{index + 1}. {question}</p>
+    ))}
+
+    <textarea
+      value={reflectionText}
+      onChange={(e) => setReflectionText(e.target.value)}
+      placeholder="Tuliskan refleksi dan pengalamanmu di sini..."
+      rows={8}
+      style={{ width: '100%', padding: 12, marginTop: 10 }}
+    />
+
+    <button
+      type="button"
+      onClick={handleSaveReflection}
+      disabled={reflectionLoading}
+    >
+      {reflectionLoading ? 'Menyimpan...' : 'Simpan Refleksi'}
+    </button>
+  </div>
+)}
+
 
           {activeMenu === 'Progres' && (
             <div className="participant-section-card">
