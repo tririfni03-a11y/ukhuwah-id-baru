@@ -338,6 +338,19 @@ const adminMenuItems = [
   { name: 'Data Peserta', icon: '●' }
 ];
 
+  
+const handleLogout = async () => {
+  const { error } = await supabase.auth.signOut();
+
+  if (error) {
+    setAuthMessage(error.message || 'Gagal keluar dari akun.');
+    return;
+  }
+
+  setActiveMenu('Beranda');
+  setShowLogin(false);
+};
+
 const menuItems = profile?.role === 'admin'
   ? adminMenuItems
   : participantMenuItems;
