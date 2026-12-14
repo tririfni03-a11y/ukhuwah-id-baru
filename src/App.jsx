@@ -1902,8 +1902,9 @@ const handleDeleteMaterial = async (item) => {
       >
         Buka atau unduh file materi
       </a>
-    )}
+       )}
   </>
+  </div>
 )}
         
 {activeMenu === 'Perpustakaan Materi' && (
