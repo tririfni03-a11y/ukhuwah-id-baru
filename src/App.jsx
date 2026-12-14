@@ -320,7 +320,60 @@ const menuItems = profile?.role === 'admin'
         </header>
 
         <section className="participant-content">
-          
+   {activeMenu === 'Beranda Admin' && (
+  <div className="admin-dashboard">
+    <div className="participant-hero">
+      <div className="participant-hero-copy">
+        <span className="participant-eyebrow">
+          ADMINISTRATOR UKHUWAH.ID
+        </span>
+
+        <h1>
+          Selamat Datang di
+          <br />
+          Dashboard Admin.
+        </h1>
+
+        <p>
+          Kelola pembelajaran, materi, tugas, kuis,
+          dan perkembangan peserta UKHUWAH.ID.
+        </p>
+      </div>
+    </div>
+
+    <div className="admin-dashboard-cards">
+      <button onClick={() => setActiveMenu('Kelola Materi')}>
+        <span>📚</span>
+        <h3>Kelola Materi</h3>
+        <p>Unggah dan atur materi pembelajaran.</p>
+      </button>
+
+      <button onClick={() => setActiveMenu('Kelola Tugas')}>
+        <span>📝</span>
+        <h3>Kelola Tugas</h3>
+        <p>Buat dan kelola tugas mingguan.</p>
+      </button>
+
+      <button onClick={() => setActiveMenu('Kelola Kuis')}>
+        <span>✓</span>
+        <h3>Kelola Kuis</h3>
+        <p>Buat kuis untuk setiap minggu.</p>
+      </button>
+
+      <button onClick={() => setActiveMenu('Pengumpulan Tugas Peserta')}>
+        <span>📂</span>
+        <h3>Pengumpulan Tugas</h3>
+        <p>Periksa tugas yang dikirim peserta.</p>
+      </button>
+
+      <button onClick={() => setActiveMenu('Data Peserta')}>
+        <span>👥</span>
+        <h3>Data Peserta</h3>
+        <p>Lihat data peserta program.</p>
+      </button>
+    </div>
+  </div>
+)}       
 {activeMenu === 'Beranda' && (
   <>
     <div className="participant-hero">
