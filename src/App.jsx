@@ -358,28 +358,24 @@ if (session) {
 
   <div className="ukhuwah-values-grid">
     <div className="ukhuwah-value-card">
-      <span>01</span>
       <div className="ukhuwah-value-symbol">✧</div>
       <h3>Ta'aruf</h3>
       <p>Saling mengenal dan membangun hubungan yang baik.</p>
     </div>
 
     <div className="ukhuwah-value-card">
-      <span>02</span>
       <div className="ukhuwah-value-symbol">❖</div>
       <h3>Tafahum</h3>
       <p>Saling memahami dan menghargai perbedaan.</p>
     </div>
 
     <div className="ukhuwah-value-card">
-      <span>03</span>
       <div className="ukhuwah-value-symbol">✦</div>
       <h3>Ta'awun</h3>
       <p>Saling membantu dan mendukung dalam kebaikan.</p>
     </div>
 
     <div className="ukhuwah-value-card">
-      <span>04</span>
       <div className="ukhuwah-value-symbol">❋</div>
       <h3>Takaful</h3>
       <p>Saling menjaga, melindungi, dan peduli satu sama lain.</p>
