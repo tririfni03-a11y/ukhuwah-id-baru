@@ -1927,9 +1927,7 @@ const handleDeleteMaterial = async (item) => {
     )}
   </div>
 )}
-
-
-          
+        
 {activeMenu === 'Perpustakaan Materi' && (
   <div className="participant-section-card">
     <h1>📚 Perpustakaan Materi</h1>
@@ -1974,21 +1972,23 @@ const handleDeleteMaterial = async (item) => {
                   Buka Materi
                 </button>
 
-                <button
-  type="button"
-  onClick={() => handleDeleteMaterial(item)}
-  style={{
-    marginLeft: 10,
-    background: '#b94b4b',
-    color: 'white',
-    border: 'none',
-    padding: '9px 16px',
-    borderRadius: 8,
-    cursor: 'pointer'
-  }}
->
-  Hapus
-</button>
+{profile?.role === 'admin' && (
+  <button
+    type="button"
+    onClick={() => handleDeleteMaterial(item)}
+    style={{
+      marginLeft: 10,
+      background: '#b94b4b',
+      color: 'white',
+      border: 'none',
+      padding: '9px 16px',
+      borderRadius: 8,
+      cursor: 'pointer'
+    }}
+  >
+    Hapus
+  </button>
+)}
               </div>
             ))
           )}
