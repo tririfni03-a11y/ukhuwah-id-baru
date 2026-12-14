@@ -594,6 +594,7 @@ const handleDeleteMaterial = async (item) => {
 )}       
 
 
+
 {activeMenu === 'Kelola Materi' && (
   <div className="admin-dashboard">
     <div className="participant-hero">
@@ -665,7 +666,6 @@ const handleDeleteMaterial = async (item) => {
       <button type="submit" disabled={materialLoading}>
         {materialLoading ? 'Mengunggah...' : 'Unggah Materi'}
       </button>
-    
     </form>
 
     <div className="material-list">
@@ -683,37 +683,43 @@ const handleDeleteMaterial = async (item) => {
             {weekMaterials.length === 0 ? (
               <p>Belum ada materi.</p>
             ) : (
-             
-weekMaterials.map((item) => (
-  <div key={item.id} className="material-item">
-    <strong>{item.category}</strong>
-    <p>{item.title}</p>
-    <p>{item.description}</p>
+              weekMaterials.map((item) => (
+                <div key={item.id} className="material-item">
+                  <strong>{item.category}</strong>
+                  <p>{item.title}</p>
+                  <p>{item.description}</p>
 
-    <button
-      type="button"
-      onClick={() => handleOpenMaterial(item.file_url)}
-    >
-      Lihat File
-    </button>
+                  <button
+                    type="button"
+                    onClick={() => handleOpenMaterial(item.file_url)}
+                  >
+                    Lihat File
+                  </button>
 
-    <button
-      type="button"
-      onClick={() => handleDeleteMaterial(item)}
-      style={{
-        marginLeft: 10,
-        background: '#b94b4b',
-        color: 'white',
-        border: 'none',
-        padding: '9px 16px',
-        borderRadius: 8,
-        cursor: 'pointer'
-      }}
-    >
-      Hapus
-    </button>
+                  <button
+                    type="button"
+                    onClick={() => handleDeleteMaterial(item)}
+                    style={{
+                      marginLeft: 10,
+                      background: '#b94b4b',
+                      color: 'white',
+                      border: 'none',
+                      padding: '9px 16px',
+                      borderRadius: 8,
+                      cursor: 'pointer'
+                    }}
+                  >
+                    Hapus
+                  </button>
+                </div>
+              ))
+            )}
+          </div>
+        );
+      })}
+    </div>
   </div>
-))
+)}
 
 
 {activeMenu === 'Beranda' && (
