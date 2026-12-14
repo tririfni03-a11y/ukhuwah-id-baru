@@ -2378,3 +2378,105 @@ footer {
     display: none;
   }
 }
+/* =================================
+   DASHBOARD ADMIN UKHUWAH.ID
+================================= */
+
+.admin-dashboard {
+  width: 100%;
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.admin-dashboard .participant-hero {
+  min-height: 260px;
+  padding: 45px;
+  border-radius: 24px;
+  background: linear-gradient(120deg, #244f3d, #648b72);
+  box-shadow: 0 12px 30px rgba(30, 70, 50, 0.12);
+  margin-bottom: 35px;
+}
+
+.admin-dashboard .participant-hero h1 {
+  color: #ffffff;
+  font-size: clamp(30px, 4vw, 43px);
+  line-height: 1.25;
+  margin: 15px 0;
+}
+
+.admin-dashboard .participant-hero p {
+  color: #edf5ed;
+  max-width: 600px;
+  line-height: 1.8;
+}
+
+.admin-dashboard-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 25px;
+}
+
+.admin-dashboard-cards button {
+  min-height: 175px;
+  padding: 28px;
+  border: 1px solid #e0e9df;
+  border-radius: 20px;
+  background: #ffffff;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(30, 70, 50, 0.07);
+  transition: 0.25s ease;
+}
+
+.admin-dashboard-cards button:hover {
+  transform: translateY(-5px);
+  border-color: #a8c4a9;
+  box-shadow: 0 12px 25px rgba(30, 70, 50, 0.13);
+}
+
+.admin-dashboard-cards button span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  background: #e7f0e6;
+  font-size: 25px;
+  margin-bottom: 15px;
+}
+
+.admin-dashboard-cards button h3 {
+  color: #244f3d;
+  font-size: 19px;
+  margin: 5px 0 10px;
+}
+
+.admin-dashboard-cards button p {
+  color: #718076;
+  line-height: 1.6;
+  margin: 0;
+}
+
+@media (max-width: 700px) {
+  .admin-dashboard {
+    padding: 12px;
+  }
+
+  .admin-dashboard .participant-hero {
+    padding: 28px 22px;
+    min-height: 220px;
+  }
+
+  .admin-dashboard-cards {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .admin-dashboard-cards button {
+    min-height: 145px;
+    padding: 22px;
+  }
+}
