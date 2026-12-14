@@ -568,7 +568,7 @@ const menuItems = profile?.role === 'admin'
 
       {[2, 3, 4, 5, 6, 7].map((week) => {
         const weekMaterials = materials.filter(
-          (item) => Number(item.week) === week
+          (item) => Number(item.week_id) === week
         );
 
         return (
@@ -792,7 +792,7 @@ const menuItems = profile?.role === 'admin'
       ];
 
       const weekMaterials = materials
-        .filter((item) => Number(item.week) === week)
+        .filter((item) => Number(item.week_id) === week)
         .sort(
           (a, b) =>
             categoryOrder.indexOf(a.category) -
