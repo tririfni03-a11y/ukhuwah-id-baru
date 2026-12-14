@@ -1826,3 +1826,229 @@ footer {
     font-size: 20px !important;
   }
 }
+
+/* =====================================
+   UKHUWAH.ID — DASHBOARD PREMIUM
+   Emerald • Sage • Champagne Gold
+===================================== */
+
+/* LAYOUT */
+.participant-dashboard {
+  background: #f5f7f2 !important;
+  gap: 0;
+}
+
+/* SIDEBAR */
+.participant-sidebar {
+  width: 265px !important;
+  padding: 30px 20px !important;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(222,190,120,.18), transparent 28%),
+    linear-gradient(160deg, #063b2e, #075640 65%, #124a38) !important;
+}
+
+.participant-brand {
+  text-align: center;
+  padding-bottom: 28px !important;
+}
+
+.participant-brand h2 {
+  font-size: 25px !important;
+  letter-spacing: .5px;
+}
+
+.participant-brand p {
+  font-size: 12px;
+  letter-spacing: .5px;
+}
+
+.participant-nav {
+  min-height: 48px;
+  margin: 5px 0 !important;
+  padding: 12px 15px !important;
+  border-radius: 13px !important;
+  font-size: 14px !important;
+}
+
+.participant-nav.active {
+  background: linear-gradient(110deg, #e9d19a, #f8e9c5) !important;
+  color: #124633 !important;
+}
+
+/* TOPBAR */
+.participant-topbar {
+  min-height: 82px !important;
+  padding: 14px 28px !important;
+  background: #fff !important;
+  border-bottom: 1px solid #e7eadf;
+}
+
+.participant-topbar-title {
+  font-size: 21px !important;
+  font-weight: 800;
+}
+
+.participant-logout {
+  padding: 11px 20px !important;
+  border-radius: 30px !important;
+}
+
+/* KONTEN */
+.participant-content {
+  padding: 24px !important;
+}
+
+/* HERO BANNER */
+.participant-hero {
+  min-height: 300px !important;
+  padding: 35px 42px !important;
+  border-radius: 22px !important;
+  background:
+    linear-gradient(90deg,
+      rgba(5, 53, 39, .88),
+      rgba(9, 69, 49, .65) 52%,
+      rgba(9, 69, 49, .12)
+    ),
+    url("https://raw.githubusercontent.com/tririfni03-a11y/ukhuwah-id-baru/main/bullying-campus.jpg.jpeg")
+    center 40% / cover no-repeat !important;
+  box-shadow: 0 12px 30px rgba(18, 63, 48, .12);
+}
+
+.participant-hero-copy {
+  max-width: 600px !important;
+}
+
+.participant-eyebrow {
+  background: #e8d5a7 !important;
+  color: #174a37 !important;
+  letter-spacing: 1.5px;
+}
+
+.participant-hero h1 {
+  color: #fff !important;
+  font-size: clamp(30px, 3.5vw, 44px) !important;
+}
+
+.participant-hero p {
+  color: #f3f5ed !important;
+  font-size: 14px;
+}
+
+.participant-primary-button {
+  background: linear-gradient(110deg, #0c684b, #218365) !important;
+  border: 1px solid rgba(255,255,255,.25) !important;
+  border-radius: 30px !important;
+}
+
+/* NILAI UKHUWAH */
+.participant-values {
+  gap: 12px !important;
+  margin-top: 16px !important;
+}
+
+.participant-value-card {
+  min-height: 125px;
+  padding: 19px !important;
+  border-radius: 17px !important;
+  border: 1px solid rgba(35, 75, 51, .08) !important;
+  box-shadow: 0 5px 16px rgba(30, 65, 44, .06) !important;
+}
+
+.participant-value-icon {
+  font-size: 32px !important;
+}
+
+.participant-value-card h3 {
+  font-size: 15px !important;
+  font-weight: 800;
+}
+
+.participant-value-card p {
+  font-size: 11px !important;
+  line-height: 1.6 !important;
+}
+
+/* JUDUL PERJALANAN */
+.participant-learning-heading {
+  margin: 28px 0 15px !important;
+}
+
+.participant-learning-heading h2 {
+  font-size: 24px !important;
+}
+
+.participant-learning-heading > span {
+  padding: 9px 16px !important;
+  border-radius: 30px;
+  background: #f4ead4;
+  color: #795e2e;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+/* KARTU MINGGU */
+.participant-weeks {
+  gap: 13px !important;
+}
+
+.participant-week-card {
+  min-height: 112px;
+  padding: 11px !important;
+  border-radius: 17px !important;
+  background: linear-gradient(145deg, #fff, #f5f7f0) !important;
+  border: 1px solid #e5e9df !important;
+  box-shadow: 0 5px 16px rgba(30, 65, 44, .06) !important;
+}
+
+.participant-week-icon {
+  width: 82px !important;
+  height: 82px !important;
+  border-radius: 15px !important;
+  font-size: 35px !important;
+  background: linear-gradient(145deg, #e0eddf, #f5e9ce) !important;
+}
+
+.participant-week-info h3 {
+  font-size: 13px !important;
+  line-height: 1.4;
+}
+
+.participant-week-link {
+  display: inline-block;
+  padding: 6px 13px;
+  border-radius: 20px;
+  background: #f5e5c2;
+  color: #684c21 !important;
+  font-size: 10px !important;
+}
+
+/* PESAN PENUTUP */
+.participant-message {
+  margin-top: 18px !important;
+  padding: 24px !important;
+  border-radius: 18px !important;
+  background: linear-gradient(110deg, #0d503b, #39745a) !important;
+  color: white !important;
+  text-align: center;
+}
+
+.participant-message strong,
+.participant-message p {
+  color: #fff !important;
+}
+
+@media (max-width: 700px) {
+  .participant-content {
+    padding: 15px !important;
+  }
+
+  .participant-hero {
+    min-height: 320px !important;
+    padding: 25px !important;
+    background-position: 55% center !important;
+  }
+
+  .participant-values {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
