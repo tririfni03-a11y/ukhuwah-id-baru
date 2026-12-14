@@ -193,10 +193,6 @@ const loadTaskSubmissions = async () => {
   }
 };
 
-  
-const [participants, setParticipants] = useState([]);
-const [participantLoading, setParticipantLoading] = useState(false);
-
 const loadParticipants = async () => {
   setParticipantLoading(true);
 
