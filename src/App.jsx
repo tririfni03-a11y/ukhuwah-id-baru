@@ -1777,11 +1777,15 @@ const handleDeleteMaterial = async (item) => {
             {item.description && <p>{item.description}</p>}
 
             {item.file_url && (
-              <MaterialPreview
-                item={item}
-                onOpen={() => handleOpenMaterial(item)}
-              />
-            )}
+  <button
+    type="button"
+    onClick={() => handleOpenMaterial(item)}
+    className="participant-primary-button"
+    style={{ marginTop: 12 }}
+  >
+    Buka Materi →
+  </button>
+)}
             {profile?.role === 'admin' && (
   <button
     type="button"
