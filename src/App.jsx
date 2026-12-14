@@ -103,6 +103,15 @@ const [materialDescription, setMaterialDescription] = useState('');
 const [materialFile, setMaterialFile] = useState(null);
 const [materialLoading, setMaterialLoading] = useState(false);
 
+  
+const [taskWeek, setTaskWeek] = useState('2');
+const [taskTitle, setTaskTitle] = useState('');
+const [taskInstruction, setTaskInstruction] = useState('');
+const [taskDueDate, setTaskDueDate] = useState('');
+const [taskLoading, setTaskLoading] = useState(false);
+const [tasks, setTasks] = useState([]);
+
+
   const loadMaterials = async () => {
   const { data, error } = await supabase
     .from('materials')
@@ -118,6 +127,70 @@ const [materialLoading, setMaterialLoading] = useState(false);
 
   setMaterials(data || []);
 };
+  const loadTasks = async () => {
+  const { data, error } = await supabase
+    .from('tasks')
+    .select('*')
+    .eq('is_active', true)
+    .order('week_id', { ascending: true })
+    .order('created_at', { ascending: true });
+
+  if (error) {
+    console.error('Gagal memuat tugas:', error.message);
+    return;
+  }
+
+  setTasks(data || []);
+};
+
+const handleUploadTask = async (e) => {
+  e.preventDefault();
+
+  if (!taskTitle.trim()) {
+    alert('Judul tugas wajib diisi.');
+    return;
+  }
+
+  if (!taskInstruction.trim()) {
+    alert('Instruksi tugas wajib diisi.');
+    return;
+  }
+
+  if (!taskDueDate) {
+    alert('Batas pengumpulan tugas wajib diisi.');
+    return;
+  }
+
+  setTaskLoading(true);
+
+  try {
+    const { error } = await supabase
+      .from('tasks')
+      .insert({
+        week_id: Number(taskWeek),
+        title: taskTitle.trim(),
+        instruction: taskInstruction.trim(),
+        due_date: taskDueDate,
+        is_active: true
+      });
+
+    if (error) throw error;
+
+    alert('Tugas berhasil disimpan!');
+
+    setTaskTitle('');
+    setTaskInstruction('');
+    setTaskDueDate('');
+
+    await loadTasks();
+  } catch (error) {
+    console.error('Gagal menyimpan tugas:', error);
+    alert(`Gagal menyimpan tugas: ${error.message}`);
+  } finally {
+    setTaskLoading(false);
+  }
+};
+  
   const handleUploadMaterial = async (e) => {
   e.preventDefault();
 
@@ -594,7 +667,6 @@ const handleDeleteMaterial = async (item) => {
 )}       
 
 
-
 {activeMenu === 'Kelola Materi' && (
   <div className="admin-dashboard">
     <div className="participant-hero">
@@ -721,6 +793,93 @@ const handleDeleteMaterial = async (item) => {
   </div>
 )}
 
+          {activeMenu === 'Kelola Tugas' && (
+  <div className="admin-dashboard">
+    <div className="participant-hero">
+      <div className="participant-hero-copy">
+        <span className="participant-eyebrow">
+          ADMINISTRATOR UKHUWAH.ID
+        </span>
+        <h1>Kelola Tugas Pembelajaran</h1>
+        <p>Buat dan atur tugas peserta untuk setiap minggu.</p>
+      </div>
+    </div>
+
+    <form onSubmit={handleUploadTask} className="material-form">
+      <h2>Buat Tugas Baru</h2>
+
+      <label>Minggu Pembelajaran</label>
+      <select
+        value={taskWeek}
+        onChange={(e) => setTaskWeek(e.target.value)}
+      >
+        {[2, 3, 4, 5, 6, 7].map((week) => (
+          <option key={week} value={week}>
+            Minggu {week}
+          </option>
+        ))}
+      </select>
+
+      <label>Judul Tugas</label>
+      <input
+        type="text"
+        value={taskTitle}
+        onChange={(e) => setTaskTitle(e.target.value)}
+        placeholder="Masukkan judul tugas"
+        required
+      />
+
+      <label>Instruksi Tugas</label>
+      <textarea
+        value={taskInstruction}
+        onChange={(e) => setTaskInstruction(e.target.value)}
+        placeholder="Tuliskan petunjuk pengerjaan tugas"
+        rows="5"
+        required
+      />
+
+      <label>Batas Pengumpulan</label>
+      <input
+        type="date"
+        value={taskDueDate}
+        onChange={(e) => setTaskDueDate(e.target.value)}
+        required
+      />
+
+      <button type="submit" disabled={taskLoading}>
+        {taskLoading ? 'Menyimpan...' : 'Simpan Tugas'}
+      </button>
+    </form>
+
+    <div className="material-list">
+      <h2>Tugas yang Sudah Dibuat</h2>
+
+      {[2, 3, 4, 5, 6, 7].map((week) => {
+        const weekTasks = tasks.filter(
+          (item) => Number(item.week_id) === week
+        );
+
+        return (
+          <div key={week} className="material-week">
+            <h3>Minggu {week}</h3>
+
+            {weekTasks.length === 0 ? (
+              <p>Belum ada tugas.</p>
+            ) : (
+              weekTasks.map((item) => (
+                <div key={item.id} className="material-item">
+                  <strong>{item.title}</strong>
+                  <p>{item.instruction}</p>
+                  <p>Batas pengumpulan: {item.due_date}</p>
+                </div>
+              ))
+            )}
+          </div>
+        );
+      })}
+    </div>
+  </div>
+)}
 
 {activeMenu === 'Beranda' && (
   <>
