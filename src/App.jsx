@@ -970,8 +970,10 @@ const handleOpenMaterial = async (item) => {
     console.log('Path file:', item.file_url);
 console.log('Signed URL:', data?.signedUrl);
 
-    setPreviewMaterial(item);
-    setPreviewUrl(data.signedUrl);
+   setPreviewMaterial(item);
+setPreviewUrl(data.signedUrl);
+
+console.log('PREVIEW STATE DIATUR', item.file_url);
   } catch (error) {
     console.error('Gagal membuka materi:', error);
     alert('Materi belum dapat ditampilkan. Silakan coba lagi.');
