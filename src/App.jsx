@@ -331,21 +331,79 @@ if (session) {
       </div>
     </div>
 
-    <div className="participant-values">
-      {values.map((value) => (
-        <div
-          className="participant-value-card"
-          key={value.title}
-          style={{ background: value.color }}
-        >
-          <div className="participant-value-icon">
-            {value.icon}
-          </div>
-          <h3>{value.title}</h3>
-          <p>{value.desc}</p>
-        </div>
-      ))}
+    
+<div className="participant-values">
+  {values.map((value) => (
+    <div
+      className="participant-value-card"
+      key={value.title}
+      style={{ background: value.color }}
+    >
+      <div className="participant-value-icon">{value.icon}</div>
+      <h3>{value.title}</h3>
+      <p>{value.desc}</p>
     </div>
+  ))}
+</div>
+
+<section className="ukhuwah-values-section">
+  <div className="ukhuwah-section-heading">
+    <span className="participant-eyebrow">LANDASAN KEBERSAMAAN</span>
+    <h2>Nilai-Nilai Ukhuwah</h2>
+    <p>
+      Membangun persaudaraan melalui sikap saling mengenal,
+      memahami, menolong, dan menjaga.
+    </p>
+  </div>
+
+  <div className="ukhuwah-values-grid">
+    <div className="ukhuwah-value-card">
+      <span>01</span>
+      <div className="ukhuwah-value-symbol">✧</div>
+      <h3>Ta'aruf</h3>
+      <p>Saling mengenal dan membangun hubungan yang baik.</p>
+    </div>
+
+    <div className="ukhuwah-value-card">
+      <span>02</span>
+      <div className="ukhuwah-value-symbol">❖</div>
+      <h3>Tafahum</h3>
+      <p>Saling memahami dan menghargai perbedaan.</p>
+    </div>
+
+    <div className="ukhuwah-value-card">
+      <span>03</span>
+      <div className="ukhuwah-value-symbol">✦</div>
+      <h3>Ta'awun</h3>
+      <p>Saling membantu dan mendukung dalam kebaikan.</p>
+    </div>
+
+    <div className="ukhuwah-value-card">
+      <span>04</span>
+      <div className="ukhuwah-value-symbol">❋</div>
+      <h3>Takaful</h3>
+      <p>Saling menjaga, melindungi, dan peduli satu sama lain.</p>
+    </div>
+  </div>
+</section>
+
+<section className="ukhuwah-material-section">
+  <div className="ukhuwah-material-content">
+    <span className="participant-eyebrow">RUANG PENGETAHUAN</span>
+    <h2>Mengenal Lebih Dekat Makna Ukhuwah</h2>
+    <p>
+      Ukhuwah bukan sekadar hubungan pertemanan,
+      tetapi ikatan persaudaraan yang tumbuh melalui
+      kepedulian, kasih sayang, dan saling menghormati.
+    </p>
+    <div className="ukhuwah-material-note">
+      Bersama membangun lingkungan yang aman,
+      nyaman, dan bebas dari perundungan.
+    </div>
+  </div>
+  <div className="ukhuwah-material-decoration">❋</div>
+</section>
+
 
     <div className="participant-message">
       <strong>💚 Pesan untuk kita semua</strong>
