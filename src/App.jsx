@@ -94,6 +94,13 @@ export default function App() {
       authListener.subscription.unsubscribe();
     };
   }, []);
+    useEffect(() => {
+    if (!profileLoading && profile) {
+      setActiveMenu(
+        profile.role === 'admin' ? 'Beranda Admin' : 'Beranda'
+      );
+    }
+  }, [profile, profileLoading]);
 
   const handleLogout = async () => {
     const { error } = await supabase.auth.signOut();
