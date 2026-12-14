@@ -220,13 +220,33 @@ if (session) {
     'Peserta';
 
   const values = [
-    { icon: '🤝', title: 'Peduli', desc: 'Kepedulian membuat kita lebih kuat.', color: '#edf3e8' },
-    { icon: '🛡️', title: 'Menghargai', desc: 'Perbedaan bukan alasan untuk merendahkan.', color: '#e5f1ef' },
-    { icon: '🫶', title: 'Melindungi', desc: 'Bersama menciptakan lingkungan aman.', color: '#f7e9df' },
-    { icon: '💚', title: 'Menghormati', desc: 'Rasa hormat membangun kedamaian.', color: '#f8f0df' }
-  ];
+  {
+    icon: '✧',
+    title: 'Peduli',
+    desc: 'Kepedulian membuat kita lebih kuat.',
+    color: '#E4EFE5'
+  },
+  {
+    icon: '❖',
+    title: 'Menghargai',
+    desc: 'Perbedaan bukan alasan untuk merendahkan.',
+    color: '#DFEBEA'
+  },
+  {
+    icon: '✦',
+    title: 'Melindungi',
+    desc: 'Bersama menciptakan lingkungan aman.',
+    color: '#F2E5D7'
+  },
+  {
+    icon: '❋',
+    title: 'Menghormati',
+    desc: 'Rasa hormat membangun kedamaian.',
+    color: '#F1EBD9'
+  }
+];
 
-  const weekIcons = ['📣', '🚫', '💭', '🗣️', '⚠️', '🛡️', '🌱', '🏅'];
+  const weekIcons = ['✦', '◎', '◈', '◇', '○', '✧', '❋', '✺'];
 
   const menuItems = [
     { name: 'Beranda', icon: '⌂' },
