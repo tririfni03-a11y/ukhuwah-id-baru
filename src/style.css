@@ -2480,3 +2480,57 @@ footer {
     padding: 22px;
   }
 }
+
+/* PERPUSTAKAAN MATERI - KARTU PER MINGGU */
+.material-week {
+  background: #f0f5ef;
+  border: 1px solid #d5e3d5;
+  border-radius: 18px;
+  padding: 20px;
+  margin-top: 22px;
+  box-shadow: 0 5px 18px rgba(31, 70, 48, 0.07);
+}
+
+.material-week h2 {
+  color: #285b40;
+  font-size: 20px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #d5e3d5;
+}
+
+.material-item {
+  background: #ffffff;
+  border: 1px solid #e1e9df;
+  border-radius: 13px;
+  padding: 16px;
+  margin-bottom: 13px;
+}
+
+.material-item h3 {
+  color: #668b70;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.material-item p {
+  color: #405747;
+  line-height: 1.6;
+}
+
+@media (min-width: 900px) {
+  .participant-section-card:has(.material-week) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .participant-section-card:has(.material-week) > h1,
+  .participant-section-card:has(.material-week) > p {
+    grid-column: 1 / -1;
+  }
+
+  .material-week {
+    margin-top: 0;
+  }
+}
