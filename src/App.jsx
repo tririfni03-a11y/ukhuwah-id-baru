@@ -933,6 +933,15 @@ const handleDeleteMaterial = async (item) => {
 
                   
 {profile?.role === 'admin' && (
+  
+<button
+  type="button"
+  onClick={() => handleOpenMaterial(item)}
+>
+  Lihat File
+</button>
+
+{profile?.role === 'admin' && (
   <button
     type="button"
     onClick={() => handleDeleteMaterial(item)}
@@ -949,6 +958,7 @@ const handleDeleteMaterial = async (item) => {
     Hapus
   </button>
 )}
+                  
                   >
                     Lihat File
                   </button>
@@ -1602,6 +1612,23 @@ const handleDeleteMaterial = async (item) => {
                 onOpen={() => handleOpenMaterial(item)}
               />
             )}
+            {profile?.role === 'admin' && (
+  <button
+    type="button"
+    onClick={() => handleDeleteMaterial(item)}
+    style={{
+      marginTop: 12,
+      background: '#b94b4b',
+      color: 'white',
+      border: 'none',
+      padding: '9px 16px',
+      borderRadius: 8,
+      cursor: 'pointer'
+    }}
+  >
+    Hapus
+  </button>
+)}
           </div>
         ))}
     </div>
