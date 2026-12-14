@@ -2,6 +2,80 @@ import React, { useEffect, useState } from 'react';
 import { supabase } from './supabase';
 import './style.css';
 
+function MaterialPreview({ item, onOpen }) {
+  const fileUrl = item.file_url || '';
+  const extension = fileUrl.split('?')[0].split('.').pop().toLowerCase();
+
+  const [previewUrl, setPreviewUrl] = React.useState('');
+
+  React.useEffect(() => {
+    let active = true;
+
+    const getPreview = async () => {
+      const { data, error } = await supabase.storage
+        .from('ukhuwah-materials')
+        .createSignedUrl(fileUrl, 3600);
+
+      if (!error && active) {
+        setPreviewUrl(data.signedUrl);
+      }
+    };
+
+    if (fileUrl) getPreview();
+
+    return () => {
+      active = false;
+    };
+  }, [fileUrl]);
+
+  if (!previewUrl) {
+    return <p>Memuat pratinjau materi...</p>;
+  }
+
+  if (['pdf'].includes(extension)) {
+    return (
+      <iframe
+        src={previewUrl}
+        title={item.title}
+        width="100%"
+        height="650"
+        style={{ border: 'none', borderRadius: 12 }}
+      />
+    );
+  }
+
+  if (['jpg', 'jpeg', 'png', 'webp', 'gif'].includes(extension)) {
+    return (
+      <img
+        src={previewUrl}
+        alt={item.title}
+        style={{
+          width: '100%',
+          maxHeight: 650,
+          objectFit: 'contain',
+          borderRadius: 12
+        }}
+      />
+    );
+  }
+
+  if (['mp4', 'webm', 'ogg'].includes(extension)) {
+    return (
+      <video
+        src={previewUrl}
+        controls
+        style={{ width: '100%', borderRadius: 12 }}
+      />
+    );
+  }
+
+  return (
+    <button onClick={onOpen} className="participant-primary-button">
+      Buka atau unduh materi
+    </button>
+  );
+}
+
 export default function App() {
   const [mode, setMode] = useState('login');
   const [showLogin, setShowLogin] = useState(false);
@@ -753,25 +827,77 @@ const menuItems = profile?.role === 'admin'
   </>
 )}
 
-          {activeMenu === 'Detail Minggu' && (
-            <div className="participant-section-card">
-              <button
-                onClick={() => setActiveMenu('Pembelajaran')}
-                className="participant-primary-button"
-              >
-                ← Kembali
-              </button>
-              <div style={{ fontSize: 55, marginTop: 20 }}>
-                {weekIcons[selectedWeek - 1]}
-              </div>
-              <h1>Minggu {selectedWeek}</h1>
-              <h2>{weeks[selectedWeek - 1]}</h2>
-              <p>
-                Materi, tugas, dan kuis minggu ini akan ditampilkan
-                setelah materi diunggah oleh admin.
-              </p>
-            </div>
-          )}
+          
+{activeMenu === 'Detail Minggu' && (
+  <div className="participant-section-card">
+    <button
+      onClick={() => setActiveMenu('Pembelajaran')}
+      className="participant-primary-button"
+    >
+      ← Kembali
+    </button>
+
+    <div style={{ fontSize: 55, marginTop: 20 }}>
+      {weekIcons[selectedWeek - 1]}
+    </div>
+
+    <h1>Minggu {selectedWeek}</h1>
+    <h2>{weeks[selectedWeek - 1]}</h2>
+
+    <p>Pelajari materi berikut secara berurutan.</p>
+
+    <div className="materials-list">
+      {materials
+        .filter(item => Number(item.week_id) === selectedWeek)
+        .sort((a, b) => {
+          const order = [
+            'Mind Mapping',
+            'Qiraah Ayat',
+            'Qiraah Hadis',
+            'PPT',
+            'Video Penjelasan Materi',
+            'Kisah Inspiratif',
+            'Video Role Playing',
+            'Studi Kasus'
+          ];
+
+          return order.indexOf(a.category) - order.indexOf(b.category);
+        })
+        .map((item, index) => (
+          <div
+            key={item.id}
+            className="material-card"
+            style={{
+              marginTop: 20,
+              padding: 20,
+              border: '1px solid #dce8dc',
+              borderRadius: 14
+            }}
+          >
+            <span>Materi {index + 1}</span>
+            <h3>{item.category}</h3>
+            <h2>{item.title}</h2>
+
+            {item.description && <p>{item.description}</p>}
+
+            {item.file_url && (
+              <MaterialPreview
+                item={item}
+                onOpen={() => handleOpenMaterial(item)}
+              />
+            )}
+          </div>
+        ))}
+    </div>
+
+    {materials.filter(
+      item => Number(item.week_id) === selectedWeek
+    ).length === 0 && (
+      <p>Belum ada materi untuk minggu ini.</p>
+    )}
+  </div>
+)}
+
 
           
 {activeMenu === 'Perpustakaan Materi' && (
