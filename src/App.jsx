@@ -1742,43 +1742,6 @@ const handleDeleteMaterial = async (item) => {
 
     <p>Pelajari materi berikut secara berurutan.</p>
 
-    {profile?.role !== 'admin' && (
-      <button
-        type="button"
-        onClick={() =>
-          updateLearningProgress(
-            Number(previewMaterial.week_id),
-            { material_completed: true }
-          )
-        }
-        disabled={learningProgress.some(
-          item =>
-            Number(item.week_id) === Number(previewMaterial.week_id) &&
-            item.material_completed
-        )}
-      >
-        {learningProgress.some(
-          item =>
-            Number(item.week_id) === Number(previewMaterial.week_id) &&
-            item.material_completed
-        )
-          ? '✅ Materi Minggu Ini Selesai'
-          : 'Tandai Materi Selesai'}
-      </button>
-    )}
-
-    <button
-      type="button"
-      onClick={() => {
-        setPreviewMaterial(null);
-        setPreviewUrl('');
-      }}
-    >
-      Tutup Materi
-    </button>
-  </div>
-)}
-
     <div className="materials-list">
       {materials
         .filter(item => Number(item.week_id) === selectedWeek)
@@ -1861,7 +1824,30 @@ const handleDeleteMaterial = async (item) => {
     <h2>{previewMaterial.title}</h2>
     <p>{previewMaterial.description}</p>
 
-    
+        {profile?.role !== 'admin' && (
+      <button
+        type="button"
+        onClick={() =>
+          updateLearningProgress(
+            Number(previewMaterial.week_id),
+            { material_completed: true }
+          )
+        }
+      >
+        Tandai Materi Selesai
+      </button>
+    )}
+
+    <button
+      type="button"
+      onClick={() => {
+        setPreviewMaterial(null);
+        setPreviewUrl('');
+      }}
+    >
+      Tutup Materi
+    </button>
+
 {previewUrl && (
   <>
     {/\.(png|jpg|jpeg|gif|webp)$/i.test(previewMaterial.file_url) ? (
@@ -1902,8 +1888,9 @@ const handleDeleteMaterial = async (item) => {
       >
         Buka atau unduh file materi
       </a>
-       )}
+          )}
   </>
+)}
   </div>
 )}
         
