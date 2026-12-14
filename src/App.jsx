@@ -695,20 +695,6 @@ const handleOpenMaterial = async (item) => {
     alert('Materi belum dapat ditampilkan. Silakan coba lagi.');
   }
 };
-
-  try {
-    const { data, error } = await supabase.storage
-      .from('ukhuwah-materials')
-      .createSignedUrl(filePath, 3600);
-
-    if (error) throw error;
-
-    window.open(data.signedUrl, '_blank', 'noopener,noreferrer');
-  } catch (error) {
-    console.error('Gagal membuka materi:', error);
-    alert('Materi belum dapat dibuka. Silakan coba lagi.');
-  }
-};
   
 const handleDeleteMaterial = async (item) => {
   const confirmed = window.confirm(
