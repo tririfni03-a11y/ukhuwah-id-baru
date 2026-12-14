@@ -845,6 +845,65 @@ const menuItems = profile?.role === 'admin'
     <h2>{weeks[selectedWeek - 1]}</h2>
 
     <p>Pelajari materi berikut secara berurutan.</p>
+    
+{selectedWeek === 1 && (
+  <div
+    style={{
+      marginTop: 24,
+      padding: 24,
+      borderRadius: 16,
+      background: '#f0f6ef',
+      border: '1px solid #dce8dc',
+      lineHeight: 1.8
+    }}
+  >
+    <h2>MENGENAL UKHUWAH.ID</h2>
+    <h3>Ruang Kebersamaan untuk Membangun Pertemanan Positif</h3>
+
+    <p>
+      <strong>UKHUWAH.ID</strong> merupakan platform pembelajaran
+      dan pengembangan diri yang dirancang untuk membangun
+      lingkungan pertemanan yang positif, aman, harmonis,
+      dan bebas dari bullying.
+    </p>
+
+    <p>
+      Melalui platform ini, peserta diajak memahami fenomena
+      bullying, mengenali penyebab dan dampaknya, serta
+      mempelajari langkah pencegahan dan pemulihan melalui
+      pendekatan edukatif, reflektif, dan nilai-nilai keislaman.
+    </p>
+
+    <h3>Tujuan UKHUWAH.ID</h3>
+    <ol>
+      <li>Meningkatkan pemahaman tentang bullying dan dampaknya.</li>
+      <li>Menumbuhkan sikap empati, kepedulian, dan saling menghargai.</li>
+      <li>Membangun keberanian untuk mencegah bullying.</li>
+      <li>Mewujudkan lingkungan pertemanan yang aman dan saling mendukung.</li>
+    </ol>
+
+    <h3>Apa yang Akan Kamu Pelajari?</h3>
+    <p>
+      Peserta akan mengikuti pembelajaran selama delapan minggu
+      melalui materi visual, qiraah ayat dan hadis, video edukasi,
+      kisah inspiratif, studi kasus, tugas, kuis, serta refleksi diri.
+    </p>
+
+    <h3>Komitmen Bersama</h3>
+    <p>
+      Mari jadikan <strong>UKHUWAH.ID</strong> sebagai ruang untuk
+      bertumbuh bersama, saling menjaga, menghormati perbedaan,
+      dan membangun persaudaraan tanpa perundungan.
+    </p>
+
+    <p>
+      <strong>
+        Karena setiap orang berhak merasa aman, diterima, dan dihargai.
+      </strong>
+    </p>
+  </div>
+)}
+
 
     <div className="materials-list">
       {materials
