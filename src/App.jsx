@@ -1741,66 +1741,6 @@ const handleDeleteMaterial = async (item) => {
     <h2>{weeks[selectedWeek - 1]}</h2>
 
     <p>Pelajari materi berikut secara berurutan.</p>
-    
-
-{previewMaterial && (
-  <div
-    style={{
-      marginTop: 24,
-      padding: 20,
-      background: '#f0f6ef',
-      border: '1px solid #dce8dc',
-      borderRadius: 16
-    }}
-  >
-    <h2>{previewMaterial.title}</h2>
-    <p>{previewMaterial.description}</p>
-
-    
-{previewUrl && (
-  <>
-    {/\.(png|jpg|jpeg|gif|webp)$/i.test(previewMaterial.file_url) ? (
-      <img
-        src={previewUrl}
-        alt={previewMaterial.title}
-        style={{
-          width: '100%',
-          maxHeight: 600,
-          objectFit: 'contain',
-          borderRadius: 12,
-          background: 'white'
-        }}
-      />
-    ) : /\.(pdf)$/i.test(previewMaterial.file_url) ? (
-      <iframe
-        src={previewUrl}
-        title={previewMaterial.title}
-        width="100%"
-        height="600"
-        style={{
-          border: 'none',
-          borderRadius: 12,
-          background: 'white'
-        }}
-      />
-    ) : /\.(mp4|webm|ogg)$/i.test(previewMaterial.file_url) ? (
-      <video
-        src={previewUrl}
-        controls
-        style={{ width: '100%', maxHeight: 600 }}
-      />
-    ) : (
-      <a
-        href={previewUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Buka atau unduh file materi
-      </a>
-    )}
-  </>
-)}
-
 
     {profile?.role !== 'admin' && (
       <button
@@ -1906,6 +1846,64 @@ const handleDeleteMaterial = async (item) => {
       <p>Belum ada materi untuk minggu ini.</p>
     )}
   </div>
+)}
+
+        {previewMaterial && (
+  <div
+    style={{
+      marginTop: 24,
+      padding: 20,
+      background: '#f0f6ef',
+      border: '1px solid #dce8dc',
+      borderRadius: 16
+    }}
+  >
+    <h2>{previewMaterial.title}</h2>
+    <p>{previewMaterial.description}</p>
+
+    
+{previewUrl && (
+  <>
+    {/\.(png|jpg|jpeg|gif|webp)$/i.test(previewMaterial.file_url) ? (
+      <img
+        src={previewUrl}
+        alt={previewMaterial.title}
+        style={{
+          width: '100%',
+          maxHeight: 600,
+          objectFit: 'contain',
+          borderRadius: 12,
+          background: 'white'
+        }}
+      />
+    ) : /\.(pdf)$/i.test(previewMaterial.file_url) ? (
+      <iframe
+        src={previewUrl}
+        title={previewMaterial.title}
+        width="100%"
+        height="600"
+        style={{
+          border: 'none',
+          borderRadius: 12,
+          background: 'white'
+        }}
+      />
+    ) : /\.(mp4|webm|ogg)$/i.test(previewMaterial.file_url) ? (
+      <video
+        src={previewUrl}
+        controls
+        style={{ width: '100%', maxHeight: 600 }}
+      />
+    ) : (
+      <a
+        href={previewUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Buka atau unduh file materi
+      </a>
+    )}
+  </>
 )}
         
 {activeMenu === 'Perpustakaan Materi' && (
