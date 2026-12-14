@@ -1374,16 +1374,19 @@ footer {
 }
 
 .participant-week-icon {
-  width: 68px;
-  height: 68px;
-  flex-shrink: 0;
+  width: 54px;
+  height: 54px;
+  min-width: 54px;
   display: grid;
   place-items: center;
-  border-radius: 18px;
-  background: linear-gradient(145deg, #e3eee3, #f4ead8);
-  font-size: 30px;
-  box-shadow: 0 5px 14px rgba(35, 75, 53, 0.08);
+  border-radius: 15px;
+  background: linear-gradient(145deg, #e8f1e8, #f5eddf);
+  font-size: 21px;
+  font-weight: 600;
+  color: #54745e;
+  box-shadow: 0 3px 10px rgba(35, 75, 53, 0.07);
 }
+
 .participant-week-info {
   min-width: 0;
 }
@@ -1745,17 +1748,36 @@ footer {
 .participant-week-card {
   position: relative;
   overflow: hidden;
-  border: 1px solid #e4e8dc !important;
-  border-radius: 21px !important;
-  background: linear-gradient(145deg, #fffefa, #edf3e9) !important;
-  box-shadow: 0 8px 23px rgba(30, 65, 44, .055);
-  transition: all .25s ease;
+  border: 1px solid rgba(185, 202, 181, 0.65) !important;
+  border-radius: 20px !important;
+  background: linear-gradient(
+    125deg,
+    #f5f8f0 0%,
+    #e5efe5 48%,
+    #f3ead9 100%
+  ) !important;
+  box-shadow: 0 7px 20px rgba(35, 75, 53, 0.07);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .participant-week-card:hover {
-  transform: translateY(-5px);
-  border-color: #c5ad79 !important;
-  box-shadow: 0 15px 30px rgba(30, 65, 44, .11);
+  transform: translateY(-4px);
+  border-color: #bba574 !important;
+  box-shadow: 0 13px 26px rgba(35, 75, 53, 0.13);
+}
+
+.participant-week-icon {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #d5e5d7, #f1e5ce);
+  color: #42664e;
+  font-size: 19px;
+  font-weight: 600;
+  box-shadow: 0 3px 9px rgba(35, 75, 53, 0.08);
 }
 
 .participant-week-icon {
