@@ -305,54 +305,58 @@ if (session) {
         </header>
 
         <section className="participant-content">
-          {activeMenu === 'Beranda' && (
-            <>
-              <div className="participant-hero">
-                <div className="participant-hero-copy">
-                  <span className="participant-eyebrow">
-                    KAMPANYE ANTI-BULLYING
-                  </span>
-                  <h1>
-                    Bersama Melawan Bullying,
-                    <br />
-                    Membangun Ukhuwah.
-                  </h1>
-                  <p>
-                    Karena kita semua berharga dan berhak merasa aman.
-                    Mari membangun lingkungan pertemanan yang positif.
-                  </p>
-                  <button
-                    className="participant-primary-button"
-                    onClick={() => setActiveMenu('Pembelajaran')}
-                  >
-                    Mulai Pembelajaran →
-                  </button>
-                </div>
+          
+{activeMenu === 'Beranda' && (
+  <>
+    <div className="participant-hero">
+      <div className="participant-hero-copy">
+        <span className="participant-eyebrow">
+          KAMPANYE ANTI-BULLYING
+        </span>
+        <h1>
+          Bersama Melawan Bullying,
+          <br />
+          Membangun Ukhuwah.
+        </h1>
+        <p>
+          Karena kita semua berharga dan berhak merasa aman.
+          Mari membangun lingkungan pertemanan yang positif.
+        </p>
+        <button
+          className="participant-primary-button"
+          onClick={() => setActiveMenu('Pembelajaran')}
+        >
+          Mulai Pembelajaran →
+        </button>
+      </div>
+    </div>
 
-              <div className="participant-values">
-                {values.map((value) => (
-                  <div
-                    className="participant-value-card"
-                    key={value.title}
-                    style={{ background: value.color }}
-                  >
-                    <div className="participant-value-icon">{value.icon}</div>
-                    <h3>{value.title}</h3>
-                    <p>{value.desc}</p>
-                  </div>
-                ))}
-              </div>
+    <div className="participant-values">
+      {values.map((value) => (
+        <div
+          className="participant-value-card"
+          key={value.title}
+          style={{ background: value.color }}
+        >
+          <div className="participant-value-icon">
+            {value.icon}
+          </div>
+          <h3>{value.title}</h3>
+          <p>{value.desc}</p>
+        </div>
+      ))}
+    </div>
 
-              <div className="participant-message">
-                <strong>💚 Pesan untuk kita semua</strong>
-                <p>
-                  Tidak harus menjadi orang paling kuat untuk melindungi
-                  seseorang. Cukup berani peduli dan tidak membiarkan
-                  perundungan terjadi.
-                </p>
-              </div>
-            </>
-          )}
+    <div className="participant-message">
+      <strong>💚 Pesan untuk kita semua</strong>
+      <p>
+        Tidak harus menjadi orang paling kuat untuk melindungi
+        seseorang. Cukup berani peduli dan tidak membiarkan
+        perundungan terjadi.
+      </p>
+    </div>
+  </>
+)}
 
          {activeMenu === 'Pembelajaran' && (
   <>
