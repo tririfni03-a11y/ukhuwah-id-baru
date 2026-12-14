@@ -965,6 +965,8 @@ const handleOpenMaterial = async (item) => {
       .createSignedUrl(item.file_url, 3600);
 
     if (error) throw error;
+    console.log('Path file:', item.file_url);
+console.log('Signed URL:', data?.signedUrl);
 
     setPreviewMaterial(item);
     setPreviewUrl(data.signedUrl);
