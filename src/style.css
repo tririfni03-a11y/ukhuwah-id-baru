@@ -2234,14 +2234,27 @@ footer {
   gap: 15px;
 }
 
+
 .ukhuwah-value-card {
   position: relative;
   padding: 22px 17px;
-  border: 1px solid rgba(188, 204, 180, .6);
+  border: 1px solid rgba(188, 204, 180, .55);
   border-radius: 18px;
-  background: rgba(255, 255, 255, .8);
-  box-shadow: 0 6px 18px rgba(35, 75, 53, .06);
+  background: linear-gradient(145deg, #e5efe2, #d3e4d4);
+  box-shadow: 0 6px 18px rgba(35, 75, 53, .07);
   transition: .25s ease;
+}
+
+.ukhuwah-value-card:nth-child(2) {
+  background: linear-gradient(145deg, #dcece8, #c8e0d9);
+}
+
+.ukhuwah-value-card:nth-child(3) {
+  background: linear-gradient(145deg, #f5ead7, #ead8ba);
+}
+
+.ukhuwah-value-card:nth-child(4) {
+  background: linear-gradient(145deg, #e8e8d5, #d9dfc1);
 }
 
 .ukhuwah-value-card:hover {
@@ -2249,11 +2262,31 @@ footer {
   box-shadow: 0 12px 23px rgba(35, 75, 53, .12);
 }
 
-.ukhuwah-value-card > span {
-  color: #b39a66;
-  font-size: 11px;
-  font-weight: 700;
+.ukhuwah-value-symbol {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin: 0 0 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .7);
+  color: #426c50;
+  font-size: 24px;
 }
+
+.ukhuwah-value-card h3 {
+  margin: 0 0 8px;
+  color: #28543e;
+  font-size: 16px;
+}
+
+.ukhuwah-value-card p {
+  margin: 0;
+  color: #586d5e;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
 
 .ukhuwah-value-symbol {
   display: grid;
