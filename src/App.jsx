@@ -329,11 +329,6 @@ if (session) {
                   </button>
                 </div>
 
-                <div className="participant-hero-art">
-                  👨🏻‍🎓 🧕🏻 👩🏻‍🎓
-                </div>
-              </div>
-
               <div className="participant-values">
                 {values.map((value) => (
                   <div
@@ -348,38 +343,6 @@ if (session) {
                 ))}
               </div>
 
-              <div className="participant-learning-heading">
-                <div>
-                  <h2>🌱 Perjalanan Pembelajaran</h2>
-                  <small>8 Minggu untuk memahami, mencegah, dan bangkit dari bullying.</small>
-                </div>
-                <span>8 Minggu Pembelajaran</span>
-              </div>
-
-              <div className="participant-weeks">
-                {weeks.map((week, index) => (
-                  <button
-                    className="participant-week-card"
-                    key={index}
-                    onClick={() => {
-                      setSelectedWeek(index + 1);
-                      setActiveMenu('Detail Minggu');
-                    }}
-                  >
-                    <div className="participant-week-icon">
-                      {weekIcons[index]}
-                    </div>
-                    <div className="participant-week-info">
-                      <small>MINGGU {index + 1}</small>
-                      <h3>{week}</h3>
-                      <span className="participant-week-link">
-                        Mulai Belajar →
-                      </span>
-                    </div>
-                  </button>
-                ))}
-              </div>
-
               <div className="participant-message">
                 <strong>💚 Pesan untuk kita semua</strong>
                 <p>
@@ -391,36 +354,52 @@ if (session) {
             </>
           )}
 
-          {activeMenu === 'Pembelajaran' && (
-            <>
-              <div className="participant-section-card">
-                <h1>🌱 Perjalanan Pembelajaran</h1>
-                <p>Jelajahi delapan minggu pembelajaran UKHUWAH.ID.</p>
-              </div>
+         {activeMenu === 'Pembelajaran' && (
+  <>
+    <div className="participant-section-card">
+      <span className="participant-eyebrow">
+        RUANG BELAJAR UKHUWAH.ID
+      </span>
+      <h1>Perjalanan Pembelajaran</h1>
+      <p>
+        Delapan minggu untuk memahami, mencegah,
+        dan bangkit dari bullying.
+      </p>
+    </div>
 
-              <div className="participant-weeks" style={{ marginTop: 18 }}>
-                {weeks.map((week, index) => (
-                  <button
-                    className="participant-week-card"
-                    key={index}
-                    onClick={() => {
-                      setSelectedWeek(index + 1);
-                      setActiveMenu('Detail Minggu');
-                    }}
-                  >
-                    <div className="participant-week-icon">
-                      {weekIcons[index]}
-                    </div>
-                    <div className="participant-week-info">
-                      <small>MINGGU {index + 1}</small>
-                      <h3>{week}</h3>
-                      <span className="participant-week-link">Buka Minggu →</span>
-                    </div>
-                  </button>
-                ))}
-              </div>
-            </>
-          )}
+    <div className="participant-learning-heading">
+      <div>
+        <h2>Jelajahi Materi Pembelajaran</h2>
+        <small>Pilih minggu untuk memulai perjalanan belajarmu.</small>
+      </div>
+      <span>8 Minggu</span>
+    </div>
+
+    <div className="participant-weeks">
+      {weeks.map((week, index) => (
+        <button
+          className="participant-week-card"
+          key={index}
+          onClick={() => {
+            setSelectedWeek(index + 1);
+            setActiveMenu('Detail Minggu');
+          }}
+        >
+          <div className="participant-week-icon">
+            {weekIcons[index]}
+          </div>
+          <div className="participant-week-info">
+            <small>MINGGU {index + 1}</small>
+            <h3>{week}</h3>
+            <span className="participant-week-link">
+              Jelajahi Materi →
+            </span>
+          </div>
+        </button>
+      ))}
+    </div>
+  </>
+)}
 
           {activeMenu === 'Detail Minggu' && (
             <div className="participant-section-card">
