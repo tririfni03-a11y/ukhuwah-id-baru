@@ -1230,19 +1230,32 @@ footer {
   position: relative;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  min-height: 265px;
-  padding: 34px;
+  justify-content: flex-start;
+  min-height: 280px;
+  padding: 48px 52px;
   overflow: hidden;
-  border-radius: 24px;
-  background: linear-gradient(110deg, #dcebdc, #f8efd9);
+  border: 1px solid rgba(207, 221, 201, 0.65);
+  border-radius: 26px;
+  background:
+    radial-gradient(
+      circle at 88% 15%,
+      rgba(222, 199, 143, 0.35),
+      transparent 32%
+    ),
+    linear-gradient(
+      115deg,
+      #d5e7d9 0%,
+      #e5eee3 48%,
+      #f3e8d2 100%
+    );
+  box-shadow: 0 12px 32px rgba(35, 75, 53, 0.09);
 }
 
 .participant-hero-copy {
   position: relative;
   z-index: 1;
-  max-width: 570px;
+  width: 100%;
+  max-width: 680px;
 }
 
 .participant-eyebrow {
@@ -1290,31 +1303,59 @@ footer {
   display: none !important;
 }
 
-.participant-values {
+..participant-values {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 13px;
-  margin-top: 20px;
+  gap: 16px;
+  margin-top: 24px;
 }
 
 .participant-value-card {
-  padding: 18px;
-  border: 1px solid rgba(40,70,50,.06);
-  border-radius: 18px;
-  box-shadow: 0 5px 18px rgba(25,65,47,.04);
+  position: relative;
+  overflow: hidden;
+  padding: 22px 20px;
+  border: 1px solid rgba(180, 199, 177, 0.38);
+  border-radius: 21px;
+  background: linear-gradient(
+    135deg,
+    #f4f8f0 0%,
+    #e4eee3 55%,
+    #dce9df 100%
+  ) !important;
+  box-shadow: 0 8px 22px rgba(35, 75, 53, 0.07);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.participant-value-card:nth-child(2) {
+  background: linear-gradient(135deg, #eff6f2, #dcece8, #d4e7e2) !important;
+}
+
+.participant-value-card:nth-child(3) {
+  background: linear-gradient(135deg, #faf4e9, #f0e5d2, #eadcc5) !important;
+}
+
+.participant-value-card:nth-child(4) {
+  background: linear-gradient(135deg, #f8f4e9, #eee8d6, #e8dfc9) !important;
+}
+
+.participant-value-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 13px 27px rgba(35, 75, 53, 0.12);
 }
 
 .participant-value-card h3 {
-  margin: 9px 0 5px;
-  color: #164b37;
+  margin: 12px 0 7px;
+  color: #24543d;
   font-size: 16px;
+  font-weight: 700;
 }
 
 .participant-value-card p {
   margin: 0;
-  color: #53675a;
+  color: #586d5e;
   font-size: 12px;
-  line-height: 1.55;
+  line-height: 1.65;
+}
 }
 
 .participant-value-icon {
@@ -1411,16 +1452,36 @@ footer {
 }
 
 .participant-message {
-  margin-top: 22px;
-  padding: 21px 24px;
-  border-radius: 18px;
-  background: linear-gradient(100deg, #e4eddd, #f4ead5);
-  color: #315443;
-  line-height: 1.7;
+  position: relative;
+  margin-top: 26px;
+  padding: 26px 30px;
+  border: 1px solid rgba(214, 194, 145, 0.35);
+  border-radius: 22px;
+  background:
+    radial-gradient(
+      circle at 95% 10%,
+      rgba(205, 177, 119, 0.22),
+      transparent 35%
+    ),
+    linear-gradient(115deg, #174b39, #28644c 65%, #3c7258);
+  color: #edf4e9;
+  line-height: 1.8;
+  box-shadow: 0 10px 26px rgba(25, 65, 45, 0.13);
 }
 
 .participant-message strong {
-  color: #176044;
+  display: block;
+  margin-bottom: 8px;
+  color: #e8d4a5;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.participant-message p {
+  margin: 0;
+  color: #f1f5ed;
+  font-size: 13px;
+  line-height: 1.8;
 }
 
 .participant-section-card {
@@ -1465,7 +1526,7 @@ footer {
   .participant-sidebar nav {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 5px;
+    gap: 6px;
   }
 
   .participant-nav {
@@ -1476,41 +1537,85 @@ footer {
 
   .participant-topbar {
     padding: 13px 16px;
+    gap: 10px;
   }
 
   .participant-content {
-    padding: 18px 14px;
+    padding: 20px 14px;
   }
 
   .participant-hero {
-    padding: 23px;
+    min-height: 240px;
+    padding: 26px 22px;
+    border-radius: 21px;
+  }
+
+  .participant-hero-copy {
+    max-width: 100%;
+  }
+
+  .participant-hero h1 {
+    font-size: clamp(26px, 7vw, 34px);
+    line-height: 1.2;
   }
 
   .participant-hero-art {
-    min-height: 100px;
-    flex-basis: 100%;
-    font-size: 45px;
+    display: none !important;
   }
 
   .participant-values {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 9px;
+    gap: 11px;
+    margin-top: 18px;
   }
 
   .participant-value-card {
-    padding: 13px;
+    padding: 16px 13px;
+    border-radius: 17px;
+  }
+
+  .participant-value-icon {
+    width: 42px;
+    height: 42px;
+    font-size: 22px;
+  }
+
+  .participant-value-card h3 {
+    font-size: 14px;
+  }
+
+  .participant-value-card p {
+    font-size: 11px;
+  }
+
+  .participant-message {
+    margin-top: 18px;
+    padding: 21px;
+    border-radius: 18px;
   }
 
   .participant-weeks {
     grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .participant-week-card {
+    padding: 15px;
+    border-radius: 17px !important;
   }
 
   .participant-week-icon {
-    width: 68px;
-    height: 68px;
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    font-size: 19px;
+  }
+
+  .participant-learning-heading {
+    flex-wrap: wrap;
+    gap: 10px;
   }
 }
-
 @media (max-width: 390px) {
   .participant-values {
     grid-template-columns: 1fr;
