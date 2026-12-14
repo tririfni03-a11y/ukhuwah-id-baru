@@ -959,6 +959,8 @@ const menuItems = profile?.role === 'admin'
 
   
 const handleOpenMaterial = async (item) => {
+  console.log('TOMBOL BUKA MATERI DIKLIK', item);
+  
   try {
     const { data, error } = await supabase.storage
       .from('ukhuwah-materials')
