@@ -1776,12 +1776,20 @@ const handleDeleteMaterial = async (item) => {
 
             {item.description && <p>{item.description}</p>}
 
-            {item.file_url && (
+{item.file_url && (
   <button
     type="button"
-    onClick={() => handleOpenMaterial(item)}
+    onClick={(e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      handleOpenMaterial(item);
+    }}
     className="participant-primary-button"
-    style={{ marginTop: 12 }}
+    style={{
+      marginTop: 12,
+      whiteSpace: 'nowrap',
+      minWidth: 150
+    }}
   >
     Buka Materi →
   </button>
