@@ -2534,3 +2534,35 @@ footer {
     margin-top: 0;
   }
 }
+/* KARTU MATERI PESERTA */
+.material-card {
+  background: #ffffff;
+  border: 1px solid #dce8dc;
+  border-radius: 16px;
+  padding: 22px;
+  margin-top: 18px;
+  box-shadow: 0 4px 14px rgba(40, 75, 50, 0.07);
+  transition: 0.25s ease;
+}
+
+.material-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(40, 75, 50, 0.12);
+}
+
+.material-card h3 {
+  color: #648b72;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.material-card h2 {
+  color: #294b38;
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.material-card p {
+  color: #68796c;
+  line-height: 1.6;
+}
