@@ -458,6 +458,37 @@ const menuItems = profile?.role === 'admin'
     alert('Materi belum dapat dibuka. Silakan coba lagi.');
   }
 };
+  
+const handleDeleteMaterial = async (item) => {
+  const confirmed = window.confirm(
+    `Yakin ingin menghapus materi "${item.title}"?`
+  );
+
+  if (!confirmed) return;
+
+  const { error: storageError } = await supabase.storage
+    .from('ukhuwah-materials')
+    .remove([item.file_url]);
+
+  if (storageError) {
+    alert('File gagal dihapus: ' + storageError.message);
+    return;
+  }
+
+  const { error } = await supabase
+    .from('materials')
+    .delete()
+    .eq('id', item.id);
+
+  if (error) {
+    alert('Data materi gagal dihapus: ' + error.message);
+    return;
+  }
+
+  alert('Materi berhasil dihapus.');
+  await loadMaterials();
+};
+
 
   return (
     <main className="participant-dashboard">
@@ -1002,6 +1033,22 @@ const menuItems = profile?.role === 'admin'
                 >
                   Buka Materi
                 </button>
+
+                <button
+  type="button"
+  onClick={() => handleDeleteMaterial(item)}
+  style={{
+    marginLeft: 10,
+    background: '#b94b4b',
+    color: 'white',
+    border: 'none',
+    padding: '9px 16px',
+    borderRadius: 8,
+    cursor: 'pointer'
+  }}
+>
+  Hapus
+</button>
               </div>
             ))
           )}
