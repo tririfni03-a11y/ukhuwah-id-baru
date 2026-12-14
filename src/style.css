@@ -1287,14 +1287,7 @@ footer {
 }
 
 .participant-hero-art {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex: 0 1 320px;
-  min-height: 190px;
-  border-radius: 22px;
-  background: rgba(255,255,255,.45);
-  font-size: 65px;
+  display: none !important;
 }
 
 .participant-values {
@@ -1325,9 +1318,17 @@ footer {
 }
 
 .participant-value-icon {
-  font-size: 29px;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 25px;
+  background: rgba(255, 255, 255, 0.72);
+  border-radius: 15px;
+  margin-bottom: 14px;
+  box-shadow: 0 4px 12px rgba(28, 67, 48, 0.08);
 }
-
 .participant-learning-heading {
   display: flex;
   align-items: center;
@@ -1373,16 +1374,16 @@ footer {
 }
 
 .participant-week-icon {
-  width: 82px;
-  height: 82px;
+  width: 68px;
+  height: 68px;
   flex-shrink: 0;
   display: grid;
   place-items: center;
-  border-radius: 16px;
-  background: #edf2e4;
-  font-size: 37px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #e3eee3, #f4ead8);
+  font-size: 30px;
+  box-shadow: 0 5px 14px rgba(35, 75, 53, 0.08);
 }
-
 .participant-week-info {
   min-width: 0;
 }
