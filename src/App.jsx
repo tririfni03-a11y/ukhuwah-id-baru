@@ -29,6 +29,22 @@ const [materialDescription, setMaterialDescription] = useState('');
 const [materialFile, setMaterialFile] = useState(null);
 const [materialLoading, setMaterialLoading] = useState(false);
 
+  const loadMaterials = async () => {
+  const { data, error } = await supabase
+    .from('materials')
+    .select('*')
+    .eq('is_active', true)
+    .order('week', { ascending: true })
+    .order('created_at', { ascending: true });
+
+  if (error) {
+    console.error('Gagal memuat materi:', error.message);
+    return;
+  }
+
+  setMaterials(data || []);
+};
+
   const handleUploadMaterial = async (e) => {
   e.preventDefault();
 
@@ -354,22 +370,6 @@ const handleLogout = async () => {
 const menuItems = profile?.role === 'admin'
   ? adminMenuItems
   : participantMenuItems;
-
-  const loadMaterials = async () => {
-  const { data, error } = await supabase
-    .from('materials')
-    .select('*')
-    .eq('is_active', true)
-    .order('week', { ascending: true })
-    .order('created_at', { ascending: true });
-
-  if (error) {
-    console.error('Gagal memuat materi:', error.message);
-    return;
-  }
-
-  setMaterials(data || []);
-};
 
   const handleOpenMaterial = async (filePath) => {
   try {
