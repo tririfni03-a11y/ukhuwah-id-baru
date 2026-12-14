@@ -2179,3 +2179,180 @@ footer {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
 }
+
+/* ===== BERANDA UKHUWAH.ID ===== */
+
+/* Empat nilai utama sejajar */
+.participant-values {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 13px;
+  margin-top: 24px;
+}
+
+.participant-value-card {
+  min-width: 0;
+  padding: 17px 14px;
+  border-radius: 17px;
+  text-align: center;
+}
+
+.participant-value-icon {
+  margin: 0 auto 10px;
+}
+
+/* Nilai-nilai ukhuwah */
+.ukhuwah-values-section {
+  margin-top: 34px;
+  padding: 30px;
+  border: 1px solid #dce7d9;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #f5f8f1, #e8f0e7);
+}
+
+.ukhuwah-section-heading {
+  max-width: 650px;
+  margin-bottom: 23px;
+}
+
+.ukhuwah-section-heading h2,
+.ukhuwah-material-content h2 {
+  margin: 9px 0;
+  color: #24543d;
+  font-size: 25px;
+}
+
+.ukhuwah-section-heading p {
+  color: #647568;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.ukhuwah-values-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.ukhuwah-value-card {
+  position: relative;
+  padding: 22px 17px;
+  border: 1px solid rgba(188, 204, 180, .6);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, .8);
+  box-shadow: 0 6px 18px rgba(35, 75, 53, .06);
+  transition: .25s ease;
+}
+
+.ukhuwah-value-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 23px rgba(35, 75, 53, .12);
+}
+
+.ukhuwah-value-card > span {
+  color: #b39a66;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ukhuwah-value-symbol {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  margin: 13px 0;
+  border-radius: 13px;
+  background: #e4eee2;
+  color: #426c50;
+  font-size: 23px;
+}
+
+.ukhuwah-value-card h3 {
+  margin: 0 0 8px;
+  color: #28543e;
+  font-size: 16px;
+}
+
+.ukhuwah-value-card p {
+  margin: 0;
+  color: #68786b;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* Materi ukhuwah */
+.ukhuwah-material-section {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  overflow: hidden;
+  margin-top: 25px;
+  padding: 34px;
+  border: 1px solid rgba(207, 190, 147, .4);
+  border-radius: 24px;
+  background: linear-gradient(115deg, #174b39, #28644c 68%, #54785a);
+  box-shadow: 0 10px 25px rgba(25, 65, 45, .12);
+}
+
+.ukhuwah-material-content {
+  position: relative;
+  z-index: 1;
+  max-width: 650px;
+}
+
+.ukhuwah-material-content h2 {
+  color: #f3e8cf;
+}
+
+.ukhuwah-material-content p {
+  color: #edf3e9;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.ukhuwah-material-note {
+  margin-top: 17px;
+  padding: 12px 15px;
+  border-left: 3px solid #d8bd83;
+  background: rgba(255, 255, 255, .09);
+  color: #f3e8cf;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.ukhuwah-material-decoration {
+  color: rgba(232, 212, 165, .25);
+  font-size: 110px;
+  flex-shrink: 0;
+}
+
+/* Tampilan layar kecil */
+@media (max-width: 700px) {
+  .participant-values {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ukhuwah-values-section {
+    padding: 21px 15px;
+  }
+
+  .ukhuwah-values-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ukhuwah-material-section {
+    padding: 24px 19px;
+  }
+
+  .ukhuwah-material-decoration {
+    font-size: 55px;
+  }
+}
+
+@media (max-width: 420px) {
+  .ukhuwah-material-decoration {
+    display: none;
+  }
+}
