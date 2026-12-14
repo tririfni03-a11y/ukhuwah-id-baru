@@ -110,6 +110,18 @@ const [taskInstruction, setTaskInstruction] = useState('');
 const [taskDueDate, setTaskDueDate] = useState('');
 const [taskLoading, setTaskLoading] = useState(false);
 const [tasks, setTasks] = useState([]);
+  const [quizWeek, setQuizWeek] = useState('2');
+const [quizTitle, setQuizTitle] = useState('');
+const [quizQuestion, setQuizQuestion] = useState('');
+const [quizAnswers, setQuizAnswers] = useState({
+  A: '',
+  B: '',
+  C: '',
+  D: ''
+});
+const [quizCorrectAnswer, setQuizCorrectAnswer] = useState('A');
+const [quizLoading, setQuizLoading] = useState(false);
+const [quizzes, setQuizzes] = useState([]);
 
 
   const loadMaterials = async () => {
@@ -127,6 +139,7 @@ const [tasks, setTasks] = useState([]);
 
   setMaterials(data || []);
 };
+  
   const loadTasks = async () => {
   const { data, error } = await supabase
     .from('tasks')
@@ -141,6 +154,95 @@ const [tasks, setTasks] = useState([]);
   }
 
   setTasks(data || []);
+};
+
+  const loadQuizzes = async () => {
+  const { data, error } = await supabase
+    .from('quizzes')
+    .select('*')
+    .eq('is_active', true)
+    .order('week_id', { ascending: true });
+
+  if (error) {
+    console.error('Gagal memuat kuis:', error.message);
+    return;
+  }
+
+  setQuizzes(data || []);
+};
+
+  const handleSaveQuiz = async (e) => {
+  e.preventDefault();
+
+  if (!quizTitle.trim()) {
+    alert('Judul kuis wajib diisi.');
+    return;
+  }
+
+  if (!quizQuestion.trim()) {
+    alert('Pertanyaan wajib diisi.');
+    return;
+  }
+
+  if (
+    !quizAnswers.A.trim() ||
+    !quizAnswers.B.trim() ||
+    !quizAnswers.C.trim() ||
+    !quizAnswers.D.trim()
+  ) {
+    alert('Semua pilihan jawaban A–D wajib diisi.');
+    return;
+  }
+
+  setQuizLoading(true);
+
+  try {
+    // Simpan judul kuis
+    const { data: quizData, error: quizError } = await supabase
+      .from('quizzes')
+      .insert({
+        week_id: Number(quizWeek),
+        title: quizTitle.trim(),
+        is_active: true
+      })
+      .select()
+      .single();
+
+    if (quizError) throw quizError;
+
+    // Simpan pertanyaan dan pilihan jawaban
+    const { error: questionError } = await supabase
+      .from('quiz_questions')
+      .insert({
+        quiz_id: quizData.id,
+        question: quizQuestion.trim(),
+        answer: JSON.stringify(quizAnswers),
+        correct_answer: quizCorrectAnswer
+      });
+
+    if (questionError) {
+      await supabase
+        .from('quizzes')
+        .delete()
+        .eq('id', quizData.id);
+
+      throw questionError;
+    }
+
+    alert('Kuis berhasil disimpan!');
+
+    setQuizTitle('');
+    setQuizQuestion('');
+    setQuizAnswers({ A: '', B: '', C: '', D: '' });
+    setQuizCorrectAnswer('A');
+
+    await loadQuizzes();
+  } catch (error) {
+    console.error('Gagal menyimpan kuis:', error);
+    alert(`Gagal menyimpan kuis: ${error.message}`);
+  } finally {
+    setQuizLoading(false);
+  }
 };
 
 const handleUploadTask = async (e) => {
@@ -880,6 +982,116 @@ const handleDeleteMaterial = async (item) => {
     </div>
   </div>
 )}
+
+          
+{activeMenu === 'Kelola Kuis' && (
+  <div className="admin-dashboard">
+    <div className="participant-hero">
+      <div className="participant-hero-copy">
+        <span className="participant-eyebrow">
+          ADMINISTRATOR UKHUWAH.ID
+        </span>
+        <h1>Kelola Kuis Pembelajaran</h1>
+        <p>Buat dan atur kuis peserta untuk setiap minggu.</p>
+      </div>
+    </div>
+
+    <form onSubmit={handleSaveQuiz} className="material-form">
+      <h2>Buat Kuis Baru</h2>
+
+      <label>Minggu Pembelajaran</label>
+      <select
+        value={quizWeek}
+        onChange={(e) => setQuizWeek(e.target.value)}
+      >
+        {[2, 3, 4, 5, 6, 7].map((week) => (
+          <option key={week} value={week}>
+            Minggu {week}
+          </option>
+        ))}
+      </select>
+
+      <label>Judul Kuis</label>
+      <input
+        type="text"
+        value={quizTitle}
+        onChange={(e) => setQuizTitle(e.target.value)}
+        placeholder="Masukkan judul kuis"
+        required
+      />
+
+      <label>Pertanyaan</label>
+      <textarea
+        value={quizQuestion}
+        onChange={(e) => setQuizQuestion(e.target.value)}
+        placeholder="Tuliskan pertanyaan kuis"
+        rows="4"
+        required
+      />
+
+      <label>Pilihan Jawaban</label>
+
+      {['A', 'B', 'C', 'D'].map((option) => (
+        <input
+          key={option}
+          type="text"
+          value={quizAnswers[option]}
+          onChange={(e) =>
+            setQuizAnswers({
+              ...quizAnswers,
+              [option]: e.target.value
+            })
+          }
+          placeholder={`Jawaban ${option}`}
+          required
+        />
+      ))}
+
+      <label>Jawaban yang Benar</label>
+      <select
+        value={quizCorrectAnswer}
+        onChange={(e) => setQuizCorrectAnswer(e.target.value)}
+      >
+        {['A', 'B', 'C', 'D'].map((option) => (
+          <option key={option} value={option}>
+            Jawaban {option}
+          </option>
+        ))}
+      </select>
+
+      <button type="submit" disabled={quizLoading}>
+        {quizLoading ? 'Menyimpan...' : 'Simpan Kuis'}
+      </button>
+    </form>
+
+    <div className="material-list">
+      <h2>Kuis yang Sudah Dibuat</h2>
+
+      {[2, 3, 4, 5, 6, 7].map((week) => {
+        const weekQuizzes = quizzes.filter(
+          (item) => Number(item.week_id) === week
+        );
+
+        return (
+          <div key={week} className="material-week">
+            <h3>Minggu {week}</h3>
+
+            {weekQuizzes.length === 0 ? (
+              <p>Belum ada kuis.</p>
+            ) : (
+              weekQuizzes.map((item) => (
+                <div key={item.id} className="material-item">
+                  <strong>{item.title}</strong>
+                </div>
+              ))
+            )}
+          </div>
+        );
+      })}
+    </div>
+  </div>
+)}
+
 
 {activeMenu === 'Beranda' && (
   <>
