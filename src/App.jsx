@@ -120,6 +120,10 @@ const [tasks, setTasks] = useState([]);
   const [participants, setParticipants] = useState([]);
 const [participantLoading, setParticipantLoading] = useState(false);
 const [submissionLoading, setSubmissionLoading] = useState(false);
+  const [selectedTask, setSelectedTask] = useState('');
+const [taskAnswer, setTaskAnswer] = useState('');
+const [taskFile, setTaskFile] = useState(null);
+const [taskSubmitting, setTaskSubmitting] = useState(false);
   const [quizWeek, setQuizWeek] = useState('2');
 const [quizTitle, setQuizTitle] = useState('');
 const [quizQuestion, setQuizQuestion] = useState('');
@@ -148,6 +152,186 @@ const [quizzes, setQuizzes] = useState([]);
   }
 
   setMaterials(data || []);
+};
+
+  const [learningProgress, setLearningProgress] = useState([]);
+const [progressLoading, setProgressLoading] = useState(false);
+
+const loadLearningProgress = async () => {
+  const userId = session?.user?.id;
+
+  if (!userId) return;
+
+  setProgressLoading(true);
+
+  try {
+    const { data, error } = await supabase
+      .from('learning_progress')
+      .select('*')
+      .eq('user_id', userId)
+      .order('week_id', { ascending: true });
+
+    if (error) throw error;
+
+    setLearningProgress(data || []);
+  } catch (error) {
+    console.error('Gagal memuat progres:', error.message);
+    alert('Progres pembelajaran belum dapat dimuat.');
+  } finally {
+    setProgressLoading(false);
+  }
+};
+  const handleSubmitParticipantTask = async () => {
+  const userId = session?.user?.id;
+
+  if (!userId) {
+    alert('Silakan login terlebih dahulu.');
+    return;
+  }
+
+  const task = tasks.find(
+    item => String(item.id) === String(selectedTask)
+  );
+
+  if (!task) {
+    alert('Silakan pilih tugas terlebih dahulu.');
+    return;
+  }
+
+    const { data: previousSubmission, error: checkError } = await supabase
+  .from('task_submissions')
+  .select('id')
+  .eq('user_id', userId)
+  .eq('task_id', task.id)
+  .maybeSingle();
+
+if (checkError) throw checkError;
+
+if (previousSubmission) {
+  alert('Tugas ini sudah pernah dikumpulkan.');
+  return;
+}
+
+  if (!taskAnswer.trim() && !taskFile) {
+    alert('Isi jawaban atau unggah berkas tugas.');
+    return;
+  }
+
+  if (taskFile && taskFile.size > 10 * 1024 * 1024) {
+    alert('Ukuran berkas maksimal 10 MB.');
+    return;
+  }
+
+  setTaskSubmitting(true);
+
+  try {
+    let fileUrl = null;
+
+try {
+  if (taskFile) {
+    const safeName = taskFile.name.replace(
+      /[^a-zA-Z0-9._-]/g,
+      '_'
+    );
+
+    const filePath = `${userId}/${Date.now()}-${safeName}`;
+
+    const { error: uploadError } = await supabase.storage
+      .from('ukhuwah-tasks')
+      .upload(filePath, taskFile);
+
+    if (uploadError) throw uploadError;
+
+    fileUrl = filePath;
+  }
+
+  const { error } = await supabase
+    .from('task_submissions')
+    .insert({
+      user_id: userId,
+      task_id: task.id,
+      answer_text: taskAnswer.trim() || null,
+      file_url: fileUrl,
+      status: 'submitted',
+      submitted_at: new Date().toISOString()
+    });
+
+  if (error) throw error;
+
+} catch (error) {
+  if (fileUrl) {
+    await supabase.storage
+      .from('ukhuwah-tasks')
+      .remove([fileUrl]);
+  }
+
+  throw error;
+}
+    await updateLearningProgress(
+      Number(task.week_id),
+      { task_submitted: true }
+    );
+
+    setTaskAnswer('');
+    setTaskFile(null);
+    setSelectedTask('');
+
+    alert('Tugas berhasil dikirim!');
+  } catch (error) {
+    console.error('Gagal mengirim tugas:', error);
+    alert('Tugas gagal dikirim: ' + error.message);
+  } finally {
+    setTaskSubmitting(false);
+  }
+};
+
+  const updateLearningProgress = async (weekId, updates) => {
+  const userId = session?.user?.id;
+
+  if (!userId) {
+    alert('Silakan login terlebih dahulu.');
+    return;
+  }
+
+  if (weekId < 1 || weekId > 8) return;
+
+  try {
+    const { data: existing, error: findError } = await supabase
+      .from('learning_progress')
+      .select('id')
+      .eq('user_id', userId)
+      .eq('week_id', weekId)
+      .maybeSingle();
+
+    if (findError) throw findError;
+
+    const result = existing
+      ? await supabase
+          .from('learning_progress')
+          .update({
+            ...updates,
+            updated_at: new Date().toISOString()
+          })
+          .eq('id', existing.id)
+      : await supabase
+          .from('learning_progress')
+          .insert({
+            user_id: userId,
+            week_id: weekId,
+            material_completed: false,
+            task_submitted: false,
+            quiz_completed: false,
+            week_completed: false,
+            ...updates
+          });
+
+    if (result.error) throw result.error;
+
+    await loadLearningProgress();
+  } catch (error) {
+    console.error('Gagal memperbarui progres:', error.message);
+    alert('Progres gagal disimpan. Silakan coba lagi.');
+  }
 };
   
   const loadReflections = async () => {
@@ -227,6 +411,16 @@ const [quizzes, setQuizzes] = useState([]);
   useEffect(() => {
   if (session?.user?.id && activeMenu === 'Refleksi Diri') {
     loadReflections();
+  }
+}, [session?.user?.id, activeMenu]);
+  useEffect(() => {
+  if (session?.user?.id && activeMenu === 'Progres') {
+    loadLearningProgress();
+  }
+}, [session?.user?.id, activeMenu]);
+  useEffect(() => {
+  if (session?.user?.id && activeMenu === 'Pengumpulan Tugas') {
+    loadTasks();
   }
 }, [session?.user?.id, activeMenu]);
   
@@ -1576,6 +1770,31 @@ const handleDeleteMaterial = async (item) => {
         setPreviewUrl('');
       }}
     >
+          {profile?.role !== 'admin' && (
+  <button
+    type="button"
+    onClick={() =>
+      updateLearningProgress(
+        Number(previewMaterial.week_id),
+        { material_completed: true }
+      )
+    }
+    disabled={learningProgress.some(
+      item =>
+        Number(item.week_id) === Number(previewMaterial.week_id) &&
+        item.material_completed
+    )}
+  >
+    {learningProgress.some(
+      item =>
+        Number(item.week_id) === Number(previewMaterial.week_id) &&
+        item.material_completed
+    )
+      ? '✅ Materi Minggu Ini Selesai'
+      : 'Tandai Materi Selesai'}
+  </button>
+)}
+    )}
       Tutup Materi
     </button>
   </div>
@@ -1779,13 +1998,54 @@ const handleDeleteMaterial = async (item) => {
   </div>
 )}
 
-
           {activeMenu === 'Pengumpulan Tugas' && (
-            <div className="participant-section-card">
-              <h1>📝 Pengumpulan Tugas</h1>
-              <p>Tempat mengumpulkan tugas pembelajaran mingguan.</p>
-            </div>
-          )}
+  <div className="participant-section-card">
+    <h1>📝 Pengumpulan Tugas</h1>
+    <p>Kirim tugas pembelajaran mingguanmu di sini.</p>
+
+    <div className="form-group">
+      <label>Pilih Tugas</label>
+      <select
+        value={selectedTask}
+        onChange={e => setSelectedTask(e.target.value)}
+      >
+        <option value="">-- Pilih tugas --</option>
+        {tasks.filter(task => task.is_active).map(task => (
+          <option key={task.id} value={task.id}>
+            Minggu {task.week_id} - {task.title}
+          </option>
+        ))}
+      </select>
+    </div>
+
+    <div className="form-group">
+      <label>Jawaban Tugas</label>
+      <textarea
+        value={taskAnswer}
+        onChange={e => setTaskAnswer(e.target.value)}
+        placeholder="Tuliskan jawaban tugas di sini..."
+        rows="6"
+      />
+    </div>
+
+    <div className="form-group">
+      <label>Unggah Berkas (maksimal 10 MB)</label>
+      <input
+        type="file"
+        onChange={e => setTaskFile(e.target.files?.[0] || null)}
+      />
+      {taskFile && <p>Berkas dipilih: {taskFile.name}</p>}
+    </div>
+
+    <button
+      type="button"
+      onClick={handleSubmitParticipantTask}
+      disabled={taskSubmitting}
+    >
+      {taskSubmitting ? 'Mengirim...' : '📤 Kirim Tugas'}
+    </button>
+  </div>
+)}
 
           {activeMenu === 'Kuis' && (
             <div className="participant-section-card">
@@ -1875,15 +2135,47 @@ const handleDeleteMaterial = async (item) => {
 )}
 
 
-          {activeMenu === 'Progres' && (
-            <div className="participant-section-card">
-              <h1>📊 Progres Pembelajaran</h1>
-              <p>
-                Progres akan ditampilkan setelah fitur pencatatan
-                pembelajaran terhubung ke database.
-              </p>
+         {activeMenu === 'Progres' && (
+  <div className="participant-section-card">
+    <h1>📊 Progres Pembelajaran</h1>
+    <p>Pantau perjalanan belajarmu selama 8 minggu bersama UKHUWAH.ID.</p>
+
+    {progressLoading ? (
+      <p>Memuat progres...</p>
+    ) : (
+      <div className="progress-week-list">
+        {[
+          'Pengenalan',
+          'Apa Itu Bullying?',
+          'Mengapa Terjadi Bullying?',
+          'Mengapa Menjadi Pembully?',
+          'Apa Bahaya Bullying?',
+          'Cara Mencegah Bullying!',
+          'Ayo Bangkit dari Bullying!',
+          'Evaluasi, Refleksi, dan Sertifikat'
+        ].map((title, index) => {
+          const week = index + 1;
+          const progress = learningProgress.find(
+            item => Number(item.week_id) === week
+          );
+
+          const completed = Boolean(progress?.week_completed);
+
+          return (
+            <div key={week} className="progress-week-card">
+              <h3>Minggu {week}</h3>
+              <p>{title}</p>
+
+              <span>
+                {completed ? '✅ Minggu selesai' : '⏳ Belum selesai'}
+              </span>
             </div>
-          )}
+          );
+        })}
+      </div>
+    )}
+  </div>
+)}
 
           {activeMenu === 'Profil' && (
             <div className="participant-section-card">
