@@ -21,6 +21,82 @@ export default function App() {
   const [profileLoading, setProfileLoading] = useState(true);
   const [activeMenu, setActiveMenu] = useState('Beranda');
   const [selectedWeek, setSelectedWeek] = useState(1);
+  const [materials, setMaterials] = useState([]);
+const [materialWeek, setMaterialWeek] = useState('2');
+const [materialTitle, setMaterialTitle] = useState('');
+const [materialCategory, setMaterialCategory] = useState('Mind Mapping');
+const [materialDescription, setMaterialDescription] = useState('');
+const [materialFile, setMaterialFile] = useState(null);
+const [materialLoading, setMaterialLoading] = useState(false);
+
+  const handleUploadMaterial = async (e) => {
+  e.preventDefault();
+
+    if (!materialTitle.trim()) {
+  alert('Judul materi wajib diisi.');
+  return;
+}
+  if (!materialFile) {
+    alert('Silakan pilih file materi terlebih dahulu.');
+    return;
+  }
+
+  if (materialFile.size > 10 * 1024 * 1024) {
+    alert('Ukuran file maksimal 10 MB.');
+    return;
+  }
+
+  setMaterialLoading(true);
+
+  try {
+    const user = session?.user;
+
+    if (!user) {
+      throw new Error('Sesi login tidak ditemukan. Silakan masuk kembali.');
+    }
+
+    const safeName = materialFile.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+    const filePath = `${user.id}/${Date.now()}-${safeName}`;
+
+    const { error: uploadError } = await supabase.storage
+      .from('ukhuwah-materials')
+      .upload(filePath, materialFile);
+
+    if (uploadError) throw uploadError;
+
+    const { error: insertError } = await supabase
+      .from('materials')
+      .insert({
+        week: Number(materialWeek),
+        title: materialTitle,
+        category: materialCategory,
+        description: materialDescription,
+        file_url: filePath,
+        is_active: true
+      });
+
+    if (insertError) {
+      await supabase.storage
+        .from('ukhuwah-materials')
+        .remove([filePath]);
+
+      throw insertError;
+    }
+
+    alert('Materi berhasil diunggah!');
+    await loadMaterials();
+    
+    setMaterialTitle('');
+    setMaterialDescription('');
+    setMaterialFile(null);
+
+  } catch (error) {
+    console.error('Gagal mengunggah materi:', error);
+    alert(`Gagal mengunggah materi: ${error.message}`);
+  } finally {
+    setMaterialLoading(false);
+  }
+};
 
   useEffect(() => {
     let mounted = true;
@@ -95,25 +171,14 @@ export default function App() {
     };
   }, []);
     useEffect(() => {
-    if (!profileLoading && profile) {
-      setActiveMenu(
-        profile.role === 'admin' ? 'Beranda Admin' : 'Beranda'
-      );
-    }
-  }, [profile, profileLoading]);
+  if (!profileLoading && profile) {
+    setActiveMenu(
+      profile.role === 'admin' ? 'Beranda Admin' : 'Beranda'
+    );
 
-  const handleLogout = async () => {
-    const { error } = await supabase.auth.signOut();
-
-    if (error) {
-      setAuthMessage(error.message || 'Gagal keluar dari akun.');
-      return;
-    }
-
-    setActiveMenu('Beranda');
-    setShowLogin(false);
-  };
-
+    loadMaterials();
+  }
+}, [profile, profileLoading]);
   const weeks = [
     'Pengenalan',
     'Apa Itu Bullying?',
@@ -124,8 +189,6 @@ export default function App() {
     'Ayo Bangkit dari Bullying!',
     'Evaluasi, Refleksi, dan Sertifikat'
   ];
-
-  
 
 const handleAuth = async () => {
   setAuthMessage('');
@@ -279,6 +342,37 @@ const menuItems = profile?.role === 'admin'
   ? adminMenuItems
   : participantMenuItems;
 
+  const loadMaterials = async () => {
+  const { data, error } = await supabase
+    .from('materials')
+    .select('*')
+    .eq('is_active', true)
+    .order('week', { ascending: true })
+    .order('created_at', { ascending: true });
+
+  if (error) {
+    console.error('Gagal memuat materi:', error.message);
+    return;
+  }
+
+  setMaterials(data || []);
+};
+
+  const handleOpenMaterial = async (filePath) => {
+  try {
+    const { data, error } = await supabase.storage
+      .from('ukhuwah-materials')
+      .createSignedUrl(filePath, 3600);
+
+    if (error) throw error;
+
+    window.open(data.signedUrl, '_blank', 'noopener,noreferrer');
+  } catch (error) {
+    console.error('Gagal membuka materi:', error);
+    alert('Materi belum dapat dibuka. Silakan coba lagi.');
+  }
+};
+
   return (
     <main className="participant-dashboard">
       <aside className="participant-sidebar">
@@ -381,6 +475,119 @@ const menuItems = profile?.role === 'admin'
     </div>
   </div>
 )}       
+
+
+{activeMenu === 'Kelola Materi' && (
+  <div className="admin-dashboard">
+    <div className="participant-hero">
+      <div className="participant-hero-copy">
+        <span className="participant-eyebrow">
+          ADMINISTRATOR UKHUWAH.ID
+        </span>
+        <h1>Kelola Materi Pembelajaran</h1>
+        <p>Unggah dan atur materi pembelajaran untuk setiap minggu.</p>
+      </div>
+    </div>
+
+    <form onSubmit={handleUploadMaterial} className="material-form">
+      <h2>Unggah Materi Baru</h2>
+
+      <label>Minggu Pembelajaran</label>
+      <select
+        value={materialWeek}
+        onChange={(e) => setMaterialWeek(e.target.value)}
+      >
+        {[2, 3, 4, 5, 6, 7].map((week) => (
+          <option key={week} value={week}>Minggu {week}</option>
+        ))}
+      </select>
+
+      <label>Kategori Materi</label>
+      <select
+        value={materialCategory}
+        onChange={(e) => setMaterialCategory(e.target.value)}
+      >
+        {[
+          'Mind Mapping',
+          'Qiraah Ayat',
+          'Qiraah Hadis',
+          'PPT',
+          'Video Penjelasan Materi',
+          'Kisah Inspiratif',
+          'Video Role Playing',
+          'Studi Kasus'
+        ].map((category) => (
+          <option key={category} value={category}>{category}</option>
+        ))}
+      </select>
+
+      <label>Judul Materi</label>
+      <input
+        type="text"
+        value={materialTitle}
+        onChange={(e) => setMaterialTitle(e.target.value)}
+        placeholder="Masukkan judul materi"
+        required
+      />
+
+      <label>Deskripsi Materi</label>
+      <textarea
+        value={materialDescription}
+        onChange={(e) => setMaterialDescription(e.target.value)}
+        placeholder="Tuliskan deskripsi materi"
+        rows="4"
+      />
+
+      <label>Pilih File Materi (maksimal 10 MB)</label>
+      <input
+        type="file"
+        onChange={(e) => setMaterialFile(e.target.files?.[0] || null)}
+        required
+      />
+
+      <button type="submit" disabled={materialLoading}>
+        {materialLoading ? 'Mengunggah...' : 'Unggah Materi'}
+      </button>
+    
+    </form>
+
+    <div className="material-list">
+      <h2>Materi yang Sudah Diunggah</h2>
+
+      {[2, 3, 4, 5, 6, 7].map((week) => {
+        const weekMaterials = materials.filter(
+          (item) => Number(item.week) === week
+        );
+
+        return (
+          <div key={week} className="material-week">
+            <h3>Minggu {week}</h3>
+
+            {weekMaterials.length === 0 ? (
+              <p>Belum ada materi.</p>
+            ) : (
+              weekMaterials.map((item) => (
+                <div key={item.id} className="material-item">
+                  <strong>{item.category}</strong>
+                  <p>{item.title}</p>
+                  <p>{item.description}</p>
+                  <button
+                    type="button"
+                    onClick={() => handleOpenMaterial(item.file_url)}
+                  >
+                    Lihat File
+                  </button>
+                </div>
+              ))
+            )}
+          </div>
+        );
+      })}
+    </div>
+  </div>
+)}
+
+
 {activeMenu === 'Beranda' && (
   <>
     <div className="participant-hero">
@@ -554,12 +761,59 @@ const menuItems = profile?.role === 'admin'
             </div>
           )}
 
-          {activeMenu === 'Perpustakaan Materi' && (
-            <div className="participant-section-card">
-              <h1>📚 Perpustakaan Materi</h1>
-              <p>Kumpulan materi pembelajaran UKHUWAH.ID.</p>
-            </div>
+          
+{activeMenu === 'Perpustakaan Materi' && (
+  <div className="participant-section-card">
+    <h1>📚 Perpustakaan Materi</h1>
+    <p>Kumpulan materi pembelajaran UKHUWAH.ID.</p>
+
+    {[2, 3, 4, 5, 6, 7].map((week) => {
+      const categoryOrder = [
+        'Mind Mapping',
+        'Qiraah Ayat',
+        'Qiraah Hadis',
+        'PPT',
+        'Video Penjelasan Materi',
+        'Kisah Inspiratif',
+        'Video Role Playing',
+        'Studi Kasus'
+      ];
+
+      const weekMaterials = materials
+        .filter((item) => Number(item.week) === week)
+        .sort(
+          (a, b) =>
+            categoryOrder.indexOf(a.category) -
+            categoryOrder.indexOf(b.category)
+        );
+
+      return (
+        <div key={week} className="material-week">
+          <h2>Minggu {week}</h2>
+
+          {weekMaterials.length === 0 ? (
+            <p>Belum ada materi yang diunggah.</p>
+          ) : (
+            weekMaterials.map((item) => (
+              <div key={item.id} className="material-item">
+                <h3>{item.category}</h3>
+                <p><strong>{item.title}</strong></p>
+                <p>{item.description}</p>
+                <button
+                  type="button"
+                  onClick={() => handleOpenMaterial(item.file_url)}
+                >
+                  Buka Materi
+                </button>
+              </div>
+            ))
           )}
+        </div>
+      );
+    })}
+  </div>
+)}
+
 
           {activeMenu === 'Pengumpulan Tugas' && (
             <div className="participant-section-card">
