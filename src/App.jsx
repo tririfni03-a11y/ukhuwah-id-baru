@@ -616,8 +616,6 @@ if (session) {
         </div>
       </section>
 
-            
-
 <label>
   Email
   <input
@@ -682,64 +680,154 @@ if (session) {
             />
           </label>
 
-          <label>
-            Email
-            <input
-              type="email"
-              placeholder="nama@email.com"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-            />
-          </label>
-        </>
-      )}
-
-      <label>
-        Password
-        <input
-          type="password"
-          placeholder="Masukkan password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
-        />
-      </label>
-
-      {authMessage && (
-        <p className="auth-message">{authMessage}</p>
-      )}
-
-      <button
-        className="primary-button"
-        type="button"
-        onClick={handleAuth}
-        disabled={loading}
-      >
-        {loading
-          ? 'Memproses...'
-          : mode === 'login'
-            ? 'Masuk'
-            : 'Daftar Akun'}
-      </button>
-
-      <p className="switch-mode">
-        {mode === 'login'
-          ? 'Belum punya akun?'
-          : 'Sudah punya akun?'}
-        {' '}
-        <button
-          type="button"
-          onClick={() => {
-            setMode(mode === 'login' ? 'register' : 'login');
-            setAuthMessage('');
+          
+      {showLogin && (
+        <div
+          className="login-overlay"
+          onClick={(event) => {
+            if (event.target === event.currentTarget) closeLogin();
           }}
         >
-          {mode === 'login' ? 'Daftar sekarang' : 'Masuk'}
-        </button>
-      </p>
-    </div>
-  </div>
-)}
+          <div
+            className="login-card"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="login-title"
+          >
+            <button
+              className="login-close"
+              type="button"
+              onClick={closeLogin}
+              aria-label="Tutup"
+            >
+              ×
+            </button>
+
+            <span className="card-eyebrow">SELAMAT DATANG</span>
+
+            <h2 id="login-title">
+              {mode === 'login' ? 'Masuk ke Akun' : 'Buat Akun Baru'}
+            </h2>
+
+            <p className="card-description">
+              {mode === 'login'
+                ? 'Lanjutkan perjalanan belajar dan bertumbuh bersama.'
+                : 'Bergabunglah dalam ruang kebersamaan UKHUWAH.ID.'}
+            </p>
+
+            {mode === 'register' && (
+              <>
+                <label>
+                  Nama lengkap
+                  <input
+                    type="text"
+                    placeholder="Masukkan nama lengkap"
+                    value={fullName}
+                    onChange={(e) => setFullName(e.target.value)}
+                  />
+                </label>
+
+                <label>
+                  NIM
+                  <input
+                    type="text"
+                    placeholder="Masukkan NIM"
+                    value={nim}
+                    onChange={(e) => setNim(e.target.value)}
+                  />
+                </label>
+
+                <label>
+                  Angkatan
+                  <input
+                    type="text"
+                    placeholder="Contoh: 2024"
+                    value={angkatan}
+                    onChange={(e) => setAngkatan(e.target.value)}
+                  />
+                </label>
+
+                <label>
+                  Institusi
+                  <input
+                    type="text"
+                    placeholder="Nama institusi"
+                    value={institution}
+                    onChange={(e) => setInstitution(e.target.value)}
+                  />
+                </label>
+
+                <label>
+                  Program studi
+                  <input
+                    type="text"
+                    placeholder="Nama program studi"
+                    value={studyProgram}
+                    onChange={(e) => setStudyProgram(e.target.value)}
+                  />
+                </label>
+              </>
+            )}
+
+            <label>
+              Email
+              <input
+                type="email"
+                placeholder="Masukkan alamat email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                autoComplete="email"
+                required
+              />
+            </label>
+
+            <label>
+              Password
+              <input
+                type="password"
+                placeholder="Masukkan password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
+                required
+              />
+            </label>
+
+            {authMessage && (
+              <p className="auth-message">{authMessage}</p>
+            )}
+
+            <button
+              className="primary-button"
+              type="button"
+              onClick={handleAuth}
+              disabled={loading}
+            >
+              {loading
+                ? 'Memproses...'
+                : mode === 'login'
+                  ? 'Masuk'
+                  : 'Daftar Akun'}
+            </button>
+
+            <p className="switch-mode">
+              {mode === 'login'
+                ? 'Belum punya akun?'
+                : 'Sudah punya akun?'}
+              {' '}
+              <button
+                type="button"
+                onClick={() => {
+                  setMode(mode === 'login' ? 'register' : 'login');
+                  setAuthMessage('');
+                }}
+              >
+                {mode === 'login' ? 'Daftar sekarang' : 'Masuk'}
+              </button>
+            </p>
+          </div>
+        </div>
+      )}
 
       <section className="creator-section">
         <div className="creator-heading">
