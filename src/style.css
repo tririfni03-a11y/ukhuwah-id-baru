@@ -2566,3 +2566,25 @@ footer {
   color: #68796c;
   line-height: 1.6;
 }
+.material-card {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+@media (min-width: 600px) {
+  .material-card {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .material-card > div:first-child {
+    flex: 1;
+  }
+
+  .material-card button {
+    flex-shrink: 0;
+  }
+}
