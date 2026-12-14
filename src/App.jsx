@@ -96,6 +96,8 @@ export default function App() {
   const [activeMenu, setActiveMenu] = useState('Beranda');
   const [selectedWeek, setSelectedWeek] = useState(1);
   const [materials, setMaterials] = useState([]);
+  const [previewMaterial, setPreviewMaterial] = useState(null);
+const [previewUrl, setPreviewUrl] = useState('');
 const [materialWeek, setMaterialWeek] = useState('2');
 const [materialTitle, setMaterialTitle] = useState('');
 const [materialCategory, setMaterialCategory] = useState('Mind Mapping');
@@ -677,7 +679,23 @@ const menuItems = profile?.role === 'admin'
   ? adminMenuItems
   : participantMenuItems;
 
-  const handleOpenMaterial = async (filePath) => {
+  
+const handleOpenMaterial = async (item) => {
+  try {
+    const { data, error } = await supabase.storage
+      .from('ukhuwah-materials')
+      .createSignedUrl(item.file_url, 3600);
+
+    if (error) throw error;
+
+    setPreviewMaterial(item);
+    setPreviewUrl(data.signedUrl);
+  } catch (error) {
+    console.error('Gagal membuka materi:', error);
+    alert('Materi belum dapat ditampilkan. Silakan coba lagi.');
+  }
+};
+
   try {
     const { data, error } = await supabase.storage
       .from('ukhuwah-materials')
@@ -927,9 +945,24 @@ const handleDeleteMaterial = async (item) => {
                   <p>{item.title}</p>
                   <p>{item.description}</p>
 
-                  <button
-                    type="button"
-                    onClick={() => handleOpenMaterial(item.file_url)}
+                  
+{profile?.role === 'admin' && (
+  <button
+    type="button"
+    onClick={() => handleDeleteMaterial(item)}
+    style={{
+      marginLeft: 10,
+      background: '#b94b4b',
+      color: 'white',
+      border: 'none',
+      padding: '9px 16px',
+      borderRadius: 8,
+      cursor: 'pointer'
+    }}
+  >
+    Hapus
+  </button>
+)}
                   >
                     Lihat File
                   </button>
@@ -1445,6 +1478,45 @@ const handleDeleteMaterial = async (item) => {
 
     <p>Pelajari materi berikut secara berurutan.</p>
     
+{previewMaterial && (
+  <div
+    style={{
+      marginTop: 24,
+      padding: 20,
+      background: '#f0f6ef',
+      border: '1px solid #dce8dc',
+      borderRadius: 16
+    }}
+  >
+    <h2>{previewMaterial.title}</h2>
+    <p>{previewMaterial.description}</p>
+
+    {previewUrl && (
+      <iframe
+        src={previewUrl}
+        title={previewMaterial.title}
+        width="100%"
+        height="600"
+        style={{
+          border: 'none',
+          borderRadius: 12,
+          background: 'white'
+        }}
+      />
+    )}
+
+    <button
+      type="button"
+      onClick={() => {
+        setPreviewMaterial(null);
+        setPreviewUrl('');
+      }}
+    >
+      Tutup Materi
+    </button>
+  </div>
+)}
+    
 {selectedWeek === 1 && (
   <div
     style={{
@@ -1597,7 +1669,7 @@ const handleDeleteMaterial = async (item) => {
                 <p>{item.description}</p>
                 <button
                   type="button"
-                  onClick={() => handleOpenMaterial(item.file_url)}
+                  onClick={() => handleOpenMaterial(item)}
                 >
                   Buka Materi
                 </button>
