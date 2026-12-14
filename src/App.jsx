@@ -110,6 +110,8 @@ const [taskInstruction, setTaskInstruction] = useState('');
 const [taskDueDate, setTaskDueDate] = useState('');
 const [taskLoading, setTaskLoading] = useState(false);
 const [tasks, setTasks] = useState([]);
+  const [taskSubmissions, setTaskSubmissions] = useState([]);
+const [submissionLoading, setSubmissionLoading] = useState(false);
   const [quizWeek, setQuizWeek] = useState('2');
 const [quizTitle, setQuizTitle] = useState('');
 const [quizQuestion, setQuizQuestion] = useState('');
@@ -156,6 +158,39 @@ const [quizzes, setQuizzes] = useState([]);
   setTasks(data || []);
 };
 
+const loadTaskSubmissions = async () => {
+  setSubmissionLoading(true);
+
+  try {
+    const { data, error } = await supabase
+      .from('task_submissions')
+      .select(`
+        *,
+        profiles (
+          full_name,
+          username,
+          nim,
+          study_program
+        ),
+        tasks (
+          title,
+          week_id,
+          due_date
+        )
+      `)
+      .order('submitted_at', { ascending: false });
+
+    if (error) throw error;
+
+    setTaskSubmissions(data || []);
+  } catch (error) {
+    console.error('Gagal memuat pengumpulan tugas:', error);
+    alert(`Gagal memuat pengumpulan tugas: ${error.message}`);
+  } finally {
+    setSubmissionLoading(false);
+  }
+};
+  
   const loadQuizzes = async () => {
   const { data, error } = await supabase
     .from('quizzes')
@@ -753,7 +788,10 @@ const handleDeleteMaterial = async (item) => {
         <p>Buat kuis untuk setiap minggu.</p>
       </button>
 
-      <button onClick={() => setActiveMenu('Pengumpulan Tugas Peserta')}>
+     <button onClick={() => {
+  setActiveMenu('Pengumpulan Tugas Peserta');
+  loadTaskSubmissions();
+}}>
         <span>📂</span>
         <h3>Pengumpulan Tugas</h3>
         <p>Periksa tugas yang dikirim peserta.</p>
@@ -1088,6 +1126,78 @@ const handleDeleteMaterial = async (item) => {
           </div>
         );
       })}
+    </div>
+  </div>
+)}
+
+          
+{activeMenu === 'Pengumpulan Tugas Peserta' && (
+  <div className="admin-dashboard">
+    <div className="participant-hero">
+      <div className="participant-hero-copy">
+        <span className="participant-eyebrow">
+          ADMINISTRATOR UKHUWAH.ID
+        </span>
+        <h1>Pengumpulan Tugas Peserta</h1>
+        <p>
+          Periksa jawaban dan dokumen tugas yang dikirim peserta.
+        </p>
+      </div>
+    </div>
+
+    <div className="material-list">
+      <h2>Daftar Pengumpulan Tugas</h2>
+
+      {submissionLoading ? (
+        <p>Memuat data pengumpulan tugas...</p>
+      ) : taskSubmissions.length === 0 ? (
+        <p>Belum ada tugas yang dikumpulkan peserta.</p>
+      ) : (
+        taskSubmissions.map((item) => (
+          <div key={item.id} className="material-item">
+            <h3>
+              {item.profiles?.full_name || 'Nama peserta belum tersedia'}
+            </h3>
+
+            <p>Username: {item.profiles?.username || '-'}</p>
+            <p>NIM: {item.profiles?.nim || '-'}</p>
+            <p>Program Studi: {item.profiles?.study_program || '-'}</p>
+
+            <hr />
+
+            <strong>
+              {item.tasks?.title || 'Tugas tidak ditemukan'}
+            </strong>
+
+            <p>Minggu: {item.tasks?.week_id || '-'}</p>
+
+            <p>
+              Waktu pengumpulan:{' '}
+              {item.submitted_at
+                ? new Date(item.submitted_at).toLocaleString('id-ID')
+                : '-'}
+            </p>
+
+            <p>Jawaban peserta:</p>
+            <p>{item.answer_text || 'Tidak ada jawaban tertulis.'}</p>
+
+            {item.file_url && (
+              <p>
+                <a
+                  href={item.file_url}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Buka File Tugas
+                </a>
+              </p>
+            )}
+
+            <p>Status: {item.status || 'Menunggu pemeriksaan'}</p>
+            <p>Umpan balik: {item.feedback || '-'}</p>
+          </div>
+        ))
+      )}
     </div>
   </div>
 )}
