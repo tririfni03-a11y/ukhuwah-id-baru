@@ -248,16 +248,29 @@ if (session) {
 
   const weekIcons = ['✦', '◎', '◈', '◇', '○', '✧', '❋', '✺'];
 
-  const menuItems = [
-    { name: 'Beranda', icon: '⌂' },
-    { name: 'Pembelajaran', icon: '▤' },
-    { name: 'Perpustakaan Materi', icon: '▣' },
-    { name: 'Pengumpulan Tugas', icon: '➤' },
-    { name: 'Kuis', icon: '✓' },
-    { name: 'Refleksi Diri', icon: '♡' },
-    { name: 'Progres', icon: '▥' },
-    { name: 'Profil', icon: '●' }
-  ];
+const participantMenuItems = [
+  { name: 'Beranda', icon: '⌂' },
+  { name: 'Pembelajaran', icon: '▤' },
+  { name: 'Perpustakaan Materi', icon: '▣' },
+  { name: 'Pengumpulan Tugas', icon: '➤' },
+  { name: 'Kuis', icon: '✓' },
+  { name: 'Refleksi Diri', icon: '♡' },
+  { name: 'Progres', icon: '▥' },
+  { name: 'Profil', icon: '●' }
+];
+
+const adminMenuItems = [
+  { name: 'Beranda Admin', icon: '⌂' },
+  { name: 'Kelola Materi', icon: '▤' },
+  { name: 'Kelola Tugas', icon: '➤' },
+  { name: 'Kelola Kuis', icon: '✓' },
+  { name: 'Pengumpulan Tugas Peserta', icon: '▣' },
+  { name: 'Data Peserta', icon: '●' }
+];
+
+const menuItems = profile?.role === 'admin'
+  ? adminMenuItems
+  : participantMenuItems;
 
   return (
     <main className="participant-dashboard">
@@ -267,7 +280,9 @@ if (session) {
           <p>Ruang Kebersamaan</p>
         </div>
 
-        <p className="participant-menu-label">MENU PESERTA</p>
+        <p className="participant-menu-label">
+  {profile?.role === 'admin' ? 'MENU ADMIN' : 'MENU PESERTA'}
+</p>
 
         <nav>
           {menuItems.map((item) => (
