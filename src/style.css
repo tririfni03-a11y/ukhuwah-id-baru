@@ -1237,25 +1237,14 @@ footer {
   border: 1px solid rgba(207, 221, 201, 0.65);
   border-radius: 26px;
   background:
-    radial-gradient(
-      circle at 88% 15%,
-      rgba(222, 199, 143, 0.35),
-      transparent 32%
-    ),
     linear-gradient(
-      115deg,
-      #d5e7d9 0%,
-      #e5eee3 48%,
-      #f3e8d2 100%
-    );
+      90deg,
+      rgba(12, 48, 36, 0.82) 0%,
+      rgba(12, 48, 36, 0.58) 55%,
+      rgba(12, 48, 36, 0.18) 100%
+    ),
+    url("/beranda-ukhuwah.jpeg") center 45% / cover no-repeat;
   box-shadow: 0 12px 32px rgba(35, 75, 53, 0.09);
-}
-
-.participant-hero-copy {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  max-width: 680px;
 }
 
 .participant-eyebrow {
