@@ -4355,53 +4355,64 @@ footer {
 }
 
 
-/* IKON TRANSPARAN DI SISI KIRI KARTU PROGRES */
-.progress-week-number {
+
+/* IKON TRANSPARAN DI SISI KANAN KARTU PROGRES */
+.progress-week-card {
   position: relative;
   overflow: hidden;
-  isolation: isolate;
 }
 
-.progress-week-number::after {
+.progress-week-card::after {
   content: '';
   position: absolute;
-  inset: 0;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 85px;
+  height: 85px;
   background-image: var(--week-symbol);
   background-repeat: no-repeat;
   background-position: center;
-  background-size: 90%;
-  opacity: 0.28;
-  z-index: -1;
+  background-size: contain;
+  opacity: 0.16;
+  pointer-events: none;
+  z-index: 0;
 }
 
-.progress-week-card:nth-child(1) .progress-week-number {
+.progress-week-card:nth-child(1) {
   --week-symbol: url("https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/menu_book/default/48px.svg");
 }
 
-.progress-week-card:nth-child(2) .progress-week-number {
+.progress-week-card:nth-child(2) {
   --week-symbol: url("https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/search/default/48px.svg");
 }
 
-.progress-week-card:nth-child(3) .progress-week-number {
+.progress-week-card:nth-child(3) {
   --week-symbol: url("https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/lightbulb/default/48px.svg");
 }
 
-.progress-week-card:nth-child(4) .progress-week-number {
+.progress-week-card:nth-child(4) {
   --week-symbol: url("https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/psychology/default/48px.svg");
 }
 
-.progress-week-card:nth-child(5) .progress-week-number {
+.progress-week-card:nth-child(5) {
   --week-symbol: url("https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/warning/default/48px.svg");
 }
 
-.progress-week-card:nth-child(6) .progress-week-number {
+.progress-week-card:nth-child(6) {
   --week-symbol: url("https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/shield/default/48px.svg");
 }
 
-.progress-week-card:nth-child(7) .progress-week-number {
+.progress-week-card:nth-child(7) {
   --week-symbol: url("https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/eco/default/48px.svg");
 }
 
-.progress-week-card:nth-child(8) .progress-week-number {
+.progress-week-card:nth-child(8) {
   --week-symbol: url("https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/trophy/default/48px.svg");
+}
+
+.progress-week-number,
+.progress-week-info {
+  position: relative;
+  z-index: 1;
 }
