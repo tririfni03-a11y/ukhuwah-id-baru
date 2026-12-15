@@ -2165,52 +2165,89 @@ const handleDeleteMaterial = async (item) => {
   </div>
 )}
 
-          {activeMenu === 'Pengumpulan Tugas' && (
-  <div className="participant-section-card">
-    <h1>📝 Pengumpulan Tugas</h1>
-    <p>Kirim tugas pembelajaran mingguanmu di sini.</p>
 
-    <div className="form-group">
-      <label>Pilih Tugas</label>
-      <select
-        value={selectedTask}
-        onChange={e => setSelectedTask(e.target.value)}
-      >
-        <option value="">-- Pilih tugas --</option>
-        {tasks.filter(task => task.is_active).map(task => (
-          <option key={task.id} value={task.id}>
-            Minggu {task.week_id} - {task.title}
-          </option>
-        ))}
-      </select>
+{activeMenu === 'Pengumpulan Tugas' && (
+  <div className="task-page">
+
+    <div className="task-hero">
+      <div className="task-hero-icon">📝</div>
+      <div>
+        <span className="task-eyebrow">RUANG KARYA UKHUWAH.ID</span>
+        <h1>Pengumpulan Tugas</h1>
+        <p>
+          Tuangkan pemahaman dan hasil belajarmu melalui
+          tugas mingguan. Setiap langkah adalah proses bertumbuh.
+        </p>
+      </div>
     </div>
 
-    <div className="form-group">
-      <label>Jawaban Tugas</label>
-      <textarea
-        value={taskAnswer}
-        onChange={e => setTaskAnswer(e.target.value)}
-        placeholder="Tuliskan jawaban tugas di sini..."
-        rows="6"
-      />
+    <div className="task-form-card">
+      <div className="task-form-heading">
+        <span className="task-heading-icon">✦</span>
+        <div>
+          <h2>Kirim Hasil Pembelajaran</h2>
+          <p>Lengkapi bagian berikut sebelum mengirim tugas.</p>
+        </div>
+      </div>
+
+      <div className="form-group task-field">
+        <label>01. Pilih Tugas</label>
+        <select
+          value={selectedTask}
+          onChange={e => setSelectedTask(e.target.value)}
+        >
+          <option value="">-- Pilih tugas --</option>
+          {tasks.filter(task => task.is_active).map(task => (
+            <option key={task.id} value={task.id}>
+              Minggu {task.week_id} - {task.title}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      <div className="form-group task-field">
+        <label>02. Jawaban Tugas</label>
+        <textarea
+          value={taskAnswer}
+          onChange={e => setTaskAnswer(e.target.value)}
+          placeholder="Tuliskan jawaban dan hasil pemikiranmu di sini..."
+          rows="7"
+        />
+      </div>
+
+      <div className="form-group task-field">
+        <label>03. Unggah Berkas</label>
+        <div className="task-upload-area">
+          <div className="task-upload-icon">📎</div>
+          <div className="task-upload-text">
+            <strong>Pilih berkas tugasmu</strong>
+            <span>Format berkas mengikuti ketentuan sistem. Maksimal 10 MB.</span>
+          </div>
+          <input
+            type="file"
+            onChange={e => setTaskFile(e.target.files?.[0] || null)}
+          />
+          {taskFile && (
+            <div className="task-file-selected">
+              <span>✓</span> {taskFile.name}
+            </div>
+          )}
+        </div>
+      </div>
+
+      <div className="task-submit-area">
+        <p>Pastikan jawaban atau berkas tugas sudah benar sebelum dikirim.</p>
+        <button
+          type="button"
+          className="task-submit-button"
+          onClick={handleSubmitParticipantTask}
+          disabled={taskSubmitting}
+        >
+          {taskSubmitting ? 'Mengirim...' : '📤 Kirim Tugas'}
+        </button>
+      </div>
     </div>
 
-    <div className="form-group">
-      <label>Unggah Berkas (maksimal 10 MB)</label>
-      <input
-        type="file"
-        onChange={e => setTaskFile(e.target.files?.[0] || null)}
-      />
-      {taskFile && <p>Berkas dipilih: {taskFile.name}</p>}
-    </div>
-
-    <button
-      type="button"
-      onClick={handleSubmitParticipantTask}
-      disabled={taskSubmitting}
-    >
-      {taskSubmitting ? 'Mengirim...' : '📤 Kirim Tugas'}
-    </button>
   </div>
 )}
 
