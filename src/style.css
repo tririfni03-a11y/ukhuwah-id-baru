@@ -5539,42 +5539,50 @@ footer {
   box-shadow: 0 4px 12px rgba(32, 91, 64, 0.04);
 }
 
-/* TEKS PERTANYAAN */
-.quiz-question-area .form-group > label:first-child {
-  color: #205b40;
-  font-size: 15px;
-  font-weight: 700;
+
+/* JARAK SETELAH PILIHAN JAWABAN D */
+.quiz-question-area .form-group {
+  margin-bottom: 30px;
+}
+
+/* KOLOM SOAL KUIS */
+.quiz-question-area {
+  margin-top: 35px;
+  padding: 28px;
+  background: #f5faf6;
+  border: 2px solid #c9dfcf;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(32, 91, 64, 0.08);
+}
+
+/* JUDUL BAGIAN SOAL KUIS */
+.quiz-section-heading {
+  margin-top: 25px;
+  margin-bottom: 28px;
+  padding: 20px 24px;
+  background: linear-gradient(135deg, #176b49, #3b956b);
+  border-radius: 15px;
+}
+
+.quiz-section-heading h3 {
+  color: #ffffff;
+  font-size: 21px;
+  font-weight: 800;
+  margin: 0 0 8px;
+}
+
+.quiz-section-heading p {
+  color: #e5f5e9;
+  font-size: 14px;
+  margin: 0;
   line-height: 1.7;
-  display: block;
-  margin-bottom: 16px;
 }
 
-/* PILIHAN JAWABAN */
-.quiz-question-area .form-group label {
-  cursor: pointer;
-  line-height: 1.7;
-}
-
-.quiz-question-area input[type="radio"] {
-  accent-color: #24845b;
-  margin-right: 9px;
-}
-
-/* RESPONSIVE */
-@media (max-width: 600px) {
-  .quiz-question-area {
-    padding: 15px;
-  }
-
-  .quiz-section-heading {
-    padding: 17px;
-  }
-
-  .quiz-section-heading h3 {
-    font-size: 19px;
-  }
-
-  .quiz-question-area .form-group {
-    padding: 16px;
-  }
+/* KARTU PERTANYAAN */
+.quiz-question-area .form-group {
+  background: #ffffff;
+  padding: 22px;
+  border: 1px solid #dce9df;
+  border-radius: 14px;
+  margin-bottom: 22px;
 }
