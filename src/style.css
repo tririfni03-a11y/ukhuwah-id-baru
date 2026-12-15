@@ -3735,3 +3735,200 @@ footer {
     font-size: 23px;
   }
 }
+
+/* HALAMAN PERPUSTAKAAN MATERI UKHUWAH.ID */
+.material-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.material-hero {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 32px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #285B43, #54866A);
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgba(35, 83, 59, 0.15);
+}
+
+.material-hero-icon {
+  width: 76px;
+  height: 76px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.18);
+  font-size: 38px;
+}
+
+.material-eyebrow {
+  display: block;
+  margin-bottom: 8px;
+  color: #E8D9A9;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.material-hero h1 {
+  margin: 0 0 8px;
+  color: #ffffff;
+  font-size: 30px;
+}
+
+.material-hero p {
+  margin: 0;
+  color: #F0F5F0;
+  line-height: 1.6;
+}
+
+.material-library-content {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.material-week {
+  padding: 24px;
+  border: 1px solid #DCE9DE;
+  border-radius: 20px;
+  background: #F8FAF6;
+}
+
+.material-week-heading {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #DCE9DE;
+}
+
+.material-week-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: #E3EFE4;
+  font-size: 25px;
+}
+
+.material-week-heading h2 {
+  margin: 0 0 5px;
+  color: #285B43;
+  font-size: 21px;
+}
+
+.material-week-heading p {
+  margin: 0;
+  color: #758477;
+  font-size: 13px;
+}
+
+.material-list {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.material-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 18px;
+  border: 1px solid #E1EAE1;
+  border-radius: 15px;
+  background: #FFFFFF;
+}
+
+.material-category {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 5px 11px;
+  border-radius: 20px;
+  background: #E8F1E7;
+  color: #37664B;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.material-item-info h3 {
+  margin: 0 0 7px;
+  color: #285B43;
+  font-size: 16px;
+}
+
+.material-item-info p {
+  margin: 0;
+  color: #718075;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.material-item-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-shrink: 0;
+}
+
+.material-open-button,
+.material-delete-button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 9px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.material-open-button {
+  background: #285B43;
+  color: white;
+}
+
+.material-open-button:hover {
+  background: #1E4935;
+}
+
+.material-delete-button {
+  background: #B94B4B;
+  color: white;
+}
+
+.material-empty {
+  margin: 0;
+  padding: 18px;
+  border-radius: 12px;
+  background: #FFFFFF;
+  color: #7A887C;
+  text-align: center;
+}
+
+@media (max-width: 560px) {
+  .material-hero {
+    padding: 22px;
+    gap: 14px;
+  }
+
+  .material-hero h1 {
+    font-size: 23px;
+  }
+
+  .material-item {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .material-item-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+}
