@@ -2957,7 +2957,7 @@ const handleDeleteMaterial = async (item) => {
           {quizQuestions.map((question, index) => (
             <div className="form-group task-field" key={question.id}>
               <label>
-                {index + 1}. {question.questions}
+              {index + 1}. {question.question || question.questions}
               </label>
 
               weekQuizzes.some(quiz => quiz.id === selectedQuiz) && (
