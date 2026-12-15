@@ -5495,54 +5495,86 @@ footer {
   box-shadow: 0 7px 15px rgba(23, 107, 73, 0.23);
 }
 
-/* KOLOM SOAL KUIS */
+
+/* KOLOM KHUSUS SOAL KUIS */
 .quiz-question-area {
+  background: linear-gradient(145deg, #ffffff, #f3f8f3);
+  border: 1px solid #cfe2d3;
+  border-radius: 20px;
+  padding: 28px;
+  margin: 24px 0;
+  box-shadow: 0 8px 25px rgba(32, 91, 64, 0.09);
+  position: relative;
+}
+
+/* JUDUL DAN KETERANGAN SOAL */
+.quiz-section-heading {
+  background: linear-gradient(120deg, #176b49, #398d68);
+  border-radius: 14px;
+  padding: 20px 24px;
+  margin-bottom: 24px;
+}
+
+.quiz-section-heading h3 {
+  color: #ffffff;
+  font-size: 21px;
+  font-weight: 800;
+  margin: 0 0 7px;
+}
+
+.quiz-section-heading p {
+  color: #e5f5e9;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* KARTU PERTANYAAN */
+.quiz-question-area .form-group {
   background: #ffffff;
   border: 1px solid #dce9df;
-  border-radius: 20px;
-  padding: 26px;
-  margin: 22px 0;
-  box-shadow: 0 8px 25px rgba(35, 91, 65, 0.09);
-}
-
-.quiz-question-area .form-group {
-  background: #f6faf6;
-  border: 1px solid #e0ece2;
   border-radius: 14px;
-  padding: 20px;
+  padding: 22px;
   margin-bottom: 18px;
+  box-shadow: 0 4px 12px rgba(32, 91, 64, 0.04);
 }
 
+/* TEKS PERTANYAAN */
 .quiz-question-area .form-group > label:first-child {
-  display: block;
   color: #205b40;
   font-size: 15px;
   font-weight: 700;
   line-height: 1.7;
-  margin-bottom: 14px;
+  display: block;
+  margin-bottom: 16px;
 }
 
+/* PILIHAN JAWABAN */
 .quiz-question-area .form-group label {
   cursor: pointer;
+  line-height: 1.7;
 }
 
-.quiz-question-area .form-group input[type="radio"] {
+.quiz-question-area input[type="radio"] {
   accent-color: #24845b;
   margin-right: 9px;
 }
 
-/* TAMPILAN HP */
+/* RESPONSIVE */
 @media (max-width: 600px) {
-  .material-item.task-item {
-    align-items: stretch;
-    flex-direction: column;
-  }
-
-  .material-item.task-item .task-submit-button {
-    width: 100%;
-  }
-
   .quiz-question-area {
+    padding: 15px;
+  }
+
+  .quiz-section-heading {
+    padding: 17px;
+  }
+
+  .quiz-section-heading h3 {
+    font-size: 19px;
+  }
+
+  .quiz-question-area .form-group {
     padding: 16px;
   }
 }
