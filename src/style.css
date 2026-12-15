@@ -4968,3 +4968,42 @@ footer {
     grid-template-columns: 1fr;
   }
 }
+
+/* ===== DAFTAR TUGAS UKHUWAH.ID ===== */
+
+.task-item {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  margin-bottom: 16px;
+  background: #ffffff;
+  border: 1px solid #e2ebe4;
+  border-left: 5px solid #39845e;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(32, 75, 52, 0.06);
+}
+
+.task-item strong {
+  color: #174b35;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.task-item p {
+  color: #687a6e;
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.task-item p:last-child {
+  align-self: flex-start;
+  padding: 8px 13px;
+  border-radius: 9px;
+  background: #eff7f0;
+  color: #287148;
+  font-size: 12px;
+  font-weight: 700;
+}
