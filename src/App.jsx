@@ -682,7 +682,7 @@ const { error: questionError } = await supabase
   .insert({
     quizz_id: quizData.id,
     questions: quizQuestion.trim(),
-    options: JSON.stringify(quizAnswers),
+    opstions: JSON.stringify(quizAnswers),
     correct_answer: quizCorrectAnswer
   });
 
