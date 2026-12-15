@@ -2431,6 +2431,61 @@ const handleDeleteMaterial = async (item) => {
 ).length === 0 && (
       <p>Belum ada materi untuk minggu ini.</p>
     )}
+
+    
+{selectedWeek === 8 && (
+  <div className="reflection-form-card" style={{ marginTop: 28 }}>
+    <div className="reflection-questions">
+      <h3>✨ Evaluasi Pembelajaran Minggu 2–7</h3>
+      <p>
+        Evaluasilah materi, kegiatan, dan pengalaman belajarmu
+        selama mengikuti pembelajaran Minggu 2 sampai Minggu 7.
+      </p>
+    </div>
+
+    <div className="reflection-answer">
+      <label>Jawaban Evaluasi Pembelajaran</label>
+      <textarea
+        value={week8Evaluation}
+        onChange={(e) => setWeek8Evaluation(e.target.value)}
+        placeholder="Tuliskan evaluasi pembelajaranmu..."
+        rows={6}
+      />
+    </div>
+
+    <div className="reflection-questions">
+      <h3>💭 Refleksi Diri</h3>
+      <p>
+        Tuliskan perubahan pemahaman, pengalaman, dan
+        komitmenmu untuk membangun pertemanan yang positif.
+      </p>
+    </div>
+
+    <div className="reflection-answer">
+      <label>Jawaban Refleksi Diri</label>
+      <textarea
+        value={week8Reflection}
+        onChange={(e) => setWeek8Reflection(e.target.value)}
+        placeholder="Tuliskan refleksi dan komitmenmu..."
+        rows={6}
+      />
+    </div>
+
+    <div className="reflection-submit-area">
+      <button
+        type="button"
+        className="reflection-submit-button"
+        onClick={handleSaveWeek8Responses}
+        disabled={week8Saving}
+      >
+        {week8Saving
+          ? 'Menyimpan...'
+          : '💾 Simpan Evaluasi dan Refleksi'}
+      </button>
+    </div>
+  </div>
+)}
+
     {profile?.role !== 'admin' && (
   <button
     type="button"
