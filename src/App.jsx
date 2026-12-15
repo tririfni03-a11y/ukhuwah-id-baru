@@ -1932,38 +1932,56 @@ const handleDeleteMaterial = async (item) => {
       </div>
     </div>
 
-    <div className="material-list">
+   
+<div className="certificate-admin-card">
+  <div className="certificate-admin-header">
+    <div className="certificate-icon">🏅</div>
+    <div>
+      <span className="certificate-eyebrow">UKHUWAH.ID • ADMINISTRATOR</span>
       <h2>Unggah Sertifikat Peserta</h2>
       <p>
-        Pilih satu file PDF sertifikat. File baru akan
-        menggantikan sertifikat sebelumnya.
+        Bagikan apresiasi atas perjalanan belajar dan komitmen
+        peserta dalam membangun lingkungan pertemanan yang positif.
       </p>
-
-      <form onSubmit={handleUploadCertificate}>
-        <input
-          type="file"
-          accept="application/pdf,.pdf"
-          onChange={(e) =>
-            setCertificateFile(e.target.files?.[0] || null)
-          }
-        />
-
-        {certificateFile && (
-          <p>File dipilih: {certificateFile.name}</p>
-        )}
-
-        <button
-          type="submit"
-          disabled={certificateLoading || !certificateFile}
-        >
-          {certificateLoading
-            ? 'Mengunggah...'
-            : 'Unggah Sertifikat PDF'}
-        </button>
-      </form>
     </div>
   </div>
-)}
+
+  <div className="certificate-upload-area">
+    <div className="certificate-file-icon">PDF</div>
+    <h3>Dokumen Sertifikat</h3>
+    <p>
+      Pilih satu file sertifikat dalam format PDF.
+      File baru akan menggantikan sertifikat sebelumnya.
+    </p>
+
+    <form onSubmit={handleUploadCertificate}>
+      <input
+        type="file"
+        accept="application/pdf,.pdf"
+        onChange={(e) =>
+          setCertificateFile(e.target.files?.[0] || null)
+        }
+      />
+
+      {certificateFile && (
+        <p className="certificate-selected-file">
+          <span>✓</span> File dipilih: {certificateFile.name}
+        </p>
+      )}
+
+      <button
+        type="submit"
+        disabled={certificateLoading || !certificateFile}
+      >
+        {certificateLoading
+          ? 'Mengunggah...'
+          : 'Unggah Sertifikat PDF'}
+      </button>
+    </form>
+
+    <small>Format PDF · Maksimal 10 MB</small>
+  </div>
+</div>
 
 
 {activeMenu === 'Beranda' && (
