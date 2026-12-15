@@ -119,6 +119,8 @@ const [tasks, setTasks] = useState([]);
   const [taskSubmissions, setTaskSubmissions] = useState([]);
   const [myTaskSubmissions, setMyTaskSubmissions] = useState([]);
   const [participants, setParticipants] = useState([]);
+  const [week8Responses, setWeek8Responses] = useState([]);
+const [week8Loading, setWeek8Loading] = useState(false);
 const [participantLoading, setParticipantLoading] = useState(false);
 const [submissionLoading, setSubmissionLoading] = useState(false);
   const [selectedTask, setSelectedTask] = useState('');
@@ -473,6 +475,62 @@ await loadMaterialCompletions();
 
   setTasks(data || []);
 };
+
+
+const loadWeek8Responses = async () => {
+  setWeek8Loading(true);
+
+  try {
+    const { data: responses, error: responseError } = await supabase
+      .from('week8_responses')
+      .select('*')
+      .order('created_at', { ascending: false });
+
+    if (responseError) throw responseError;
+
+    const userIds = [
+      ...new Set((responses || []).map(item => item.user_id))
+    ];
+
+    let profilesData = [];
+
+    if (userIds.length > 0) {
+      const { data, error: profileError } = await supabase
+        .from('profiles')
+        .select('id, full_name, username, nim, study_program, institution')
+        .in('id', userIds);
+
+      if (profileError) throw profileError;
+
+      profilesData = data || [];
+    }
+
+    const combinedData = (responses || []).map(item => ({
+      ...item,
+      participant: profilesData.find(
+        profile => profile.id === item.user_id
+      ) || null
+    }));
+
+    setWeek8Responses(combinedData);
+  } catch (error) {
+    console.error('Gagal memuat evaluasi dan refleksi:', error.message);
+    alert('Data evaluasi dan refleksi belum berhasil dimuat.');
+  } finally {
+    setWeek8Loading(false);
+  }
+};
+
+  
+useEffect(() => {
+  if (
+    profile?.role === 'admin' &&
+    activeMenu === 'Evaluasi & Refleksi Peserta'
+  ) {
+    loadWeek8Responses();
+  }
+}, [profile?.role, activeMenu]);
+
 
   const loadMyTaskSubmissions = async () => {
   const userId = session?.user?.id;
@@ -1002,13 +1060,15 @@ const participantMenuItems = [
   { name: 'Profil', icon: '●' }
 ];
 
+
 const adminMenuItems = [
   { name: 'Beranda Admin', icon: '⌂' },
   { name: 'Kelola Materi', icon: '▤' },
   { name: 'Kelola Tugas', icon: '➤' },
   { name: 'Kelola Kuis', icon: '✓' },
   { name: 'Pengumpulan Tugas Peserta', icon: '▣' },
-  { name: 'Data Peserta', icon: '●' }
+  { name: 'Data Peserta', icon: '●' },
+  { name: 'Evaluasi & Refleksi Peserta', icon: '✎' }
 ];
 
   
@@ -1632,6 +1692,71 @@ const handleDeleteMaterial = async (item) => {
                   ? new Date(item.created_at).toLocaleDateString('id-ID')
                   : '-'}
               </p>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  </div>
+)}
+
+          
+{activeMenu === 'Evaluasi & Refleksi Peserta' && (
+  <div className="admin-dashboard">
+    <div className="participant-hero">
+      <div className="participant-hero-copy">
+        <span className="participant-eyebrow">
+          ADMINISTRATOR UKHUWAH.ID
+        </span>
+        <h1>Evaluasi & Refleksi Peserta</h1>
+        <p>
+          Lihat hasil evaluasi pembelajaran dan refleksi
+          diri seluruh peserta pada minggu ke-8.
+        </p>
+      </div>
+    </div>
+
+    <div className="material-list">
+      <h2>Jawaban Peserta</h2>
+
+      {week8Loading ? (
+        <p>Memuat jawaban peserta...</p>
+      ) : week8Responses.length === 0 ? (
+        <p>Belum ada jawaban evaluasi atau refleksi.</p>
+      ) : (
+        <div className="material-week">
+          {week8Responses.map((item) => (
+            <div key={item.id} className="material-item">
+              <h3>
+                {item.participant?.full_name || 'Nama peserta tidak tersedia'}
+              </h3>
+
+              <p>
+                Username: {item.participant?.username || '-'}
+              </p>
+              <p>
+                NIM: {item.participant?.nim || '-'}
+              </p>
+              <p>
+                Program Studi: {item.participant?.study_program || '-'}
+              </p>
+
+              <h4>
+                {item.response_type === 'evaluasi'
+                  ? 'Evaluasi Pembelajaran'
+                  : 'Refleksi Diri'}
+              </h4>
+
+              <p style={{ whiteSpace: 'pre-wrap' }}>
+                {item.response_text}
+              </p>
+
+              <small>
+                Dikirim:{' '}
+                {item.created_at
+                  ? new Date(item.created_at).toLocaleString('id-ID')
+                  : '-'}
+              </small>
             </div>
           ))}
         </div>
