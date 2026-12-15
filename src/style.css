@@ -3416,3 +3416,235 @@ footer {
   position: relative;
   z-index: 1;
 }
+
+/* ===== PENGUMPULAN TUGAS UKHUWAH.ID ===== */
+
+.task-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.task-hero {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 32px;
+  border-radius: 24px;
+  background: linear-gradient(120deg, #174D3B, #36785A);
+  color: white;
+  box-shadow: 0 12px 28px rgba(24, 76, 56, .15);
+}
+
+.task-hero-icon {
+  width: 76px;
+  height: 76px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 22px;
+  background: rgba(255,255,255,.16);
+  font-size: 38px;
+}
+
+.task-eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #D9E9C9;
+}
+
+.task-hero h1 {
+  margin: 8px 0;
+  font-size: 30px;
+  color: white;
+}
+
+.task-hero p {
+  margin: 0;
+  max-width: 650px;
+  line-height: 1.7;
+  color: #E2EEE5;
+}
+
+.task-form-card {
+  padding: 30px;
+  border: 1px solid #E3EBE2;
+  border-radius: 23px;
+  background: #FFFFFF;
+  box-shadow: 0 9px 28px rgba(34, 72, 48, .07);
+}
+
+.task-form-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #E8EEE7;
+}
+
+.task-heading-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  background: #E4F0E4;
+  color: #387653;
+  font-size: 25px;
+}
+
+.task-form-heading h2 {
+  margin: 0 0 5px;
+  color: #234B37;
+  font-size: 21px;
+}
+
+.task-form-heading p {
+  margin: 0;
+  color: #78877B;
+  font-size: 13px;
+}
+
+.task-field {
+  margin-bottom: 24px;
+}
+
+.task-field label {
+  display: block;
+  margin-bottom: 10px;
+  color: #315640;
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.task-field select,
+.task-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px 16px;
+  border: 1px solid #DCE7DC;
+  border-radius: 13px;
+  background: #F9FBF8;
+  color: #294A36;
+  font: inherit;
+  outline: none;
+  transition: .2s ease;
+}
+
+.task-field select:focus,
+.task-field textarea:focus {
+  border-color: #6EAA80;
+  box-shadow: 0 0 0 3px rgba(110,170,128,.13);
+}
+
+.task-field textarea {
+  resize: vertical;
+  line-height: 1.7;
+}
+
+.task-upload-area {
+  padding: 22px;
+  border: 1.5px dashed #A9C8AD;
+  border-radius: 16px;
+  background: #F4F9F2;
+}
+
+.task-upload-icon {
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.task-upload-text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 15px;
+  color: #315640;
+}
+
+.task-upload-text span {
+  color: #7B8B7D;
+  font-size: 12px;
+}
+
+.task-upload-area input[type="file"] {
+  max-width: 100%;
+  color: #42664C;
+}
+
+.task-file-selected {
+  margin-top: 14px;
+  padding: 11px 13px;
+  border-radius: 10px;
+  background: #E2F0E2;
+  color: #285B3D;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.task-submit-area {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding-top: 20px;
+  border-top: 1px solid #E8EEE7;
+}
+
+.task-submit-area p {
+  max-width: 430px;
+  margin: 0;
+  color: #78877B;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.task-submit-button {
+  padding: 14px 25px;
+  border: none;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #286B49, #438B5C);
+  color: white;
+  font-size: 14px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.task-submit-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 17px rgba(40,107,73,.2);
+}
+
+.task-submit-button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .task-hero {
+    padding: 23px;
+    align-items: flex-start;
+  }
+
+  .task-hero-icon {
+    width: 54px;
+    height: 54px;
+    font-size: 27px;
+  }
+
+  .task-hero h1 {
+    font-size: 23px;
+  }
+
+  .task-form-card {
+    padding: 20px;
+  }
+
+  .task-submit-button {
+    width: 100%;
+  }
+}
