@@ -3395,3 +3395,24 @@ footer {
     grid-template-columns: 1fr !important;
   }
 }
+.learning-weeks-modern .participant-week-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.learning-card-decoration {
+  position: absolute;
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 65px;
+  opacity: 0.16;
+  filter: grayscale(15%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.learning-weeks-modern .participant-week-card > *:not(.learning-card-decoration) {
+  position: relative;
+  z-index: 1;
+}
