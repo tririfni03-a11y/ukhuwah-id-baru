@@ -4416,3 +4416,160 @@ footer {
   position: relative;
   z-index: 1;
 }
+/* HALAMAN PROFIL UKHUWAH.ID */
+.profile-page {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.profile-hero {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 32px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #285B43, #54866A);
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(35, 83, 59, .15);
+}
+
+.profile-hero-icon {
+  width: 76px;
+  height: 76px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, .18);
+  font-size: 38px;
+}
+
+.profile-eyebrow {
+  display: block;
+  margin-bottom: 8px;
+  color: #E8D9A9;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.profile-hero h1 {
+  margin: 0 0 8px;
+  color: #fff;
+  font-size: 30px;
+}
+
+.profile-hero p {
+  margin: 0;
+  color: #F0F5F0;
+  line-height: 1.6;
+}
+
+.profile-card {
+  padding: 28px;
+  border: 1px solid #DCE9DE;
+  border-radius: 20px;
+  background: #F8FAF6;
+}
+
+.profile-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.profile-avatar {
+  width: 62px;
+  height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 18px;
+  background: #E3EFE4;
+  font-size: 32px;
+}
+
+.profile-card-heading h2 {
+  margin: 0 0 5px;
+  color: #285B43;
+  font-size: 21px;
+}
+
+.profile-card-heading p {
+  margin: 0;
+  color: #758477;
+  font-size: 13px;
+}
+
+.profile-divider {
+  height: 1px;
+  background: #DCE9DE;
+  margin-bottom: 22px;
+}
+
+.profile-information {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.profile-info-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 17px;
+  border: 1px solid #E1EAE1;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.profile-info-icon {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: #E8F1E7;
+  font-size: 21px;
+}
+
+.profile-info-item label {
+  display: block;
+  margin-bottom: 5px;
+  color: #879487;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .5px;
+}
+
+.profile-info-item p {
+  margin: 0;
+  color: #285B43;
+  font-size: 14px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 650px) {
+  .profile-hero {
+    padding: 22px;
+    gap: 14px;
+  }
+
+  .profile-hero h1 {
+    font-size: 23px;
+  }
+
+  .profile-card {
+    padding: 19px;
+  }
+
+  .profile-information {
+    grid-template-columns: 1fr;
+  }
+}
