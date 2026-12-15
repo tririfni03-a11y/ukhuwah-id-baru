@@ -1882,12 +1882,18 @@ const handleDeleteMaterial = async (item) => {
       ← Kembali
     </button>
 
-    <div style={{ fontSize: 55, marginTop: 20 }}>
+<div className="week-detail-heading">
+  <div className="week-detail-title">
+    <div className="week-detail-icon">
       {weekIcons[selectedWeek - 1]}
     </div>
 
-    <h1>Minggu {selectedWeek}</h1>
-    <h2>{weeks[selectedWeek - 1]}</h2>
+    <div>
+      <h1>Minggu {selectedWeek}</h1>
+      <h2>{weeks[selectedWeek - 1]}</h2>
+    </div>
+  </div>
+</div>
 
     {selectedWeek === 1 ? (
   <div className="week-one-introduction">
