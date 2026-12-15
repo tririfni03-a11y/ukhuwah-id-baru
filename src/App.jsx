@@ -2952,6 +2952,7 @@ const handleDeleteMaterial = async (item) => {
 
      {selectedQuiz && (
   <div className="quiz-question-area">
+    weekQuizzes.some(quiz => quiz.id === selectedQuiz) && (
 
           {quizQuestions.map((question, index) => (
             <div className="form-group task-field" key={question.id}>
