@@ -3648,3 +3648,90 @@ footer {
     width: 100%;
   }
 }
+
+/* HALAMAN KUIS UKHUWAH.ID */
+.quiz-page {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.quiz-hero {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 32px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #285B43, #54866A);
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgba(35, 83, 59, 0.15);
+}
+
+.quiz-hero-icon {
+  width: 76px;
+  height: 76px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.18);
+  font-size: 38px;
+}
+
+.quiz-eyebrow {
+  display: block;
+  margin-bottom: 8px;
+  color: #E8D9A9;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.quiz-hero h1 {
+  margin: 0 0 8px;
+  color: #ffffff;
+  font-size: 30px;
+}
+
+.quiz-hero p {
+  margin: 0;
+  color: #F0F5F0;
+  line-height: 1.6;
+}
+
+.quiz-intro-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 26px;
+  border: 1px solid #DCE9DE;
+  border-radius: 20px;
+  background: #F5F9F4;
+}
+
+.quiz-intro-symbol {
+  font-size: 42px;
+}
+
+.quiz-intro-card h2 {
+  margin: 0 0 8px;
+  color: #285B43;
+}
+
+.quiz-intro-card p {
+  margin: 0;
+  color: #647568;
+  line-height: 1.7;
+}
+
+@media (max-width: 560px) {
+  .quiz-hero {
+    padding: 22px;
+    gap: 14px;
+  }
+
+  .quiz-hero h1 {
+    font-size: 23px;
+  }
+}
