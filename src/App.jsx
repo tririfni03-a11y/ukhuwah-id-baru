@@ -1981,6 +1981,7 @@ const handleDeleteMaterial = async (item) => {
     <small>Format PDF · Maksimal 10 MB</small>
   </div>
 </div>
+  </div>
 )}
 
 {activeMenu === 'Beranda' && (
