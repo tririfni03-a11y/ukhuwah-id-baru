@@ -1889,6 +1889,31 @@ const handleDeleteMaterial = async (item) => {
     ).length === 0 && (
       <p>Belum ada materi untuk minggu ini.</p>
     )}
+    {profile?.role !== 'admin' && (
+  <button
+    type="button"
+    className="participant-primary-button"
+    style={{ marginTop: 24 }}
+    disabled={learningProgress.some(
+      item =>
+        Number(item.week_id) === selectedWeek &&
+        item.week_completed === true
+    )}
+    onClick={async () => {
+      await updateLearningProgress(selectedWeek, {
+        week_completed: true
+      });
+    }}
+  >
+    {learningProgress.some(
+      item =>
+        Number(item.week_id) === selectedWeek &&
+        item.week_completed === true
+    )
+      ? '✓ Minggu Selesai'
+      : 'Tandai Minggu Selesai'}
+  </button>
+)}
   </div>
 )}
 
