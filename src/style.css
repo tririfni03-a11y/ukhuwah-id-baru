@@ -4751,3 +4751,56 @@ footer {
     grid-template-columns: 1fr;
   }
 }
+/* JUDUL MINGGU DI SAMPING ILUSTRASI BUKU */
+.week-detail-heading {
+  position: relative;
+  z-index: 1;
+  min-height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 20px 0;
+}
+
+.week-detail-title {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  max-width: 60%;
+}
+
+.week-detail-icon {
+  font-size: 48px;
+  flex-shrink: 0;
+}
+
+.week-detail-title h1 {
+  margin: 0 0 12px;
+  color: #20563E;
+  font-size: 38px;
+}
+
+.week-detail-title h2 {
+  margin: 0;
+  color: #356B4D;
+  font-size: 25px;
+}
+
+@media (max-width: 650px) {
+  .week-detail-title {
+    max-width: 65%;
+    gap: 10px;
+  }
+
+  .week-detail-title h1 {
+    font-size: 26px;
+  }
+
+  .week-detail-title h2 {
+    font-size: 19px;
+  }
+
+  .week-detail-icon {
+    font-size: 34px;
+  }
+}
