@@ -4619,3 +4619,73 @@ footer {
   position: relative;
   z-index: 1;
 }
+/* TAMPILAN PENGENALAN MINGGU 1 */
+.week-one-introduction {
+  margin-top: 24px;
+  padding: 30px;
+  border: 1px solid #DCE9DE;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #F8FBF7, #EDF4EB);
+  color: #405747;
+  line-height: 1.8;
+}
+
+.week-one-introduction h2 {
+  margin: 0 0 14px;
+  color: #285B43;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.week-one-introduction h3 {
+  margin: 25px 0 9px;
+  color: #356B4D;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.week-one-introduction p {
+  margin: 0 0 14px;
+  color: #53675A;
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+.week-one-introduction ul {
+  margin: 10px 0 18px;
+  padding-left: 24px;
+}
+
+.week-one-introduction li {
+  margin-bottom: 10px;
+  padding-left: 5px;
+  color: #53675A;
+  line-height: 1.7;
+}
+
+.week-one-introduction li strong {
+  color: #285B43;
+}
+
+.week-one-introduction p:last-child {
+  margin-top: 24px;
+  padding: 18px;
+  border-left: 4px solid #C5A66A;
+  border-radius: 10px;
+  background: #F4F0E3;
+  color: #285B43;
+}
+
+@media (max-width: 650px) {
+  .week-one-introduction {
+    padding: 20px;
+  }
+
+  .week-one-introduction h2 {
+    font-size: 21px;
+  }
+
+  .week-one-introduction h3 {
+    font-size: 16px;
+  }
+}
