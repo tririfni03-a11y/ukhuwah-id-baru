@@ -4619,73 +4619,126 @@ footer {
   position: relative;
   z-index: 1;
 }
-/* TAMPILAN PENGENALAN MINGGU 1 */
+/* AREA PENGENALAN MINGGU 1 */
+.week-one-detail {
+  position: relative;
+  overflow: hidden;
+}
+
+.week-one-detail::after {
+  content: '📖';
+  position: absolute;
+  top: 48px;
+  right: 75px;
+  font-size: 150px;
+  line-height: 1;
+  opacity: 0.13;
+  filter: grayscale(35%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.week-one-detail > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* KARTU PENJELASAN */
 .week-one-introduction {
   margin-top: 24px;
-  padding: 30px;
-  border: 1px solid #DCE9DE;
-  border-radius: 20px;
-  background: linear-gradient(145deg, #F8FBF7, #EDF4EB);
-  color: #405747;
-  line-height: 1.8;
-}
-
-.week-one-introduction h2 {
-  margin: 0 0 14px;
-  color: #285B43;
-  font-size: 25px;
-  font-weight: 800;
-}
-
-.week-one-introduction h3 {
-  margin: 25px 0 9px;
-  color: #356B4D;
-  font-size: 18px;
-  font-weight: 800;
-}
-
-.week-one-introduction p {
-  margin: 0 0 14px;
-  color: #53675A;
-  font-size: 15px;
+  padding: 36px;
+  border: 1px solid #DCE8D9;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #FFFFFF, #F1F6EF);
+  box-shadow: 0 10px 30px rgba(40, 91, 67, 0.07);
+  color: #52675A;
   line-height: 1.85;
 }
 
+/* JUDUL UTAMA */
+.week-one-introduction h2 {
+  margin: 0 0 18px;
+  color: #20563E;
+  font-size: 27px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+/* SUBJUDUL SETIAP BAGIAN */
+.week-one-introduction h3 {
+  margin: 30px 0 12px;
+  padding-left: 14px;
+  border-left: 4px solid #C5A66A;
+  color: #286348;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+/* PARAGRAF */
+.week-one-introduction p {
+  margin: 0 0 16px;
+  color: #5C7062;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+/* DAFTAR NILAI UKHUWAH */
 .week-one-introduction ul {
-  margin: 10px 0 18px;
-  padding-left: 24px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0 22px;
+  padding: 0;
+  list-style: none;
 }
 
 .week-one-introduction li {
-  margin-bottom: 10px;
-  padding-left: 5px;
-  color: #53675A;
+  padding: 15px 17px;
+  border: 1px solid #E0EADF;
+  border-radius: 13px;
+  background: #FFFFFF;
+  color: #52675A;
+  font-size: 14px;
   line-height: 1.7;
 }
 
 .week-one-introduction li strong {
-  color: #285B43;
+  color: #286348;
 }
 
+/* KALIMAT PENUTUP */
 .week-one-introduction p:last-child {
-  margin-top: 24px;
-  padding: 18px;
-  border-left: 4px solid #C5A66A;
-  border-radius: 10px;
-  background: #F4F0E3;
+  margin-top: 28px;
+  margin-bottom: 0;
+  padding: 20px 22px;
+  border: 1px solid #E8DDBD;
+  border-radius: 14px;
+  background: linear-gradient(120deg, #F8F3E6, #F1F5E9);
   color: #285B43;
+  font-weight: 700;
 }
 
+/* TAMPILAN LAYAR KECIL */
 @media (max-width: 650px) {
+  .week-one-detail::after {
+    top: 75px;
+    right: 18px;
+    font-size: 85px;
+  }
+
   .week-one-introduction {
-    padding: 20px;
+    padding: 22px;
   }
 
   .week-one-introduction h2 {
-    font-size: 21px;
+    font-size: 22px;
   }
 
   .week-one-introduction h3 {
-    font-size: 16px;
+    font-size: 17px;
+  }
+
+  .week-one-introduction ul {
+    grid-template-columns: 1fr;
   }
 }
