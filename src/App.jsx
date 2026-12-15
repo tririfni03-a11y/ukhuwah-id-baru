@@ -3148,7 +3148,6 @@ const handleDeleteMaterial = async (item) => {
     </div>
   </div>
 )}
-        </section>
       </div>
     </main>
 
