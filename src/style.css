@@ -5445,3 +5445,12 @@ footer {
   border-color: #32845e;
   box-shadow: 0 0 0 3px rgba(50, 132, 94, 0.12);
 }
+.quiz-question-area {
+  grid-template-columns: 1fr !important;
+}
+
+.quiz-list,
+.quiz-grid,
+.weekly-quiz-grid {
+  grid-template-columns: 1fr !important;
+}
