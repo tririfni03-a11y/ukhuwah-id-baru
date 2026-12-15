@@ -121,6 +121,9 @@ const [tasks, setTasks] = useState([]);
   const [participants, setParticipants] = useState([]);
   const [week8Responses, setWeek8Responses] = useState([]);
 const [week8Loading, setWeek8Loading] = useState(false);
+  const [certificateFile, setCertificateFile] = useState(null);
+const [certificateLoading, setCertificateLoading] = useState(false);
+const [certificateUrl, setCertificateUrl] = useState('');
 const [participantLoading, setParticipantLoading] = useState(false);
 const [submissionLoading, setSubmissionLoading] = useState(false);
   const [selectedTask, setSelectedTask] = useState('');
@@ -825,6 +828,74 @@ const handleUploadTask = async (e) => {
   }
 };
 
+  
+const handleUploadCertificate = async (e) => {
+  e.preventDefault();
+
+  if (!certificateFile) {
+    alert('Silakan pilih file PDF sertifikat.');
+    return;
+  }
+
+  if (certificateFile.type !== 'application/pdf') {
+    alert('File sertifikat harus berformat PDF.');
+    return;
+  }
+
+  if (certificateFile.size > 10 * 1024 * 1024) {
+    alert('Ukuran file maksimal 10 MB.');
+    return;
+  }
+
+  setCertificateLoading(true);
+
+  try {
+    const user = session?.user;
+
+    if (!user) {
+      throw new Error('Silakan masuk kembali.');
+    }
+
+    const { error } = await supabase.storage
+      .from('UKHUWAH-CERTIFICATES')
+      .upload('sertifikat-ukhuwah.pdf', certificateFile, {
+        upsert: true,
+        contentType: 'application/pdf'
+      });
+
+    if (error) throw error;
+
+    alert('Sertifikat berhasil diunggah!');
+    setCertificateFile(null);
+
+  } catch (error) {
+    console.error('Gagal mengunggah sertifikat:', error);
+    alert(`Gagal mengunggah sertifikat: ${error.message}`);
+  } finally {
+    setCertificateLoading(false);
+  }
+};
+
+
+const handleLoadCertificate = async () => {
+  setCertificateLoading(true);
+
+  try {
+    const { data, error } = await supabase.storage
+      .from('UKHUWAH-CERTIFICATES')
+      .createSignedUrl('sertifikat-ukhuwah.pdf', 3600);
+
+    if (error) throw error;
+
+    setCertificateUrl(data.signedUrl);
+  } catch (error) {
+    console.error('Gagal membuka sertifikat:', error);
+    alert('Sertifikat belum tersedia atau belum berhasil dimuat.');
+  } finally {
+    setCertificateLoading(false);
+  }
+};
+
   useEffect(() => {
     let mounted = true;
 
@@ -1057,10 +1128,10 @@ const participantMenuItems = [
   { name: 'Kuis', icon: '✓' },
   { name: 'Refleksi Diri', icon: '♡' },
   { name: 'Progres', icon: '▥' },
+  { name: 'Sertifikat', icon: '🏅' },
   { name: 'Profil', icon: '●' }
 ];
-
-
+  
 const adminMenuItems = [
   { name: 'Beranda Admin', icon: '⌂' },
   { name: 'Kelola Materi', icon: '▤' },
@@ -1068,7 +1139,8 @@ const adminMenuItems = [
   { name: 'Kelola Kuis', icon: '✓' },
   { name: 'Pengumpulan Tugas Peserta', icon: '▣' },
   { name: 'Data Peserta', icon: '●' },
-  { name: 'Evaluasi & Refleksi Peserta', icon: '✎' }
+  { name: 'Evaluasi & Refleksi Peserta', icon: '✎' },
+  { name: 'Kelola Sertifikat', icon: '🏅' }
 ];
 
   
@@ -1761,6 +1833,55 @@ const handleDeleteMaterial = async (item) => {
           ))}
         </div>
       )}
+    </div>
+  </div>
+)}
+
+          
+{activeMenu === 'Kelola Sertifikat' && (
+  <div className="admin-dashboard">
+    <div className="participant-hero">
+      <div className="participant-hero-copy">
+        <span className="participant-eyebrow">
+          ADMINISTRATOR UKHUWAH.ID
+        </span>
+        <h1>Kelola Sertifikat</h1>
+        <p>
+          Unggah sertifikat resmi UKHUWAH.ID untuk
+          diakses oleh seluruh peserta.
+        </p>
+      </div>
+    </div>
+
+    <div className="material-list">
+      <h2>Unggah Sertifikat Peserta</h2>
+      <p>
+        Pilih satu file PDF sertifikat. File baru akan
+        menggantikan sertifikat sebelumnya.
+      </p>
+
+      <form onSubmit={handleUploadCertificate}>
+        <input
+          type="file"
+          accept="application/pdf,.pdf"
+          onChange={(e) =>
+            setCertificateFile(e.target.files?.[0] || null)
+          }
+        />
+
+        {certificateFile && (
+          <p>File dipilih: {certificateFile.name}</p>
+        )}
+
+        <button
+          type="submit"
+          disabled={certificateLoading || !certificateFile}
+        >
+          {certificateLoading
+            ? 'Mengunggah...'
+            : 'Unggah Sertifikat PDF'}
+        </button>
+      </form>
     </div>
   </div>
 )}
@@ -2689,6 +2810,53 @@ const handleDeleteMaterial = async (item) => {
   </div>
 )}
 
+          
+{activeMenu === 'Sertifikat' && (
+  <div className="admin-dashboard">
+    <div className="participant-hero">
+      <div className="participant-hero-copy">
+        <span className="participant-eyebrow">
+          UKHUWAH.ID
+        </span>
+        <h1>Sertifikat Peserta</h1>
+        <p>
+          Sertifikat sebagai bukti penyelesaian
+          pembelajaran UKHUWAH.ID.
+        </p>
+      </div>
+    </div>
+
+    <div className="material-list">
+      <h2>Sertifikat UKHUWAH.ID</h2>
+      <p>
+        Klik tombol di bawah untuk memeriksa dan
+        membuka sertifikat yang telah diunggah admin.
+      </p>
+
+      <button
+        type="button"
+        onClick={handleLoadCertificate}
+        disabled={certificateLoading}
+      >
+        {certificateLoading
+          ? 'Memuat sertifikat...'
+          : 'Lihat Sertifikat'}
+      </button>
+
+      {certificateUrl && (
+        <p>
+          <a
+            href={certificateUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Buka / Unduh Sertifikat PDF
+          </a>
+        </p>
+      )}
+    </div>
+  </div>
+)}
           
 {activeMenu === 'Profil' && (
   <div className="profile-page">
