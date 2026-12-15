@@ -3311,3 +3311,15 @@ footer {
   grid-column: 2 / 3;
   margin-right: auto;
 }
+/* Membuat dua kartu terakhir simetris di tengah */
+.learning-weeks-modern .participant-week-card:nth-child(7) {
+  grid-column: 1 / 2;
+  justify-self: end;
+  width: calc(100% - 9px);
+}
+
+.learning-weeks-modern .participant-week-card:nth-child(8) {
+  grid-column: 2 / 3;
+  justify-self: start;
+  width: calc(100% - 9px);
+}
