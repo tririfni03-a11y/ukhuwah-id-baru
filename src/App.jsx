@@ -986,6 +986,10 @@ if (session) {
 ];
 
   const weekIcons = ['✦', '◎', '◈', '◇', '○', '✧', '❋', '✺'];
+  const weekDecorations = [
+  '📖', '🔍', '💭', '🧠',
+  '⚠️', '🛡️', '🌱', '🏆'
+];
 
 const participantMenuItems = [
   { name: 'Beranda', icon: '⌂' },
@@ -1858,6 +1862,9 @@ const handleDeleteMaterial = async (item) => {
               </span>
               <span className="learning-arrow">↗</span>
             </div>
+            <span className="learning-card-decoration">
+  {weekDecorations[index]}
+</span>
           </button>
         );
       })}
