@@ -2421,45 +2421,80 @@ const handleDeleteMaterial = async (item) => {
   </div>
 )}
 
-         {activeMenu === 'Progres' && (
-  <div className="participant-section-card">
-    <h1>📊 Progres Pembelajaran</h1>
-    <p>Pantau perjalanan belajarmu selama 8 minggu bersama UKHUWAH.ID.</p>
 
-    {progressLoading ? (
-      <p>Memuat progres...</p>
-    ) : (
-      <div className="progress-week-list">
-        {[
-          'Pengenalan',
-          'Apa Itu Bullying?',
-          'Mengapa Terjadi Bullying?',
-          'Mengapa Menjadi Pembully?',
-          'Apa Bahaya Bullying?',
-          'Cara Mencegah Bullying!',
-          'Ayo Bangkit dari Bullying!',
-          'Evaluasi, Refleksi, dan Sertifikat'
-        ].map((title, index) => {
-          const week = index + 1;
-          const progress = learningProgress.find(
-            item => Number(item.week_id) === week
-          );
-
-          const completed = Boolean(progress?.week_completed);
-
-          return (
-            <div key={week} className="progress-week-card">
-              <h3>Minggu {week}</h3>
-              <p>{title}</p>
-
-              <span>
-                {completed ? '✅ Minggu selesai' : '⏳ Belum selesai'}
-              </span>
-            </div>
-          );
-        })}
+{activeMenu === 'Progres' && (
+  <div className="progress-page">
+    <div className="progress-hero">
+      <div className="progress-hero-icon">📊</div>
+      <div>
+        <span className="progress-eyebrow">
+          PERJALANAN BELAJAR UKHUWAH.ID
+        </span>
+        <h1>Progres Pembelajaran</h1>
+        <p>
+          Pantau perjalanan belajarmu selama 8 minggu.
+          Setiap langkah adalah bagian dari pertumbuhan diri.
+        </p>
       </div>
-    )}
+    </div>
+
+    <div className="progress-content">
+      <div className="progress-heading">
+        <h2>Perkembangan Mingguan</h2>
+        <p>Lihat status penyelesaian setiap minggu pembelajaranmu.</p>
+      </div>
+
+      {progressLoading ? (
+        <p className="progress-loading">Memuat progres...</p>
+      ) : (
+        <div className="progress-week-list">
+          {[
+            'Pengenalan',
+            'Apa Itu Bullying?',
+            'Mengapa Terjadi Bullying?',
+            'Mengapa Menjadi Pembully?',
+            'Apa Bahaya Bullying?',
+            'Cara Mencegah Bullying!',
+            'Ayo Bangkit dari Bullying!',
+            'Evaluasi, Refleksi, dan Sertifikat'
+          ].map((title, index) => {
+            const week = index + 1;
+            const progress = learningProgress.find(
+              item => Number(item.week_id) === week
+            );
+
+            const completed = Boolean(progress?.week_completed);
+
+            return (
+              <div
+                key={week}
+                className={`progress-week-card ${
+                  completed ? 'is-completed' : ''
+                }`}
+              >
+                <div className="progress-week-number">
+                  {String(week).padStart(2, '0')}
+                </div>
+
+                <div className="progress-week-info">
+                  <span className="progress-week-label">
+                    MINGGU {week}
+                  </span>
+                  <h3>{title}</h3>
+                  <span
+                    className={`progress-status ${
+                      completed ? 'status-completed' : 'status-pending'
+                    }`}
+                  >
+                    {completed ? '✓ Minggu selesai' : '◷ Belum selesai'}
+                  </span>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
+    </div>
   </div>
 )}
 
