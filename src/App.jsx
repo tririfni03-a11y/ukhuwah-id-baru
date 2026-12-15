@@ -737,7 +737,7 @@ const handleUploadTask = async (e) => {
       .insert({
         week_id: Number(taskWeek),
         title: taskTitle.trim(),
-        instruction: taskInstruction.trim(),
+        instructions: taskInstruction.trim(),
         due_date: taskDueDate,
         is_active: true
       });
