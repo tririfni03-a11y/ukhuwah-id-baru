@@ -3356,24 +3356,22 @@ footer {
 .learning-weeks-modern .learning-card-champagne {
   background: linear-gradient(135deg, #F8E8F1, #EED5E5);
 }
-/* PALETTE HARMONIS UKHUWAH.ID */
-
 .learning-weeks-modern .learning-card-sage,
 .learning-weeks-modern .learning-card-emerald {
-  background: linear-gradient(135deg, #E5F3E7, #CFE8D5) !important;
+  background: linear-gradient(135deg, #D9EFDE, #BFE3C8) !important;
 }
 
 .learning-weeks-modern .learning-card-gold,
 .learning-weeks-modern .learning-card-teal {
-  background: linear-gradient(135deg, #FFF2D5, #F5E2B5) !important;
+  background: linear-gradient(135deg, #FFF0C8, #F3DFA5) !important;
 }
 
 .learning-weeks-modern .learning-card-olive,
 .learning-weeks-modern .learning-card-mint {
-  background: linear-gradient(135deg, #DDEBDD, #C7DFC9) !important;
+  background: linear-gradient(135deg, #E4EED6, #C9DDB5) !important;
 }
 
 .learning-weeks-modern .learning-card-forest,
 .learning-weeks-modern .learning-card-champagne {
-  background: linear-gradient(135deg, #D7EBDD, #BFDCC9) !important;
+  background: linear-gradient(135deg, #D5EADF, #A9D4C1) !important;
 }
