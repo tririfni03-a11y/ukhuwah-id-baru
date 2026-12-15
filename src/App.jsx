@@ -677,7 +677,7 @@ const loadParticipants = async () => {
 const loadQuizQuestions = async (quizId) => {
   const { data, error } = await supabase
     .from('quiz_questions')
-    .select('id, quiz_id, questions, options, correct_answer')
+    .select('id, quiz_id, questions:question_id, options, correct_answer')
     .eq('quiz_id', quizId);
 
   if (error) {
@@ -794,12 +794,12 @@ const handleSaveQuiz = async (e) => {
 
     if (quizError) throw quizError;
 
-    const questionRows = quizFormQuestions.map((q) => ({
-      quiz_id: quizData.id,
-      questions: q.questions.trim(),
-      options: q.options,
-      correct_answer: q.correct_answer
-    }));
+   const questionRows = quizFormQuestions.map((q) => ({
+  quiz_id: quizData.id,
+  question_id: q.questions.trim(),
+  options: q.options,
+  correct_answer: q.correct_answer
+}));
 
     const { error: questionError } = await supabase
       .from('quiz_questions')
