@@ -136,7 +136,7 @@ const [taskSubmitting, setTaskSubmitting] = useState(false);
   const [quizWeek, setQuizWeek] = useState('2');
 const [quizTitle, setQuizTitle] = useState('');
 const [quizFormQuestions, setQuizFormQuestions] = useState(
-  Array.from({ length: 4 }, () => ({
+  Array.from({ length: 2 }, () => ({
     questions: '',
     options: { A: '', B: '', C: '', D: '' },
     correct_answer: 'A'
@@ -146,6 +146,9 @@ const [quizLoading, setQuizLoading] = useState(false);
 const [quizzes, setQuizzes] = useState([]);
   const [quizQuestions, setQuizQuestions] = useState([]);
 const [selectedQuiz, setSelectedQuiz] = useState(null);
+  const [quizAnswers, setQuizAnswers] = useState({});
+const [quizSubmitting, setQuizSubmitting] = useState(false);
+const [quizResult, setQuizResult] = useState(null);
 
 
   const loadMaterials = async () => {
@@ -688,6 +691,67 @@ const loadQuizQuestions = async (quizId) => {
 };
 
   
+const handleSubmitQuiz = async () => {
+  const userId = session?.user?.id;
+
+  if (!userId || !selectedQuiz) {
+    alert('Silakan pilih kuis terlebih dahulu.');
+    return;
+  }
+
+  if (quizQuestions.length !== 2) {
+    alert('Kuis harus memiliki dua pertanyaan.');
+    return;
+  }
+
+  const unanswered = quizQuestions.some(
+    question => !quizAnswers[question.id]
+  );
+
+  if (unanswered) {
+    alert('Silakan jawab kedua pertanyaan terlebih dahulu.');
+    return;
+  }
+
+  setQuizSubmitting(true);
+
+  try {
+    const correctCount = quizQuestions.filter(
+      question =>
+        quizAnswers[question.id] === question.correct_answer
+    ).length;
+
+    const score = Math.round(
+      (correctCount / quizQuestions.length) * 100
+    );
+
+    const { error } = await supabase
+      .from('quiz_attempts')
+      .insert({
+        user_id: userId,
+        quiz_id: selectedQuiz,
+        score: score,
+        answer: quizAnswers,
+        completed_at: new Date().toISOString()
+      });
+
+    if (error) throw error;
+
+    setQuizResult({
+      score,
+      correctCount,
+      total: quizQuestions.length
+    });
+
+    alert(`Kuis berhasil dikirim. Nilaimu: ${score}`);
+  } catch (error) {
+    console.error('Gagal menyimpan hasil kuis:', error);
+    alert(`Gagal menyimpan hasil kuis: ${error.message}`);
+  } finally {
+    setQuizSubmitting(false);
+  }
+};
+
 const handleSaveQuiz = async (e) => {
   e.preventDefault();
 
@@ -750,11 +814,11 @@ const handleSaveQuiz = async (e) => {
       throw questionError;
     }
 
-    alert('Kuis beserta 4 pertanyaan berhasil disimpan!');
+    alert('Kuis beserta 2 pertanyaan berhasil disimpan!');
 
     setQuizTitle('');
     setQuizFormQuestions(
-      Array.from({ length: 4 }, () => ({
+      Array.from({ length: 2 }, () => ({
         questions: '',
         options: { A: '', B: '', C: '', D: '' },
         correct_answer: 'A'
@@ -2826,34 +2890,120 @@ const handleDeleteMaterial = async (item) => {
   </div>
 )}
 
-         
-
+   
 {activeMenu === 'Kuis' && (
-  <div className="quiz-page">
-    <div className="quiz-hero">
-      <div className="quiz-hero-icon">✏️</div>
+  <div className="task-page">
+
+    <div className="task-hero">
+      <div className="task-hero-icon">✦</div>
       <div>
-        <span className="quiz-eyebrow">UJI PEMAHAMANMU</span>
+        <span className="task-eyebrow">RUANG EVALUASI UKHUWAH.ID</span>
         <h1>Kuis Pembelajaran</h1>
         <p>
-          Uji pemahamanmu setelah menyelesaikan tugas mingguan.
+          Uji pemahamanmu melalui kuis mingguan.
+          Jawablah setiap pertanyaan dengan teliti.
         </p>
       </div>
     </div>
 
-    <div className="quiz-intro-card">
-      <div className="quiz-intro-symbol">🧠</div>
-      <div>
-        <h2>Siap Menguji Pemahaman?</h2>
-        <p>
-          Kerjakan kuis berdasarkan materi pembelajaran
-          setiap minggu dan lihat perkembangan pemahamanmu.
-        </p>
+    <div className="task-form-card">
+      <div className="task-form-heading">
+        <span className="task-heading-icon">✦</span>
+        <div>
+          <h2>Kuis Mingguan</h2>
+          <p>Pilih kuis sesuai minggu pembelajaran.</p>
+        </div>
       </div>
+
+      { [2, 3, 4, 5, 6, 7].map((week) => {
+        const weekQuizzes = quizzes.filter(
+          quiz => Number(quiz.week_id) === week
+        );
+
+        return (
+          <div className="form-group task-field" key={week}>
+            <label>Minggu {week}</label>
+
+            {weekQuizzes.length === 0 ? (
+              <p>Kuis belum tersedia.</p>
+            ) : (
+              weekQuizzes.map(quiz => (
+                <div key={quiz.id} className="material-item task-item">
+                  <strong>{quiz.title}</strong>
+                  <button
+                    type="button"
+                    className="task-submit-button"
+                    onClick={() => loadQuizQuestions(quiz.id)}
+                  >
+                    {selectedQuiz === quiz.id
+                      ? 'Kuis Dipilih'
+                      : 'Mulai Kuis'}
+                  </button>
+                </div>
+              ))
+            )}
+          </div>
+        );
+      })}
+
+      {selectedQuiz && (
+        <div className="quiz-question-area">
+          <h2>Jawab Pertanyaan</h2>
+
+
+          {quizQuestions.map((question, index) => (
+            <div className="form-group task-field" key={question.id}>
+              <label>
+                {index + 1}. {question.questions}
+              </label>
+
+              {['A', 'B', 'C', 'D'].map(option => (
+                <label key={option}>
+                  <input
+                    type="radio"
+                    name={`question-${question.id}`}
+                    value={option}
+                    checked={quizAnswers[question.id] === option}
+                    onChange={() =>
+                      setQuizAnswers(prev => ({
+                        ...prev,
+                        [question.id]: option
+                      }))
+                    }
+                  />
+                  {option}. {question.options?.[option]}
+                </label>
+              ))}
+            </div>
+          ))}
+
+          {/* ===== TEMPEL TOMBOL DI SINI ===== */}
+          {quizResult ? (
+            <div className="quiz-result">
+              <h2>Hasil Kuis</h2>
+              <p>Nilaimu: {quizResult.score}</p>
+              <p>
+                Jawaban benar: {quizResult.correctCount} dari {quizResult.total}
+              </p>
+            </div>
+          ) : (
+            <button
+              type="button"
+              className="task-submit-button"
+              onClick={handleSubmitQuiz}
+              disabled={quizSubmitting || quizQuestions.length !== 2}
+            >
+              {quizSubmitting ? 'Mengirim...' : 'Kirim Jawaban'}
+            </button>
+          )}
+
+        </div>
+      )}
     </div>
   </div>
 )}
 
+      
 {activeMenu === 'Refleksi Diri' && (
   <div className="reflection-page">
     <div className="reflection-hero">
