@@ -3375,3 +3375,23 @@ footer {
 .learning-weeks-modern .learning-card-champagne {
   background: linear-gradient(135deg, #D5EADF, #A9D4C1) !important;
 }
+/* SUSUNAN KARTU: 2 KOLOM */
+.learning-weeks-modern {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 18px !important;
+}
+
+/* Semua kartu memiliki ukuran dan posisi yang sama */
+.learning-weeks-modern .participant-week-card {
+  width: 100% !important;
+  grid-column: auto !important;
+  justify-self: stretch !important;
+}
+
+/* Tampilan HP tetap 1 kolom */
+@media (max-width: 560px) {
+  .learning-weeks-modern {
+    grid-template-columns: 1fr !important;
+  }
+}
