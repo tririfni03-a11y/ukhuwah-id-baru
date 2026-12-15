@@ -2950,61 +2950,53 @@ const handleDeleteMaterial = async (item) => {
         );
       })}
 
-     {selectedQuiz && (
+     
+{selectedQuiz && (
   <div className="quiz-question-area">
-      
-{quizQuestions.map((question, index) => (
-  <div className="form-group task-field" key={question.id}>
-    <label>
-      {index + 1}. {question.question || question.questions}
-    </label>
-
-    {weekQuizzes.some(quiz => quiz.id === selectedQuiz) && (
-      ['A', 'B', 'C', 'D'].map(option => (
-        <label key={option}>
-          <input
-            type="radio"
-            name={`question-${question.id}`}
-            value={option}
-            checked={quizAnswers[question.id] === option}
-            onChange={() =>
-              setQuizAnswers(prev => ({
-                ...prev,
-                [question.id]: option
-              }))
-            }
-          />
-          {option}. {question.options?.[option]}
+    {quizQuestions.map((question, index) => (
+      <div className="form-group task-field" key={question.id}>
+        <label>
+          {index + 1}. {question.question || question.questions}
         </label>
-      ))
+
+        {['A', 'B', 'C', 'D'].map(option => (
+          <label key={option}>
+            <input
+              type="radio"
+              name={`question-${question.id}`}
+              value={option}
+              checked={quizAnswers[question.id] === option}
+              onChange={() =>
+                setQuizAnswers(prev => ({
+                  ...prev,
+                  [question.id]: option
+                }))
+              }
+            />
+            {option}. {question.options?.[option]}
+          </label>
+        ))}
+      </div>
+    ))}
+
+    {quizResult ? (
+      <div className="quiz-result">
+        <h2>Hasil Kuis</h2>
+        <p>Nilaimu: {quizResult.score}</p>
+        <p>
+          Jawaban benar: {quizResult.correctCount} dari {quizResult.total}
+        </p>
+      </div>
+    ) : (
+      <button
+        type="button"
+        className="task-submit-button"
+        onClick={handleSubmitQuiz}
+        disabled={quizSubmitting || quizQuestions.length !== 2}
+      >
+        {quizSubmitting ? 'Mengirim...' : 'Kirim Jawaban'}
+      </button>
     )}
-  </div>
-))}
-
-
-          {/* ===== TEMPEL TOMBOL DI SINI ===== */}
-          {quizResult ? (
-            <div className="quiz-result">
-              <h2>Hasil Kuis</h2>
-              <p>Nilaimu: {quizResult.score}</p>
-              <p>
-                Jawaban benar: {quizResult.correctCount} dari {quizResult.total}
-              </p>
-            </div>
-          ) : (
-            <button
-              type="button"
-              className="task-submit-button"
-              onClick={handleSubmitQuiz}
-              disabled={quizSubmitting || quizQuestions.length !== 2}
-            >
-              {quizSubmitting ? 'Mengirim...' : 'Kirim Jawaban'}
-            </button>
-          )}
-
-        </div>
-      )}
-    </div>
   </div>
 )}
 
