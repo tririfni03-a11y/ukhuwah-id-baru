@@ -2952,35 +2952,35 @@ const handleDeleteMaterial = async (item) => {
 
      {selectedQuiz && (
   <div className="quiz-question-area">
+      
+{quizQuestions.map((question, index) => (
+  <div className="form-group task-field" key={question.id}>
+    <label>
+      {index + 1}. {question.question || question.questions}
+    </label>
 
+    {weekQuizzes.some(quiz => quiz.id === selectedQuiz) && (
+      ['A', 'B', 'C', 'D'].map(option => (
+        <label key={option}>
+          <input
+            type="radio"
+            name={`question-${question.id}`}
+            value={option}
+            checked={quizAnswers[question.id] === option}
+            onChange={() =>
+              setQuizAnswers(prev => ({
+                ...prev,
+                [question.id]: option
+              }))
+            }
+          />
+          {option}. {question.options?.[option]}
+        </label>
+      ))
+    )}
+  </div>
+))}
 
-          {quizQuestions.map((question, index) => (
-            <div className="form-group task-field" key={question.id}>
-              <label>
-              {index + 1}. {question.question || question.questions}
-              </label>
-
-              weekQuizzes.some(quiz => quiz.id === selectedQuiz) && (
-
-              {['A', 'B', 'C', 'D'].map(option => (
-                <label key={option}>
-                  <input
-                    type="radio"
-                    name={`question-${question.id}`}
-                    value={option}
-                    checked={quizAnswers[question.id] === option}
-                    onChange={() =>
-                      setQuizAnswers(prev => ({
-                        ...prev,
-                        [question.id]: option
-                      }))
-                    }
-                  />
-                  {option}. {question.options?.[option]}
-                </label>
-              ))}
-            </div>
-          ))}
 
           {/* ===== TEMPEL TOMBOL DI SINI ===== */}
           {quizResult ? (
