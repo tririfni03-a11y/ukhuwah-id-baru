@@ -1874,7 +1874,7 @@ const handleDeleteMaterial = async (item) => {
 
           
 {activeMenu === 'Detail Minggu' && (
-  <div className="participant-section-card">
+  <div className={`participant-section-card ${selectedWeek === 1 ? 'week-one-detail' : ''}`}>
     <button
       onClick={() => setActiveMenu('Pembelajaran')}
       className="participant-primary-button"
