@@ -1839,9 +1839,6 @@ const handleDeleteMaterial = async (item) => {
             }}
           >
             <div className="learning-card-top">
-              <span className="learning-week-number">
-                {String(index + 1).padStart(2, '0')}
-              </span>
               <span className="participant-week-icon">
                 {weekIcons[index]}
               </span>
