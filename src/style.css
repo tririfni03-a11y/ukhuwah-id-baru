@@ -3932,3 +3932,237 @@ footer {
     flex-wrap: wrap;
   }
 }
+
+/* HALAMAN REFLEKSI DIRI UKHUWAH.ID */
+.reflection-page {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.reflection-hero {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 32px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #285B43, #54866A);
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgba(35, 83, 59, 0.15);
+}
+
+.reflection-hero-icon {
+  width: 76px;
+  height: 76px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.18);
+  font-size: 38px;
+}
+
+.reflection-eyebrow {
+  display: block;
+  margin-bottom: 8px;
+  color: #E8D9A9;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.reflection-hero h1 {
+  margin: 0 0 8px;
+  color: #ffffff;
+  font-size: 30px;
+}
+
+.reflection-hero p {
+  margin: 0;
+  color: #F0F5F0;
+  line-height: 1.6;
+}
+
+.reflection-form-card {
+  padding: 28px;
+  border: 1px solid #DCE9DE;
+  border-radius: 20px;
+  background: #F8FAF6;
+}
+
+.reflection-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #DCE9DE;
+}
+
+.reflection-section-heading > span {
+  font-size: 35px;
+}
+
+.reflection-section-heading h2 {
+  margin: 0 0 6px;
+  color: #285B43;
+  font-size: 21px;
+}
+
+.reflection-section-heading p {
+  margin: 0;
+  color: #758477;
+  line-height: 1.5;
+  font-size: 13px;
+}
+
+.reflection-field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.reflection-field label,
+.reflection-answer label {
+  color: #285B43;
+  font-weight: 800;
+}
+
+.reflection-field select {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #D2E1D3;
+  border-radius: 11px;
+  background: #FFFFFF;
+  color: #344D3B;
+  font-size: 14px;
+  outline: none;
+}
+
+.reflection-questions {
+  margin-bottom: 25px;
+}
+
+.reflection-questions h3 {
+  margin: 0 0 15px;
+  color: #285B43;
+  font-size: 18px;
+}
+
+.reflection-question {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  margin-bottom: 12px;
+  padding: 15px;
+  border: 1px solid #E0EADF;
+  border-radius: 13px;
+  background: #FFFFFF;
+}
+
+.reflection-question span {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  background: #E3EFE4;
+  color: #285B43;
+  font-weight: 800;
+}
+
+.reflection-question p {
+  margin: 3px 0 0;
+  color: #526457;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.reflection-answer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.reflection-answer p {
+  margin: 0;
+  color: #758477;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.reflection-answer textarea {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 180px;
+  padding: 16px;
+  border: 1px solid #D2E1D3;
+  border-radius: 13px;
+  background: #FFFFFF;
+  color: #344D3B;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.7;
+  resize: vertical;
+  outline: none;
+}
+
+.reflection-answer textarea:focus,
+.reflection-field select:focus {
+  border-color: #54866A;
+  box-shadow: 0 0 0 3px rgba(84, 134, 106, 0.12);
+}
+
+.reflection-submit-area {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 22px;
+}
+
+.reflection-submit-button {
+  padding: 13px 24px;
+  border: none;
+  border-radius: 11px;
+  background: #285B43;
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.reflection-submit-button:hover {
+  background: #1E4935;
+}
+
+.reflection-submit-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 560px) {
+  .reflection-hero {
+    padding: 22px;
+    gap: 14px;
+  }
+
+  .reflection-hero h1 {
+    font-size: 23px;
+  }
+
+  .reflection-form-card {
+    padding: 19px;
+  }
+
+  .reflection-submit-area {
+    justify-content: stretch;
+  }
+
+  .reflection-submit-button {
+    width: 100%;
+  }
+}
