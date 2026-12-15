@@ -5396,3 +5396,52 @@ footer {
     padding: 16px;
   }
 }
+/* FORM KUIS 4 PERTANYAAN */
+.quiz-item {
+  margin-bottom: 16px;
+}
+
+.material-form-group:has(h3) {
+  background: #f1f7f2;
+  border: 1px solid #dce9df;
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.material-form-group h3 {
+  color: #176b4b;
+  font-size: 18px;
+  margin: 0 0 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #d5e5d9;
+}
+
+.material-form-group:has(h3) label {
+  display: block;
+  color: #315b46;
+  font-weight: 700;
+  margin: 14px 0 8px;
+}
+
+.material-form-group:has(h3) textarea,
+.material-form-group:has(h3) input,
+.material-form-group:has(h3) select {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #d5e2d8;
+  border-radius: 10px;
+  padding: 12px 14px;
+  background: #fff;
+  color: #294637;
+  font: inherit;
+  margin-bottom: 8px;
+}
+
+.material-form-group:has(h3) textarea:focus,
+.material-form-group:has(h3) input:focus,
+.material-form-group:has(h3) select:focus {
+  outline: none;
+  border-color: #32845e;
+  box-shadow: 0 0 0 3px rgba(50, 132, 94, 0.12);
+}
