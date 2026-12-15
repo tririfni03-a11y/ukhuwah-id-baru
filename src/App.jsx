@@ -2763,8 +2763,6 @@ const handleDeleteMaterial = async (item) => {
   </div>
 )}
 
-    
-
 {activeMenu === 'Refleksi Diri' && (
   <div className="reflection-page">
     <div className="reflection-hero">
@@ -2813,7 +2811,8 @@ const handleDeleteMaterial = async (item) => {
         </select>
       </div>
       
-      {reflectionWeek !== 8 && (
+ {reflectionWeek !== 8 && (
+  <>
       <div className="reflection-questions">
         <h3>✨ Pertanyaan Refleksi</h3>
         {({
@@ -2879,12 +2878,12 @@ const handleDeleteMaterial = async (item) => {
                     {reflectionLoading ? 'Menyimpan...' : '💾 Simpan Refleksi'}
         </button>
       </div>
-    )}
-  
-{reflectionWeek === 8 && (
-  <div className="reflection-week8-content">
+  </>
+)}
 
-    <div className="reflection-questions">
+{reflectionWeek === 8 && (
+  <>
+      <div className="reflection-questions">
       <h3>✨ Evaluasi Pembelajaran</h3>
       <p>
         Ceritakan pemahamanmu setelah mengikuti seluruh rangkaian pembelajaran UKHUWAH.ID.
@@ -2927,8 +2926,8 @@ const handleDeleteMaterial = async (item) => {
       >
                 {week8Saving ? 'Menyimpan...' : '💾 Simpan Evaluasi dan Refleksi'}
       </button>
-    </div>
-  </div>
+          </div>
+  </>
 )}
 </div>
 )}
