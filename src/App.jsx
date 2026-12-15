@@ -100,6 +100,9 @@ export default function App() {
 const [reflectionLoading, setReflectionLoading] = useState(false);
 const [savedReflections, setSavedReflections] = useState([]);
   const [reflectionWeek, setReflectionWeek] = useState(2);
+  const [week8Evaluation, setWeek8Evaluation] = useState('');
+const [week8Reflection, setWeek8Reflection] = useState('');
+const [week8Saving, setWeek8Saving] = useState(false);
   const [previewMaterial, setPreviewMaterial] = useState(null);
 const [previewUrl, setPreviewUrl] = useState('');
 const [materialWeek, setMaterialWeek] = useState('2');
@@ -438,6 +441,53 @@ await loadMaterialCompletions();
     setReflectionLoading(false);
   }
 };
+
+  
+const handleSaveWeek8Responses = async () => {
+  const userId = session?.user?.id;
+
+  if (!userId) {
+    alert('Silakan masuk ke akun terlebih dahulu.');
+    return;
+  }
+
+  if (!week8Evaluation.trim() || !week8Reflection.trim()) {
+    alert('Silakan isi evaluasi dan refleksi terlebih dahulu.');
+    return;
+  }
+
+  setWeek8Saving(true);
+
+  try {
+    const { error } = await supabase
+      .from('week8_responses')
+      .insert([
+        {
+          user_id: userId,
+          response_type: 'evaluasi',
+          response_text: week8Evaluation.trim()
+        },
+        {
+          user_id: userId,
+          response_type: 'refleksi',
+          response_text: week8Reflection.trim()
+        }
+      ]);
+
+    if (error) throw error;
+
+    alert('Evaluasi dan refleksi Minggu 8 berhasil disimpan.');
+
+    setWeek8Evaluation('');
+    setWeek8Reflection('');
+  } catch (error) {
+    console.error('Gagal menyimpan Minggu 8:', error);
+    alert('Data belum berhasil disimpan: ' + error.message);
+  } finally {
+    setWeek8Saving(false);
+  }
+};
+
   useEffect(() => {
   if (session?.user?.id && activeMenu === 'Refleksi Diri') {
     loadReflections();
@@ -985,7 +1035,7 @@ const handleLoadCertificate = async () => {
     'Apa Bahaya Bullying?',
     'Cara Mencegah Bullying!',
     'Ayo Bangkit dari Bullying!',
-    'Evaluasi, Refleksi, dan Sertifikat'
+    'Evaluasi dan Refleksi'
   ];
 
 const handleAuth = async () => {
@@ -2759,9 +2809,11 @@ const handleDeleteMaterial = async (item) => {
           <option value={5}>Minggu 5 - Apa Bahaya Bullying?</option>
           <option value={6}>Minggu 6 - Cara Mencegah Bullying!</option>
           <option value={7}>Minggu 7 - Ayo Bangkit dari Bullying!</option>
+          <option value={8}>Minggu 8 - Evaluasi dan Refleksi</option>
         </select>
       </div>
-
+      
+      {reflectionWeek !== 8 && (
       <div className="reflection-questions">
         <h3>✨ Pertanyaan Refleksi</h3>
         {({
@@ -2825,12 +2877,61 @@ const handleDeleteMaterial = async (item) => {
           disabled={reflectionLoading}
         >
           {reflectionLoading ? 'Menyimpan...' : '💾 Simpan Refleksi'}
-        </button>
-      </div>
+               </button>
+  
+{reflectionWeek === 8 && (
+  <div className="reflection-week8-content">
+
+    <div className="reflection-questions">
+      <h3>✨ Evaluasi Pembelajaran</h3>
+      <p>
+        Ceritakan pemahamanmu setelah mengikuti seluruh rangkaian pembelajaran UKHUWAH.ID.
+      </p>
+    </div>
+
+    <div className="reflection-answer">
+      <label>Jawaban Evaluasi Pembelajaran</label>
+      <textarea
+        value={week8Evaluation}
+        onChange={(e) => setWeek8Evaluation(e.target.value)}
+        placeholder="Tuliskan hasil evaluasi pembelajaranmu..."
+        rows={6}
+      />
+    </div>
+
+    <div className="reflection-questions">
+      <h3>💭 Refleksi Diri</h3>
+      <p>
+        Tuliskan perubahan pemahaman, pengalaman, dan komitmenmu untuk membangun pertemanan yang positif.
+      </p>
+    </div>
+
+    <div className="reflection-answer">
+      <label>Jawaban Refleksi Diri</label>
+      <textarea
+        value={week8Reflection}
+        onChange={(e) => setWeek8Reflection(e.target.value)}
+        placeholder="Tuliskan refleksi dan komitmenmu..."
+        rows={6}
+      />
+    </div>
+
+    <div className="reflection-submit-area">
+      <button
+        type="button"
+        className="reflection-submit-button"
+        onClick={handleSaveWeek8Responses}
+        disabled={week8Saving}
+      >
+        {week8Saving ? 'Menyimpan...' : '💾 Simpan Evaluasi dan Refleksi'}
+      </button>
     </div>
   </div>
 )}
-
+      </div>
+    )}
+  </div>
+)}
 
 {activeMenu === 'Progres' && (
   <div className="progress-page">
@@ -2866,7 +2967,7 @@ const handleDeleteMaterial = async (item) => {
             'Apa Bahaya Bullying?',
             'Cara Mencegah Bullying!',
             'Ayo Bangkit dari Bullying!',
-            'Evaluasi, Refleksi, dan Sertifikat'
+            'Evaluasi dan Refleksi'
           ].map((title, index) => {
             const week = index + 1;
             const progress = learningProgress.find(
