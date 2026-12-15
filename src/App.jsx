@@ -1262,6 +1262,7 @@ const handleDeleteMaterial = async (item) => {
         </header>
 
         <section className="participant-content">
+          
    {activeMenu === 'Beranda Admin' && (
   <div className="admin-dashboard">
     <div className="participant-hero">
@@ -2909,48 +2910,61 @@ const handleDeleteMaterial = async (item) => {
 
           
 {activeMenu === 'Sertifikat' && (
-  <div className="admin-dashboard">
-    <div className="participant-hero">
+  <div className="admin-dashboard certificate-page">
+    <div className="participant-hero certificate-hero">
       <div className="participant-hero-copy">
         <span className="participant-eyebrow">
-          UKHUWAH.ID
+          APRESIASI PERJALANAN BELAJAR
         </span>
         <h1>Sertifikat Peserta</h1>
         <p>
-          Sertifikat sebagai bukti penyelesaian
-          pembelajaran UKHUWAH.ID.
+          Setiap proses belajar adalah langkah menuju
+          lingkungan kampus yang lebih peduli dan menghargai.
         </p>
       </div>
     </div>
 
-    <div className="material-list">
+    <div className="certificate-card">
+      <div className="certificate-icon">🏅</div>
+
+      <span className="certificate-label">
+        PENGHARGAAN PESERTA
+      </span>
+
       <h2>Sertifikat UKHUWAH.ID</h2>
+
       <p>
-        Klik tombol di bawah untuk memeriksa dan
-        membuka sertifikat yang telah diunggah admin.
+        Sertifikat sebagai bukti penyelesaian pembelajaran
+        dan perjalanan membangun lingkungan pertemanan
+        yang positif, aman, dan saling menghargai.
       </p>
 
       <button
         type="button"
+        className="certificate-button"
         onClick={handleLoadCertificate}
         disabled={certificateLoading}
       >
         {certificateLoading
           ? 'Memuat sertifikat...'
-          : 'Lihat Sertifikat'}
+          : '✦  Lihat Sertifikat'}
       </button>
 
       {certificateUrl && (
-        <p>
-          <a
-            href={certificateUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Buka / Unduh Sertifikat PDF
-          </a>
-        </p>
+        <a
+          className="certificate-download"
+          href={certificateUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Buka / Unduh Sertifikat PDF
+        </a>
       )}
+
+      <div className="certificate-note">
+        <span>✧</span>
+        Terus tumbuh, peduli, dan sebarkan kebaikan.
+      </div>
     </div>
   </div>
 )}
