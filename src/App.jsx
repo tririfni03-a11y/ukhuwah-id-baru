@@ -2925,10 +2925,11 @@ const handleDeleteMaterial = async (item) => {
         disabled={week8Saving}
       >
                 {week8Saving ? 'Menyimpan...' : '💾 Simpan Evaluasi dan Refleksi'}
-      </button>
+           </button>
           </div>
   </>
 )}
+</div>
 </div>
 )}
 
@@ -3149,6 +3150,7 @@ const handleDeleteMaterial = async (item) => {
     </div>
 )}
   
+           </section>
       </div>
     </main>
   );
