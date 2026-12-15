@@ -2918,3 +2918,58 @@ footer {
     align-items: flex-start;
   }
 }
+
+/* POLISH KARTU PEMBELAJARAN */
+
+.learning-weeks-modern .participant-week-card {
+  min-height: 220px;
+  padding: 25px;
+  border: 1px solid rgba(255,255,255,.85);
+  box-shadow:
+    0 7px 20px rgba(35, 67, 47, .07),
+    inset 0 1px 0 rgba(255,255,255,.8);
+  position: relative;
+}
+
+.learning-weeks-modern .participant-week-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 25px;
+  width: 55px;
+  height: 4px;
+  border-radius: 0 0 8px 8px;
+  background: #c5a66a;
+}
+
+.learning-weeks-modern .participant-week-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 18px;
+  box-shadow: 0 5px 13px rgba(35, 67, 47, .08);
+  font-size: 25px;
+}
+
+.learning-weeks-modern .participant-week-info h3 {
+  font-size: 22px;
+  letter-spacing: -.3px;
+}
+
+.learning-card-bottom {
+  border-top: 1px solid rgba(80, 100, 75, .13);
+  padding-top: 14px;
+}
+
+.learning-arrow {
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.65);
+  transition: transform .2s ease;
+}
+
+.learning-weeks-modern .participant-week-card:hover .learning-arrow {
+  transform: translate(3px, -3px);
+}
