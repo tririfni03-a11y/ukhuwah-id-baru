@@ -3146,10 +3146,12 @@ const handleDeleteMaterial = async (item) => {
         </div>
       </div>
     </div>
-  </div>
+    </div>
 )}
       </div>
     </main>
+  );
+}
 
     return (
     <main className="app">
