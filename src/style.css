@@ -5454,3 +5454,95 @@ footer {
 .weekly-quiz-grid {
   grid-template-columns: 1fr !important;
 }
+
+/* KOLOM INFORMASI KUIS */
+.material-item.task-item {
+  background: linear-gradient(135deg, #f0f7f1, #ffffff);
+  border: 1px solid #d5e7d9;
+  border-left: 5px solid #24845b;
+  border-radius: 16px;
+  padding: 20px;
+  margin: 16px 0;
+  box-shadow: 0 5px 18px rgba(35, 91, 65, 0.07);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.material-item.task-item strong {
+  color: #205b40;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* TOMBOL MULAI KUIS */
+.material-item.task-item .task-submit-button {
+  background: linear-gradient(135deg, #176b49, #31966a);
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 11px 22px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.25s ease;
+  box-shadow: 0 4px 10px rgba(23, 107, 73, 0.18);
+}
+
+.material-item.task-item .task-submit-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 15px rgba(23, 107, 73, 0.23);
+}
+
+/* KOLOM SOAL KUIS */
+.quiz-question-area {
+  background: #ffffff;
+  border: 1px solid #dce9df;
+  border-radius: 20px;
+  padding: 26px;
+  margin: 22px 0;
+  box-shadow: 0 8px 25px rgba(35, 91, 65, 0.09);
+}
+
+.quiz-question-area .form-group {
+  background: #f6faf6;
+  border: 1px solid #e0ece2;
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 18px;
+}
+
+.quiz-question-area .form-group > label:first-child {
+  display: block;
+  color: #205b40;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.7;
+  margin-bottom: 14px;
+}
+
+.quiz-question-area .form-group label {
+  cursor: pointer;
+}
+
+.quiz-question-area .form-group input[type="radio"] {
+  accent-color: #24845b;
+  margin-right: 9px;
+}
+
+/* TAMPILAN HP */
+@media (max-width: 600px) {
+  .material-item.task-item {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .material-item.task-item .task-submit-button {
+    width: 100%;
+  }
+
+  .quiz-question-area {
+    padding: 16px;
+  }
+}
