@@ -2588,3 +2588,333 @@ footer {
     flex-shrink: 0;
   }
 }
+
+/* =================================
+   UKHUWAH.ID - LEARNING DASHBOARD
+================================= */
+
+.learning-hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  padding: 48px 45px;
+  min-height: 280px;
+  border-radius: 25px;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(210,185,119,.27), transparent 30%),
+    linear-gradient(120deg, #163f32, #376b53 65%, #78977b);
+  color: white;
+  box-shadow: 0 15px 35px rgba(26, 65, 48, .16);
+}
+
+.learning-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 650px;
+}
+
+.learning-eyebrow,
+.learning-section-label {
+  display: inline-block;
+  color: #e6ca8b;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+
+.learning-hero h1 {
+  color: #fff;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(30px, 4vw, 43px);
+  line-height: 1.2;
+  margin: 0 0 15px;
+}
+
+.learning-hero p {
+  color: rgba(255,255,255,.86);
+  font-size: 14px;
+  line-height: 1.8;
+  max-width: 540px;
+  margin: 0;
+}
+
+.learning-hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.learning-hero-tags span {
+  padding: 9px 14px;
+  border: 1px solid rgba(255,255,255,.25);
+  background: rgba(255,255,255,.10);
+  border-radius: 30px;
+  color: white;
+  font-size: 11px;
+}
+
+.learning-hero-decoration {
+  position: relative;
+  z-index: 1;
+  min-width: 210px;
+  text-align: center;
+  color: #f0d9a1;
+  padding: 25px;
+  border: 1px solid rgba(240,217,161,.35);
+  border-radius: 50%;
+  width: 220px;
+  height: 220px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255,255,255,.07);
+}
+
+.learning-hero-decoration span {
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: 700;
+}
+
+.learning-hero-decoration strong {
+  font-size: 75px;
+  line-height: 1.1;
+  font-weight: 400;
+}
+
+.learning-hero-decoration small {
+  font-size: 9px;
+  color: white;
+}
+
+.learning-overview {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  margin: 22px 0 35px;
+}
+
+.learning-overview > div {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 18px;
+  background: #fff;
+  border: 1px solid #e8eee5;
+  border-radius: 17px;
+  box-shadow: 0 5px 17px rgba(30,65,45,.05);
+}
+
+.learning-overview-icon {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  border-radius: 13px;
+  background: #edf3e9;
+  font-size: 21px;
+}
+
+.learning-overview strong,
+.learning-overview small {
+  display: block;
+}
+
+.learning-overview strong {
+  color: #244c39;
+  font-size: 13px;
+}
+
+.learning-overview small {
+  color: #87958a;
+  font-size: 10px;
+  margin-top: 5px;
+}
+
+.participant-learning-heading {
+  margin: 10px 0 22px;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.learning-section-label {
+  color: #a7894e;
+  font-size: 10px;
+  margin-bottom: 7px;
+}
+
+.participant-learning-heading h2 {
+  color: #244b39;
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+  margin: 0 0 7px;
+}
+
+.participant-learning-heading small {
+  color: #829087;
+  font-size: 12px;
+}
+
+.learning-week-count {
+  padding: 10px 16px;
+  border-radius: 30px;
+  background: #eaf0e6;
+  color: #41684e;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.learning-weeks-modern {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 19px;
+}
+
+.learning-weeks-modern .participant-week-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: left;
+  min-height: 225px;
+  padding: 23px;
+  border: 1px solid transparent;
+  border-radius: 21px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.learning-weeks-modern .participant-week-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 28px rgba(32,70,48,.13);
+}
+
+.learning-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.learning-week-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px;
+  font-weight: 700;
+  opacity: .30;
+}
+
+.learning-weeks-modern .participant-week-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  font-size: 23px;
+  background: rgba(255,255,255,.65);
+}
+
+.learning-weeks-modern .participant-week-info small {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.learning-weeks-modern .participant-week-info h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 21px;
+  line-height: 1.35;
+  margin: 7px 0 10px;
+}
+
+.learning-card-status {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.learning-card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 18px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.learning-arrow {
+  font-size: 19px;
+}
+
+/* Variasi warna setiap minggu */
+
+.learning-card-sage {
+  background: linear-gradient(135deg, #e6eee2, #f5f5e9);
+  color: #365b43;
+}
+
+.learning-card-emerald {
+  background: linear-gradient(135deg, #d5e9dc, #e9f2e9);
+  color: #24543d;
+}
+
+.learning-card-gold {
+  background: linear-gradient(135deg, #f3ead5, #faf4e7);
+  color: #806535;
+}
+
+.learning-card-teal {
+  background: linear-gradient(135deg, #d8ece9, #edf5ef);
+  color: #28615b;
+}
+
+.learning-card-olive {
+  background: linear-gradient(135deg, #e7ecd6, #f4f3e5);
+  color: #58643b;
+}
+
+.learning-card-mint {
+  background: linear-gradient(135deg, #d9eee5, #eff6ed);
+  color: #32664e;
+}
+
+.learning-card-forest {
+  background: linear-gradient(135deg, #d8e5db, #eaf0e5);
+  color: #294e3b;
+}
+
+.learning-card-champagne {
+  background: linear-gradient(135deg, #eee5d5, #f8f2e7);
+  color: #826a46;
+}
+
+@media (max-width: 700px) {
+  .learning-hero {
+    padding: 30px 23px;
+  }
+
+  .learning-hero-decoration {
+    display: none;
+  }
+
+  .learning-overview {
+    grid-template-columns: 1fr;
+  }
+
+  .learning-weeks-modern {
+    grid-template-columns: 1fr;
+  }
+
+  .participant-learning-heading {
+    align-items: flex-start;
+  }
+}
