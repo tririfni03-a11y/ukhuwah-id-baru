@@ -4804,3 +4804,167 @@ footer {
     font-size: 34px;
   }
 }
+
+/* ===== FORM UPLOAD MATERI UKHUWAH.ID ===== */
+
+.material-form {
+  background: #ffffff;
+  padding: 32px;
+  border: 1px solid #e2ebe4;
+  border-radius: 22px;
+  max-width: 850px;
+  margin: 28px auto;
+  box-shadow: 0 12px 35px rgba(32, 75, 52, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.material-form-heading {
+  padding-bottom: 18px;
+  border-bottom: 1px solid #e8eee9;
+}
+
+.material-form-eyebrow {
+  color: #b18a42;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.material-form-heading h2 {
+  color: #174b35;
+  font-size: 25px;
+  margin: 8px 0;
+}
+
+.material-form-heading p {
+  color: #718078;
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.material-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.material-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  width: 100%;
+}
+
+.material-form-group label {
+  color: #294b39;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.material-form-group label span {
+  color: #89968d;
+  font-weight: 400;
+}
+
+.material-form-group input,
+.material-form-group select,
+.material-form-group textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 15px;
+  border: 1px solid #dce7df;
+  border-radius: 11px;
+  background: #fbfdfb;
+  color: #294b39;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: 0.2s ease;
+}
+
+.material-form-group input:focus,
+.material-form-group select:focus,
+.material-form-group textarea:focus {
+  border-color: #39845e;
+  box-shadow: 0 0 0 3px rgba(57, 132, 94, 0.10);
+}
+
+.material-form-group textarea {
+  resize: vertical;
+  min-height: 105px;
+}
+
+.material-upload-area {
+  padding: 25px;
+  border: 2px dashed #b9d3c0;
+  border-radius: 15px;
+  background: #f6faf6;
+  text-align: center;
+}
+
+.material-upload-icon {
+  display: block;
+  color: #39845e;
+  font-size: 34px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.material-upload-area strong {
+  color: #24563b;
+  font-size: 15px;
+}
+
+.material-upload-area p {
+  color: #7b8a80;
+  font-size: 12px;
+  margin: 8px 0;
+}
+
+.material-upload-area input {
+  margin-top: 12px;
+  background: white;
+}
+
+.material-upload-area .material-selected-file {
+  color: #267348;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.material-upload-button {
+  border: none;
+  border-radius: 12px;
+  padding: 15px 22px;
+  background: linear-gradient(135deg, #17613e, #32865a);
+  color: white;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.material-upload-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 18px rgba(23, 97, 62, 0.2);
+}
+
+.material-upload-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+@media (max-width: 600px) {
+  .material-form {
+    padding: 20px;
+  }
+
+  .material-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
