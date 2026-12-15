@@ -2950,9 +2950,9 @@ const handleDeleteMaterial = async (item) => {
         );
       })}
 
-      {selectedQuiz && (
-        <div className="quiz-question-area">
-          <h2>Jawab Pertanyaan</h2>
+     {selectedQuiz &&
+  weekQuizzes.some(quiz => quiz.id === selectedQuiz) && (
+    <div className="quiz-question-area">
 
 
           {quizQuestions.map((question, index) => (
