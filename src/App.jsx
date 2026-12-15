@@ -2876,8 +2876,10 @@ const handleDeleteMaterial = async (item) => {
           onClick={handleSaveReflection}
           disabled={reflectionLoading}
         >
-          {reflectionLoading ? 'Menyimpan...' : '💾 Simpan Refleksi'}
-               </button>
+                    {reflectionLoading ? 'Menyimpan...' : '💾 Simpan Refleksi'}
+        </button>
+      </div>
+    )}
   
 {reflectionWeek === 8 && (
   <div className="reflection-week8-content">
@@ -2923,11 +2925,11 @@ const handleDeleteMaterial = async (item) => {
         onClick={handleSaveWeek8Responses}
         disabled={week8Saving}
       >
-        {week8Saving ? 'Menyimpan...' : '💾 Simpan Evaluasi dan Refleksi'}
-              </button>
-      </div>
+                {week8Saving ? 'Menyimpan...' : '💾 Simpan Evaluasi dan Refleksi'}
+      </button>
     </div>
-  )}
+  </div>
+)}
 </div>
 )}
 
