@@ -135,14 +135,13 @@ const [taskFile, setTaskFile] = useState(null);
 const [taskSubmitting, setTaskSubmitting] = useState(false);
   const [quizWeek, setQuizWeek] = useState('2');
 const [quizTitle, setQuizTitle] = useState('');
-const [quizQuestion, setQuizQuestion] = useState('');
-const [quizAnswers, setQuizAnswers] = useState({
-  A: '',
-  B: '',
-  C: '',
-  D: ''
-});
-const [quizCorrectAnswer, setQuizCorrectAnswer] = useState('A');
+const [quizFormQuestions, setQuizFormQuestions] = useState(
+  Array.from({ length: 4 }, () => ({
+    questions: '',
+    options: { A: '', B: '', C: '', D: '' },
+    correct_answer: 'A'
+  }))
+);
 const [quizLoading, setQuizLoading] = useState(false);
 const [quizzes, setQuizzes] = useState([]);
   const [quizQuestions, setQuizQuestions] = useState([]);
@@ -671,10 +670,11 @@ const loadParticipants = async () => {
   setQuizzes(data || []);
 };
 
-  const loadQuizQuestions = async (quizId) => {
+ 
+const loadQuizQuestions = async (quizId) => {
   const { data, error } = await supabase
     .from('quiz_questions')
-    .select('id, quiz_id, question, answer')
+    .select('id, quiz_id, questions, options, correct_answer')
     .eq('quiz_id', quizId);
 
   if (error) {
@@ -687,7 +687,8 @@ const loadParticipants = async () => {
   setSelectedQuiz(quizId);
 };
 
-  const handleSaveQuiz = async (e) => {
+  
+const handleSaveQuiz = async (e) => {
   e.preventDefault();
 
   if (!quizTitle.trim()) {
@@ -695,25 +696,28 @@ const loadParticipants = async () => {
     return;
   }
 
-  if (!quizQuestion.trim()) {
-    alert('Pertanyaan wajib diisi.');
-    return;
-  }
+  for (let i = 0; i < quizFormQuestions.length; i++) {
+    const q = quizFormQuestions[i];
 
-  if (
-    !quizAnswers.A.trim() ||
-    !quizAnswers.B.trim() ||
-    !quizAnswers.C.trim() ||
-    !quizAnswers.D.trim()
-  ) {
-    alert('Semua pilihan jawaban A–D wajib diisi.');
-    return;
+    if (!q.questions.trim()) {
+      alert(`Pertanyaan ${i + 1} wajib diisi.`);
+      return;
+    }
+
+    if (
+      !q.options.A.trim() ||
+      !q.options.B.trim() ||
+      !q.options.C.trim() ||
+      !q.options.D.trim()
+    ) {
+      alert(`Semua pilihan jawaban pertanyaan ${i + 1} wajib diisi.`);
+      return;
+    }
   }
 
   setQuizLoading(true);
 
   try {
-    // Simpan judul kuis
     const { data: quizData, error: quizError } = await supabase
       .from('quizzes')
       .insert({
@@ -726,15 +730,16 @@ const loadParticipants = async () => {
 
     if (quizError) throw quizError;
 
-   // Simpan pertanyaan dan pilihan jawaban
-const { error: questionError } = await supabase
-  .from('quiz_questions')
-  .insert({
-    quizz_id: quizData.id,
-    questions: quizQuestion.trim(),
-    opstions: JSON.stringify(quizAnswers),
-    correct_answer: quizCorrectAnswer
-  });
+    const questionRows = quizFormQuestions.map((q) => ({
+      quiz_id: quizData.id,
+      questions: q.questions.trim(),
+      options: q.options,
+      correct_answer: q.correct_answer
+    }));
+
+    const { error: questionError } = await supabase
+      .from('quiz_questions')
+      .insert(questionRows);
 
     if (questionError) {
       await supabase
@@ -745,14 +750,19 @@ const { error: questionError } = await supabase
       throw questionError;
     }
 
-    alert('Kuis berhasil disimpan!');
+    alert('Kuis beserta 4 pertanyaan berhasil disimpan!');
 
     setQuizTitle('');
-    setQuizQuestion('');
-    setQuizAnswers({ A: '', B: '', C: '', D: '' });
-    setQuizCorrectAnswer('A');
+    setQuizFormQuestions(
+      Array.from({ length: 4 }, () => ({
+        questions: '',
+        options: { A: '', B: '', C: '', D: '' },
+        correct_answer: 'A'
+      }))
+    );
 
     await loadQuizzes();
+
   } catch (error) {
     console.error('Gagal menyimpan kuis:', error);
     alert(`Gagal menyimpan kuis: ${error.message}`);
@@ -760,7 +770,7 @@ const { error: questionError } = await supabase
     setQuizLoading(false);
   }
 };
-
+  
 const handleUploadTask = async (e) => {
   e.preventDefault();
 
@@ -1702,41 +1712,65 @@ const handleDeleteMaterial = async (item) => {
     />
   </div>
 
-  <div className="material-form-group">
+  {quizFormQuestions.map((item, index) => (
+  <div className="material-form-group" key={index}>
+    <h3>Pertanyaan {index + 1}</h3>
+
     <label>Pertanyaan</label>
     <textarea
-      value={quizQuestion}
-      onChange={(e) => setQuizQuestion(e.target.value)}
-      placeholder="Tuliskan pertanyaan kuis"
-      rows="4"
+      value={item.questions}
+      onChange={(e) =>
+        setQuizFormQuestions((prev) =>
+          prev.map((q, i) =>
+            i === index
+              ? { ...q, questions: e.target.value }
+              : q
+          )
+        )
+      }
+      placeholder={`Tuliskan pertanyaan ${index + 1}`}
+      rows="3"
       required
     />
-  </div>
 
-  <div className="material-form-group">
     <label>Pilihan Jawaban</label>
     {['A', 'B', 'C', 'D'].map((option) => (
       <input
         key={option}
         type="text"
-        value={quizAnswers[option]}
+        value={item.options[option]}
         onChange={(e) =>
-          setQuizAnswers({
-            ...quizAnswers,
-            [option]: e.target.value
-          })
+          setQuizFormQuestions((prev) =>
+            prev.map((q, i) =>
+              i === index
+                ? {
+                    ...q,
+                    options: {
+                      ...q.options,
+                      [option]: e.target.value
+                    }
+                  }
+                : q
+            )
+          )
         }
         placeholder={`Jawaban ${option}`}
         required
       />
     ))}
-  </div>
 
-  <div className="material-form-group">
     <label>Jawaban yang Benar</label>
     <select
-      value={quizCorrectAnswer}
-      onChange={(e) => setQuizCorrectAnswer(e.target.value)}
+      value={item.correct_answer}
+      onChange={(e) =>
+        setQuizFormQuestions((prev) =>
+          prev.map((q, i) =>
+            i === index
+              ? { ...q, correct_answer: e.target.value }
+              : q
+          )
+        )
+      }
     >
       {['A', 'B', 'C', 'D'].map((option) => (
         <option key={option} value={option}>
@@ -1745,12 +1779,14 @@ const handleDeleteMaterial = async (item) => {
       ))}
     </select>
   </div>
+))}
 
   <button
     type="submit"
     className="material-upload-button"
     disabled={quizLoading}
   >
+    
     {quizLoading ? 'Menyimpan...' : '✓  Simpan Kuis'}
   </button>
 </form>
