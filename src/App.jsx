@@ -1905,9 +1905,8 @@ const handleDeleteMaterial = async (item) => {
     <h2>{previewMaterial.title}</h2>
     <p>{previewMaterial.description}</p>
 
-        {profile?.role !== 'admin' && (
-      <button
-        <button
+{profile?.role !== 'admin' && (
+  <button
   type="button"
   onClick={async () => {
     const userId = session?.user?.id;
@@ -1942,6 +1941,7 @@ const handleDeleteMaterial = async (item) => {
 >
   Tandai Materi Selesai
 </button>
+  )}
 {previewUrl && (
   <>
     {/\.(png|jpg|jpeg|gif|webp)$/i.test(previewMaterial.file_url) ? (
