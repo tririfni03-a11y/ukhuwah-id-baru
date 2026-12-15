@@ -4596,7 +4596,7 @@ footer {
 }
 
 .profile-info-item:nth-child(2)::after {
-  content: '🪪';
+  content: '📋';
 }
 
 .profile-info-item:nth-child(3)::after {
