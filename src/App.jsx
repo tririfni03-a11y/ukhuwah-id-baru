@@ -1743,49 +1743,127 @@ const handleDeleteMaterial = async (item) => {
   </>
 )}
 
-         {activeMenu === 'Pembelajaran' && (
+         
+{activeMenu === 'Pembelajaran' && (
   <>
-    <div className="participant-section-card">
-      <span className="participant-eyebrow">
-        RUANG BELAJAR UKHUWAH.ID
-      </span>
-      <h1>Perjalanan Pembelajaran</h1>
-      <p>
-        Delapan minggu untuk memahami, mencegah,
-        dan bangkit dari bullying.
-      </p>
+    <div className="learning-hero">
+      <div className="learning-hero-content">
+        <span className="learning-eyebrow">
+          ✦ RUANG BELAJAR UKHUWAH.ID
+        </span>
+        <h1>
+          Bertumbuh Bersama,
+          <br />
+          Membangun Ukhuwah
+        </h1>
+        <p>
+          Perjalanan delapan minggu untuk membangun
+          pertemanan yang positif, saling menghargai,
+          dan menciptakan lingkungan bebas bullying.
+        </p>
+        <div className="learning-hero-tags">
+          <span>✦ 8 Minggu Pembelajaran</span>
+          <span>✦ Belajar Bersama</span>
+        </div>
+      </div>
+      <div className="learning-hero-decoration">
+        <span>UKHUWAH</span>
+        <strong>∞</strong>
+        <small>Peduli • Menghargai • Melindungi</small>
+      </div>
+    </div>
+
+    <div className="learning-overview">
+      <div>
+        <span className="learning-overview-icon">📚</span>
+        <div>
+          <strong>8 Minggu</strong>
+          <small>Perjalanan belajar</small>
+        </div>
+      </div>
+      <div>
+        <span className="learning-overview-icon">🌱</span>
+        <div>
+          <strong>Belajar Bertahap</strong>
+          <small>Materi setiap minggu</small>
+        </div>
+      </div>
+      <div>
+        <span className="learning-overview-icon">🤝</span>
+        <div>
+          <strong>Nilai Ukhuwah</strong>
+          <small>Tumbuh bersama</small>
+        </div>
+      </div>
     </div>
 
     <div className="participant-learning-heading">
       <div>
+        <span className="learning-section-label">
+          JELAJAHI PERJALANANMU
+        </span>
         <h2>Jelajahi Materi Pembelajaran</h2>
-        <small>Pilih minggu untuk memulai perjalanan belajarmu.</small>
+        <small>
+          Pilih salah satu minggu untuk melihat materi
+          dan memulai pembelajaran.
+        </small>
       </div>
-      <span>8 Minggu</span>
+      <span className="learning-week-count">8 MINGGU</span>
     </div>
 
-    <div className="participant-weeks">
-      {weeks.map((week, index) => (
-        <button
-          className="participant-week-card"
-          key={index}
-          onClick={() => {
-            setSelectedWeek(index + 1);
-            setActiveMenu('Detail Minggu');
-          }}
-        >
-          <div className="participant-week-icon">
-            {weekIcons[index]}
-          </div>
-          <div className="participant-week-info">
-            <small>MINGGU {index + 1}</small>
-            <h3>{week}</h3>
-            <span className="participant-week-link">
-              Jelajahi Materi →
-            </span>
-          </div>
-        </button>
-      ))}
+    <div className="participant-weeks learning-weeks-modern">
+      {weeks.map((week, index) => {
+        const progress = learningProgress.find(
+          item => Number(item.week_id) === index + 1
+        );
+        const completed = Boolean(progress?.week_completed);
+
+        const colors = [
+          'sage',
+          'emerald',
+          'gold',
+          'teal',
+          'olive',
+          'mint',
+          'forest',
+          'champagne'
+        ];
+
+        return (
+          <button
+            className={`participant-week-card learning-card-${colors[index]}`}
+            key={index}
+            onClick={() => {
+              setSelectedWeek(index + 1);
+              setActiveMenu('Detail Minggu');
+            }}
+          >
+            <div className="learning-card-top">
+              <span className="learning-week-number">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <span className="participant-week-icon">
+                {weekIcons[index]}
+              </span>
+            </div>
+
+            <div className="participant-week-info">
+              <small>MINGGU {index + 1}</small>
+              <h3>{week}</h3>
+              <span className="learning-card-status">
+                {completed ? '✓ Minggu selesai' : 'Materi pembelajaran'}
+              </span>
+            </div>
+
+            <div className="learning-card-bottom">
+              <span>
+                {completed ? 'Sudah dipelajari' : 'Jelajahi materi'}
+              </span>
+              <span className="learning-arrow">↗</span>
+            </div>
+          </button>
+        );
+      })}
     </div>
   </>
 )}
