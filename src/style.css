@@ -4721,10 +4721,19 @@ footer {
 /* TAMPILAN LAYAR KECIL */
 @media (max-width: 650px) {
   .week-one-detail::after {
-    top: 75px;
-    right: 18px;
-    font-size: 85px;
-  }
+  content: '📖';
+  position: absolute;
+  top: 35px;
+  right: 55px;
+  font-size: 195px;
+  line-height: 1;
+  opacity: 0.22;
+  filter: none;
+  transform: scaleX(1.25);
+  transform-origin: center;
+  pointer-events: none;
+  z-index: 0;
+}
 
   .week-one-introduction {
     padding: 22px;
