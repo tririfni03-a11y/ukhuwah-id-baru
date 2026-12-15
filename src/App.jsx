@@ -1889,7 +1889,67 @@ const handleDeleteMaterial = async (item) => {
     <h1>Minggu {selectedWeek}</h1>
     <h2>{weeks[selectedWeek - 1]}</h2>
 
-    <p>Pelajari materi berikut secara berurutan.</p>
+    {selectedWeek === 1 ? (
+  <div className="week-one-introduction">
+    <h2>Selamat Datang di UKHUWAH.ID!</h2>
+    <p>
+      UKHUWAH.ID merupakan platform pembelajaran digital
+      yang hadir sebagai ruang edukasi untuk membangun
+      lingkungan pertemanan yang positif, aman, peduli,
+      dan saling menghargai.
+    </p>
+
+    <h3>1. Mengapa UKHUWAH.ID Hadir?</h3>
+    <p>
+      Setiap orang berhak merasa diterima, dihargai,
+      dan diperlakukan dengan baik. Namun, perilaku
+      seperti mengejek, merendahkan, mengucilkan,
+      dan bullying masih dapat terjadi di lingkungan
+      sekitar. Melalui UKHUWAH.ID, kita belajar
+      membangun hubungan yang sehat dan bebas bullying.
+    </p>
+
+    <h3>2. Nilai-Nilai Ukhuwah</h3>
+    <ul>
+      <li><strong>Ta'awun:</strong> Saling membantu dalam kebaikan.</li>
+      <li><strong>Rahmah:</strong> Menumbuhkan kasih sayang dan kepedulian.</li>
+      <li><strong>Tasamuh:</strong> Menghargai perbedaan.</li>
+      <li><strong>Takaful:</strong> Saling menjaga dan memperhatikan.</li>
+      <li><strong>Ishlah:</strong> Mengupayakan perdamaian.</li>
+    </ul>
+
+    <h3>3. Hubungan Ukhuwah dengan Pencegahan Bullying</h3>
+    <p>
+      Nilai ukhuwah mengajarkan kita untuk tidak saling
+      menyakiti, merendahkan, atau mengucilkan.
+      Sebaliknya, kita perlu membangun persaudaraan
+      melalui perkataan baik, kepedulian, dan tindakan
+      yang melindungi.
+    </p>
+
+    <h3>4. Apa yang Akan Dipelajari?</h3>
+    <p>
+      Program UKHUWAH.ID berlangsung selama delapan
+      minggu, mulai dari pengenalan bullying, memahami
+      penyebab dan dampaknya, mencegah bullying,
+      hingga evaluasi dan refleksi.
+    </p>
+
+    <h3>5. Komitmen Bersama</h3>
+    <p>
+      Mari menjaga sikap, perkataan, dan tindakan,
+      serta membangun lingkungan yang penuh kasih
+      sayang dan saling menghormati.
+    </p>
+
+    <p><strong>
+      UKHUWAH.ID — Peduli dalam tindakan, menghargai
+      dalam perkataan, melindungi dalam kebersamaan.
+    </strong></p>
+  </div>
+) : (
+  <p>Pelajari materi berikut secara berurutan.</p>
+)}
 
     <div className="materials-list">
       {materials
@@ -1966,9 +2026,9 @@ const handleDeleteMaterial = async (item) => {
         ))}
     </div>
 
-    {materials.filter(
-      item => Number(item.week_id) === selectedWeek
-    ).length === 0 && (
+   {selectedWeek !== 1 && materials.filter(
+  item => Number(item.week_id) === selectedWeek
+).length === 0 && (
       <p>Belum ada materi untuk minggu ini.</p>
     )}
     {profile?.role !== 'admin' && (
