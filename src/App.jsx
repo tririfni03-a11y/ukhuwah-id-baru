@@ -2884,9 +2884,9 @@ const handleDeleteMaterial = async (item) => {
 {reflectionWeek === 8 && (
   <>
       <div className="reflection-questions">
-      <h3>✨ Evaluasi Pembelajaran</h3>
+      <h3>✨ Evaluasi Pembelajaran Minggu 2–7</h3>
       <p>
-        Ceritakan pemahamanmu setelah mengikuti seluruh rangkaian pembelajaran UKHUWAH.ID.
+        Evaluasilah materi, kegiatan, dan pengalaman belajarmu selama Minggu 2 sampai Minggu 7.
       </p>
     </div>
 
