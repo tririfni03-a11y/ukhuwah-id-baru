@@ -2498,22 +2498,87 @@ const handleDeleteMaterial = async (item) => {
   </div>
 )}
 
-          {activeMenu === 'Profil' && (
-            <div className="participant-section-card">
-              <h1>👤 Profil Peserta</h1>
-              <p><strong>Nama:</strong> {participantName}</p>
-              <p><strong>NIM:</strong> {profile?.nim || '-'}</p>
-              <p><strong>Angkatan:</strong> {profile?.angkatan || '-'}</p>
-              <p><strong>Institusi:</strong> {profile?.institution || '-'}</p>
-              <p><strong>Program Studi:</strong> {profile?.study_program || '-'}</p>
-              <p><strong>Email:</strong> {session.user?.email || '-'}</p>
-            </div>
-          )}
-        </section>
+          
+{activeMenu === 'Profil' && (
+  <div className="profile-page">
+    <div className="profile-hero">
+      <div className="profile-hero-icon">👤</div>
+      <div>
+        <span className="profile-eyebrow">
+          IDENTITAS PESERTA UKHUWAH.ID
+        </span>
+        <h1>Profil Peserta</h1>
+        <p>
+          Kenali identitas dan informasi akunmu
+          dalam perjalanan belajar bersama UKHUWAH.ID.
+        </p>
       </div>
-    </main>
-  );
-}
+    </div>
+
+    <div className="profile-card">
+      <div className="profile-card-heading">
+        <span className="profile-avatar">👤</span>
+        <div>
+          <h2>{participantName || 'Peserta UKHUWAH.ID'}</h2>
+          <p>Peserta Program UKHUWAH.ID</p>
+        </div>
+      </div>
+
+      <div className="profile-divider"></div>
+
+      <div className="profile-information">
+        <div className="profile-info-item">
+          <span className="profile-info-icon">🪪</span>
+          <div>
+            <label>Nama Lengkap</label>
+            <p>{participantName || '-'}</p>
+          </div>
+        </div>
+
+        <div className="profile-info-item">
+          <span className="profile-info-icon">🎓</span>
+          <div>
+            <label>NIM</label>
+            <p>{profile?.nim || '-'}</p>
+          </div>
+        </div>
+
+        <div className="profile-info-item">
+          <span className="profile-info-icon">📅</span>
+          <div>
+            <label>Angkatan</label>
+            <p>{profile?.angkatan || '-'}</p>
+          </div>
+        </div>
+
+        <div className="profile-info-item">
+          <span className="profile-info-icon">🏛️</span>
+          <div>
+            <label>Institusi</label>
+            <p>{profile?.institution || '-'}</p>
+          </div>
+        </div>
+
+        <div className="profile-info-item">
+          <span className="profile-info-icon">📚</span>
+          <div>
+            <label>Program Studi</label>
+            <p>{profile?.study_program || '-'}</p>
+          </div>
+        </div>
+
+        <div className="profile-info-item">
+          <span className="profile-info-icon">✉️</span>
+          <div>
+            <label>Email</label>
+            <p>{session.user?.email || '-'}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+)}
+
 
     return (
     <main className="app">
