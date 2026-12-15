@@ -4573,3 +4573,52 @@ footer {
     grid-template-columns: 1fr;
   }
 }
+/* IKON TRANSPARAN PADA KOLOM PROFIL */
+.profile-info-item {
+  position: relative;
+  overflow: hidden;
+}
+
+.profile-info-item::after {
+  content: '';
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 58px;
+  height: 58px;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  opacity: 0.13;
+  pointer-events: none;
+}
+
+.profile-info-item:nth-child(1)::after {
+  content: '👤';
+}
+
+.profile-info-item:nth-child(2)::after {
+  content: '🎓';
+}
+
+.profile-info-item:nth-child(3)::after {
+  content: '📅';
+}
+
+.profile-info-item:nth-child(4)::after {
+  content: '🏛️';
+}
+
+.profile-info-item:nth-child(5)::after {
+  content: '📚';
+}
+
+.profile-info-item:nth-child(6)::after {
+  content: '✉️';
+}
+
+.profile-info-item > * {
+  position: relative;
+  z-index: 1;
+}
