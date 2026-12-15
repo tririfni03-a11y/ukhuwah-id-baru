@@ -3301,3 +3301,13 @@ footer {
     grid-template-columns: 1fr;
   }
 }
+/* Memusatkan dua kartu terakhir */
+.learning-weeks-modern .participant-week-card:nth-last-child(2) {
+  grid-column: 1 / 2;
+  margin-left: auto;
+}
+
+.learning-weeks-modern .participant-week-card:last-child {
+  grid-column: 2 / 3;
+  margin-right: auto;
+}
