@@ -676,11 +676,11 @@ const loadParticipants = async () => {
 
     if (quizError) throw quizError;
 
-    // Simpan pertanyaan dan pilihan jawaban
+   // Simpan pertanyaan dan pilihan jawaban
 const { error: questionError } = await supabase
   .from('quiz_questions')
   .insert({
-    quiz_id: quizData.id,
+    quizz_id: quizData.id,
     questions: quizQuestion.trim(),
     options: JSON.stringify(quizAnswers),
     correct_answer: quizCorrectAnswer
