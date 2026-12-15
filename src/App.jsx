@@ -677,14 +677,14 @@ const loadParticipants = async () => {
     if (quizError) throw quizError;
 
     // Simpan pertanyaan dan pilihan jawaban
-    const { error: questionError } = await supabase
-      .from('quiz_questions')
-      .insert({
-        quiz_id: quizData.id,
-        question: quizQuestion.trim(),
-        answer: JSON.stringify(quizAnswers),
-        correct_answer: quizCorrectAnswer
-      });
+const { error: questionError } = await supabase
+  .from('quiz_questions')
+  .insert({
+    quiz_id: quizData.id,
+    questions: quizQuestion.trim(),
+    options: JSON.stringify(quizAnswers),
+    correct_answer: quizCorrectAnswer
+  });
 
     if (questionError) {
       await supabase
