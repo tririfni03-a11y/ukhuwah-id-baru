@@ -1336,9 +1336,16 @@ const handleDeleteMaterial = async (item) => {
       </div>
     </div>
 
-    <form onSubmit={handleUploadMaterial} className="material-form">
-      <h2>Unggah Materi Baru</h2>
+    
+<form onSubmit={handleUploadMaterial} className="material-form">
+  <div className="material-form-heading">
+    <span className="material-form-eyebrow">PENGELOLAAN PEMBELAJARAN</span>
+    <h2>Unggah Materi Baru</h2>
+    <p>Tambahkan materi pembelajaran agar dapat diakses oleh peserta UKHUWAH.ID.</p>
+  </div>
 
+  <div className="material-form-grid">
+    <div className="material-form-group">
       <label>Minggu Pembelajaran</label>
       <select
         value={materialWeek}
@@ -1348,7 +1355,9 @@ const handleDeleteMaterial = async (item) => {
           <option key={week} value={week}>Minggu {week}</option>
         ))}
       </select>
+    </div>
 
+    <div className="material-form-group">
       <label>Kategori Materi</label>
       <select
         value={materialCategory}
@@ -1367,35 +1376,57 @@ const handleDeleteMaterial = async (item) => {
           <option key={category} value={category}>{category}</option>
         ))}
       </select>
+    </div>
+  </div>
 
-      <label>Judul Materi</label>
-      <input
-        type="text"
-        value={materialTitle}
-        onChange={(e) => setMaterialTitle(e.target.value)}
-        placeholder="Masukkan judul materi"
-        required
-      />
+  <div className="material-form-group">
+    <label>Judul Materi</label>
+    <input
+      type="text"
+      value={materialTitle}
+      onChange={(e) => setMaterialTitle(e.target.value)}
+      placeholder="Contoh: Mengenal Bullying di Lingkungan Kampus"
+      required
+    />
+  </div>
 
-      <label>Deskripsi Materi</label>
-      <textarea
-        value={materialDescription}
-        onChange={(e) => setMaterialDescription(e.target.value)}
-        placeholder="Tuliskan deskripsi materi"
-        rows="4"
-      />
+  <div className="material-form-group">
+    <label>Deskripsi Materi</label>
+    <textarea
+      value={materialDescription}
+      onChange={(e) => setMaterialDescription(e.target.value)}
+      placeholder="Tuliskan penjelasan singkat mengenai materi..."
+      rows="4"
+    />
+  </div>
 
-      <label>Pilih File Materi (maksimal 10 MB)</label>
+  <div className="material-form-group">
+    <label>Pilih File Materi <span>(Maksimal 10 MB)</span></label>
+    <div className="material-upload-area">
+      <span className="material-upload-icon">⇧</span>
+      <strong>Pilih file materi</strong>
+      <p>Unggah dokumen, presentasi, atau video pembelajaran.</p>
       <input
         type="file"
         onChange={(e) => setMaterialFile(e.target.files?.[0] || null)}
         required
       />
+      {materialFile && (
+        <p className="material-selected-file">
+          File dipilih: {materialFile.name}
+        </p>
+      )}
+    </div>
+  </div>
 
-      <button type="submit" disabled={materialLoading}>
-        {materialLoading ? 'Mengunggah...' : 'Unggah Materi'}
-      </button>
-    </form>
+  <button
+    type="submit"
+    className="material-upload-button"
+    disabled={materialLoading}
+  >
+    {materialLoading ? 'Mengunggah...' : '↑  Unggah Materi'}
+  </button>
+</form>
 
     <div className="material-list">
       <h2>Materi yang Sudah Diunggah</h2>
