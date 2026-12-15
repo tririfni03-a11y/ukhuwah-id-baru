@@ -693,7 +693,8 @@ const loadQuizQuestions = async (quizId) => {
   }))
 );
 setSelectedQuiz(quizId);
-  
+};
+
 const handleSubmitQuiz = async () => {
   const userId = session?.user?.id;
 
