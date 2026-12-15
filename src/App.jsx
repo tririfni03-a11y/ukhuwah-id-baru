@@ -9,7 +9,7 @@ function MaterialPreview({ item, onOpen }) {
   const [previewUrl, setPreviewUrl] = React.useState('');
 
   React.useEffect(() => {
-    let active = true;
+  let active = true;
 
     const getPreview = async () => {
       const { data, error } = await supabase.storage
