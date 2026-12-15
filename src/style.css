@@ -3267,3 +3267,37 @@ footer {
   height: 32px;
   font-size: 19px;
 }
+/* Menyesuaikan lebar kartu minggu */
+.learning-weeks-modern {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.learning-weeks-modern .participant-week-card {
+  min-height: 155px;
+  padding: 17px;
+  grid-template-columns: 58px minmax(0, 1fr);
+  column-gap: 12px;
+}
+
+.learning-weeks-modern .participant-week-icon {
+  width: 54px;
+  height: 54px;
+  font-size: 26px;
+}
+
+.learning-weeks-modern .participant-week-info h3 {
+  font-size: 21px;
+}
+
+@media (max-width: 900px) {
+  .learning-weeks-modern {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .learning-weeks-modern {
+    grid-template-columns: 1fr;
+  }
+}
