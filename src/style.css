@@ -3406,7 +3406,7 @@ footer {
   top: 50%;
   transform: translateY(-50%);
   font-size: 65px;
-  opacity: 0.16;
+  opacity: 0.30;
   filter: grayscale(15%);
   pointer-events: none;
   z-index: 0;
