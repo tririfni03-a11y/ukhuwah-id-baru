@@ -1931,8 +1931,7 @@ const handleDeleteMaterial = async (item) => {
         </p>
       </div>
     </div>
-
-   
+  
 <div className="certificate-admin-card">
   <div className="certificate-admin-header">
     <div className="certificate-icon">🏅</div>
@@ -1982,7 +1981,7 @@ const handleDeleteMaterial = async (item) => {
     <small>Format PDF · Maksimal 10 MB</small>
   </div>
 </div>
-
+)}
 
 {activeMenu === 'Beranda' && (
   <>
