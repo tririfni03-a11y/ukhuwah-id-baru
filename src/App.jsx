@@ -2304,85 +2304,122 @@ const handleDeleteMaterial = async (item) => {
 )}
 
     
+
 {activeMenu === 'Refleksi Diri' && (
-  <div className="participant-section-card">
-    <h1>💭 Refleksi Diri</h1>
-    <p>Ruang untuk merenungkan pengalaman pembelajaranmu.</p>
+  <div className="reflection-page">
+    <div className="reflection-hero">
+      <div className="reflection-hero-icon">💭</div>
+      <div>
+        <span className="reflection-eyebrow">
+          RUANG INTROSPEKSI DIRI
+        </span>
+        <h1>Refleksi Diri</h1>
+        <p>
+          Luangkan waktu untuk memahami pengalaman,
+          mengambil pelajaran, dan menumbuhkan kepedulian.
+        </p>
+      </div>
+    </div>
 
-    <label>Pilih Minggu Pembelajaran</label>
-    <select
-      value={reflectionWeek}
-      onChange={(e) => {
-        const week = Number(e.target.value);
-        setReflectionWeek(week);
-        const saved = savedReflections.find(
-          (item) => Number(item.week_id) === week
-        );
-        setReflectionText(saved?.reflection_text || '');
-      }}
-    >
-      <option value={2}>Minggu 2 - Apa Itu Bullying?</option>
-      <option value={3}>Minggu 3 - Mengapa Terjadi Bullying?</option>
-      <option value={4}>Minggu 4 - Mengapa Menjadi Pembully?</option>
-      <option value={5}>Minggu 5 - Apa Bahaya Bullying?</option>
-      <option value={6}>Minggu 6 - Cara Mencegah Bullying!</option>
-      <option value={7}>Minggu 7 - Ayo Bangkit dari Bullying!</option>
-    </select>
+    <div className="reflection-form-card">
+      <div className="reflection-section-heading">
+        <span>📝</span>
+        <div>
+          <h2>Jurnal Refleksi Mingguan</h2>
+          <p>Ceritakan pemahaman dan pengalamanmu setelah belajar.</p>
+        </div>
+      </div>
 
-    <h3>Pertanyaan Refleksi</h3>
-    {({
-      2: [
-        'Apa pemahaman baru yang kamu peroleh tentang bullying?',
-        'Mengapa perilaku yang dianggap bercanda bisa menyakiti orang lain?',
-        'Apa yang akan kamu lakukan agar tidak melakukan bullying?'
-      ],
-      3: [
-        'Menurutmu, faktor apa saja yang dapat menyebabkan bullying?',
-        'Bagaimana lingkungan pertemanan memengaruhi perilaku seseorang?',
-        'Apa yang bisa kita lakukan untuk menciptakan lingkungan positif?'
-      ],
-      4: [
-        'Mengapa seseorang bisa melakukan bullying kepada orang lain?',
-        'Mengapa penting memahami perasaan orang yang menjadi sasaran bullying?',
-        'Bagaimana cara mengubah perilaku yang menyakiti orang lain?'
-      ],
-      5: [
-        'Apa dampak bullying bagi orang yang mengalaminya?',
-        'Mengapa kita tidak boleh menganggap bullying sebagai hal sepele?',
-        'Bagaimana cara memberikan dukungan kepada teman?'
-      ],
-      6: [
-        'Apa tindakan sederhana yang bisa kamu lakukan untuk mencegah bullying?',
-        'Bagaimana cara menegur teman dengan santun ketika ia melakukan bullying?',
-        'Apa peran kita dalam membangun pertemanan yang saling menghargai?'
-      ],
-      7: [
-        'Apa pelajaran terpenting yang kamu peroleh dari pembelajaran ini?',
-        'Bagaimana cara mendukung teman yang pernah mengalami bullying?',
-        'Komitmen apa yang ingin kamu terapkan setelah mengikuti program ini?'
-      ]
-    }[reflectionWeek] || []).map((question, index) => (
-      <p key={index}>{index + 1}. {question}</p>
-    ))}
+      <div className="reflection-field">
+        <label>Pilih Minggu Pembelajaran</label>
+        <select
+          value={reflectionWeek}
+          onChange={(e) => {
+            const week = Number(e.target.value);
+            setReflectionWeek(week);
+            const saved = savedReflections.find(
+              (item) => Number(item.week_id) === week
+            );
+            setReflectionText(saved?.reflection_text || '');
+          }}
+        >
+          <option value={2}>Minggu 2 - Apa Itu Bullying?</option>
+          <option value={3}>Minggu 3 - Mengapa Terjadi Bullying?</option>
+          <option value={4}>Minggu 4 - Mengapa Menjadi Pembully?</option>
+          <option value={5}>Minggu 5 - Apa Bahaya Bullying?</option>
+          <option value={6}>Minggu 6 - Cara Mencegah Bullying!</option>
+          <option value={7}>Minggu 7 - Ayo Bangkit dari Bullying!</option>
+        </select>
+      </div>
 
-    <textarea
-      value={reflectionText}
-      onChange={(e) => setReflectionText(e.target.value)}
-      placeholder="Tuliskan refleksi dan pengalamanmu di sini..."
-      rows={8}
-      style={{ width: '100%', padding: 12, marginTop: 10 }}
-    />
+      <div className="reflection-questions">
+        <h3>✨ Pertanyaan Refleksi</h3>
+        {({
+          2: [
+            'Apa pemahaman baru yang kamu peroleh tentang bullying?',
+            'Mengapa perilaku yang dianggap bercanda bisa menyakiti orang lain?',
+            'Apa yang akan kamu lakukan agar tidak melakukan bullying?'
+          ],
+          3: [
+            'Menurutmu, faktor apa saja yang dapat menyebabkan bullying?',
+            'Bagaimana lingkungan pertemanan memengaruhi perilaku seseorang?',
+            'Apa yang bisa kita lakukan untuk menciptakan lingkungan positif?'
+          ],
+          4: [
+            'Mengapa seseorang bisa melakukan bullying kepada orang lain?',
+            'Mengapa penting memahami perasaan orang yang menjadi sasaran bullying?',
+            'Bagaimana cara mengubah perilaku yang menyakiti orang lain?'
+          ],
+          5: [
+            'Apa dampak bullying bagi orang yang mengalaminya?',
+            'Mengapa kita tidak boleh menganggap bullying sebagai hal sepele?',
+            'Bagaimana cara memberikan dukungan kepada teman?'
+          ],
+          6: [
+            'Apa tindakan sederhana yang bisa kamu lakukan untuk mencegah bullying?',
+            'Bagaimana cara menegur teman dengan santun ketika ia melakukan bullying?',
+            'Apa peran kita dalam membangun pertemanan yang saling menghargai?'
+          ],
+          7: [
+            'Apa pelajaran terpenting yang kamu peroleh dari pembelajaran ini?',
+            'Bagaimana cara mendukung teman yang pernah mengalami bullying?',
+            'Komitmen apa yang ingin kamu terapkan setelah mengikuti program ini?'
+          ]
+        }[reflectionWeek] || []).map((question, index) => (
+          <div className="reflection-question" key={index}>
+            <span>{index + 1}</span>
+            <p>{question}</p>
+          </div>
+        ))}
+      </div>
 
-    <button
-      type="button"
-      onClick={handleSaveReflection}
-      disabled={reflectionLoading}
-    >
-      {reflectionLoading ? 'Menyimpan...' : 'Simpan Refleksi'}
-    </button>
+      <div className="reflection-answer">
+        <label>Tuliskan Refleksimu</label>
+        <p>
+          Tidak ada jawaban benar atau salah. Tuliskan pemikiran
+          dan pelajaran yang kamu peroleh dengan jujur.
+        </p>
+        <textarea
+          value={reflectionText}
+          onChange={(e) => setReflectionText(e.target.value)}
+          placeholder="Tuliskan refleksi dan pengalamanmu di sini..."
+          rows={8}
+        />
+      </div>
+
+      <div className="reflection-submit-area">
+        <button
+          type="button"
+          className="reflection-submit-button"
+          onClick={handleSaveReflection}
+          disabled={reflectionLoading}
+        >
+          {reflectionLoading ? 'Menyimpan...' : '💾 Simpan Refleksi'}
+        </button>
+      </div>
+    </div>
   </div>
 )}
-
 
          {activeMenu === 'Progres' && (
   <div className="participant-section-card">
