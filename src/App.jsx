@@ -2950,10 +2950,8 @@ const handleDeleteMaterial = async (item) => {
         );
       })}
 
-     {selectedQuiz &&
-  weekQuizzes.some(quiz => quiz.id === selectedQuiz) && (
-    <div className="quiz-question-area">
-
+     {selectedQuiz && (
+  <div className="quiz-question-area">
 
           {quizQuestions.map((question, index) => (
             <div className="form-group task-field" key={question.id}>
