@@ -1502,9 +1502,20 @@ const handleDeleteMaterial = async (item) => {
       </div>
     </div>
 
-    <form onSubmit={handleUploadTask} className="material-form">
-      <h2>Buat Tugas Baru</h2>
 
+<form onSubmit={handleUploadTask} className="material-form">
+  <div className="material-form-heading">
+    <span className="material-form-eyebrow">
+      PENGELOLAAN PEMBELAJARAN
+    </span>
+    <h2>Buat Tugas Baru</h2>
+    <p>
+      Tambahkan tugas mingguan sebagai aktivitas pembelajaran peserta UKHUWAH.ID.
+    </p>
+  </div>
+
+  <div className="material-form-grid">
+    <div className="material-form-group">
       <label>Minggu Pembelajaran</label>
       <select
         value={taskWeek}
@@ -1516,25 +1527,9 @@ const handleDeleteMaterial = async (item) => {
           </option>
         ))}
       </select>
+    </div>
 
-      <label>Judul Tugas</label>
-      <input
-        type="text"
-        value={taskTitle}
-        onChange={(e) => setTaskTitle(e.target.value)}
-        placeholder="Masukkan judul tugas"
-        required
-      />
-
-      <label>Instruksi Tugas</label>
-      <textarea
-        value={taskInstruction}
-        onChange={(e) => setTaskInstruction(e.target.value)}
-        placeholder="Tuliskan petunjuk pengerjaan tugas"
-        rows="5"
-        required
-      />
-
+    <div className="material-form-group">
       <label>Batas Pengumpulan</label>
       <input
         type="date"
@@ -1542,11 +1537,39 @@ const handleDeleteMaterial = async (item) => {
         onChange={(e) => setTaskDueDate(e.target.value)}
         required
       />
+    </div>
+  </div>
 
-      <button type="submit" disabled={taskLoading}>
-        {taskLoading ? 'Menyimpan...' : 'Simpan Tugas'}
-      </button>
-    </form>
+  <div className="material-form-group">
+    <label>Judul Tugas</label>
+    <input
+      type="text"
+      value={taskTitle}
+      onChange={(e) => setTaskTitle(e.target.value)}
+      placeholder="Masukkan judul tugas"
+      required
+    />
+  </div>
+
+  <div className="material-form-group">
+    <label>Instruksi Tugas</label>
+    <textarea
+      value={taskInstruction}
+      onChange={(e) => setTaskInstruction(e.target.value)}
+      placeholder="Tuliskan petunjuk pengerjaan tugas secara jelas..."
+      rows="5"
+      required
+    />
+  </div>
+
+  <button
+    type="submit"
+    className="material-upload-button"
+    disabled={taskLoading}
+  >
+    {taskLoading ? 'Menyimpan...' : '✓  Simpan Tugas'}
+  </button>
+</form>
 
     <div className="material-list">
       <h2>Tugas yang Sudah Dibuat</h2>
@@ -1564,7 +1587,7 @@ const handleDeleteMaterial = async (item) => {
               <p>Belum ada tugas.</p>
             ) : (
               weekTasks.map((item) => (
-                <div key={item.id} className="material-item">
+                <div key={item.id} className="material-item task-item">
                   <strong>{item.title}</strong>
                   <p>{item.instruction}</p>
                   <p>Batas pengumpulan: {item.due_date}</p>
