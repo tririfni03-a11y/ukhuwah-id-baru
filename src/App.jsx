@@ -2095,73 +2095,97 @@ const handleDeleteMaterial = async (item) => {
   </div>
 )}
         
+
 {activeMenu === 'Perpustakaan Materi' && (
-  <div className="participant-section-card">
-    <h1>📚 Perpustakaan Materi</h1>
-    <p>Kumpulan materi pembelajaran UKHUWAH.ID.</p>
+  <div className="material-page">
+    <div className="material-hero">
+      <div className="material-hero-icon">📚</div>
+      <div>
+        <span className="material-eyebrow">
+          RUANG BELAJAR UKHUWAH.ID
+        </span>
+        <h1>Perpustakaan Materi</h1>
+        <p>
+          Kumpulan materi pembelajaran untuk menambah wawasan,
+          membangun kepedulian, dan memperkuat ukhuwah.
+        </p>
+      </div>
+    </div>
 
-    {[2, 3, 4, 5, 6, 7].map((week) => {
-      const categoryOrder = [
-        'Mind Mapping',
-        'Qiraah Ayat',
-        'Qiraah Hadis',
-        'PPT',
-        'Video Penjelasan Materi',
-        'Kisah Inspiratif',
-        'Video Role Playing',
-        'Studi Kasus'
-      ];
+    <div className="material-library-content">
+      {[2, 3, 4, 5, 6, 7].map((week) => {
+        const categoryOrder = [
+          'Mind Mapping',
+          'Qiraah Ayat',
+          'Qiraah Hadis',
+          'PPT',
+          'Video Penjelasan Materi',
+          'Kisah Inspiratif',
+          'Video Role Playing',
+          'Studi Kasus'
+        ];
 
-      const weekMaterials = materials
-        .filter((item) => Number(item.week_id) === week)
-        .sort(
-          (a, b) =>
-            categoryOrder.indexOf(a.category) -
-            categoryOrder.indexOf(b.category)
-        );
+        const weekMaterials = materials
+          .filter((item) => Number(item.week_id) === week)
+          .sort(
+            (a, b) =>
+              categoryOrder.indexOf(a.category) -
+              categoryOrder.indexOf(b.category)
+          );
 
-      return (
-        <div key={week} className="material-week">
-          <h2>Minggu {week}</h2>
-
-          {weekMaterials.length === 0 ? (
-            <p>Belum ada materi yang diunggah.</p>
-          ) : (
-            weekMaterials.map((item) => (
-              <div key={item.id} className="material-item">
-                <h3>{item.category}</h3>
-                <p><strong>{item.title}</strong></p>
-                <p>{item.description}</p>
-                <button
-                  type="button"
-                  onClick={() => handleOpenMaterial(item)}
-                >
-                  Buka Materi
-                </button>
-
-{profile?.role === 'admin' && (
-  <button
-    type="button"
-    onClick={() => handleDeleteMaterial(item)}
-    style={{
-      marginLeft: 10,
-      background: '#b94b4b',
-      color: 'white',
-      border: 'none',
-      padding: '9px 16px',
-      borderRadius: 8,
-      cursor: 'pointer'
-    }}
-  >
-    Hapus
-  </button>
-)}
+        return (
+          <div key={week} className="material-week">
+            <div className="material-week-heading">
+              <span className="material-week-icon">📖</span>
+              <div>
+                <h2>Minggu {week}</h2>
+                <p>Materi pembelajaran minggu {week}</p>
               </div>
-            ))
-          )}
-        </div>
-      );
-    })}
+            </div>
+
+            {weekMaterials.length === 0 ? (
+              <p className="material-empty">
+                Belum ada materi yang diunggah.
+              </p>
+            ) : (
+              <div className="material-list">
+                {weekMaterials.map((item) => (
+                  <div key={item.id} className="material-item">
+                    <div className="material-item-info">
+                      <span className="material-category">
+                        {item.category}
+                      </span>
+                      <h3>{item.title}</h3>
+                      <p>{item.description}</p>
+                    </div>
+
+                    <div className="material-item-actions">
+                      <button
+                        type="button"
+                        className="material-open-button"
+                        onClick={() => handleOpenMaterial(item)}
+                      >
+                        Buka Materi
+                      </button>
+
+                      {profile?.role === 'admin' && (
+                        <button
+                          type="button"
+                          className="material-delete-button"
+                          onClick={() => handleDeleteMaterial(item)}
+                        >
+                          Hapus
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        );
+      })}
+    </div>
   </div>
 )}
 
