@@ -2251,12 +2251,43 @@ const handleDeleteMaterial = async (item) => {
   </div>
 )}
 
-          {activeMenu === 'Kuis' && (
-            <div className="participant-section-card">
-              <h1>✏️ Kuis Pembelajaran</h1>
-              <p>Uji pemahaman setelah menyelesaikan tugas mingguan.</p>
-            </div>
-          )}
+         
+{activeMenu === 'Kuis' && (
+  <div className="quiz-page">
+    <div className="quiz-hero">
+      <div className="quiz-hero-icon">✏️</div>
+      <div>
+        <span className="quiz-eyebrow">UJI PEMAHAMANMU</span>
+        <h1>Kuis Pembelajaran</h1>
+        <p>
+          Seberapa jauh kamu memahami materi?
+          Uji pengetahuan setelah menyelesaikan tugas mingguan.
+        </p>
+      </div>
+    </div>
+
+    <div className="quiz-intro-card">
+      <div className="quiz-intro-symbol">🧠</div>
+      <div>
+        <h2>Siap Menguji Pemahaman?</h2>
+        <p>
+          Kerjakan kuis sesuai materi setiap minggu.
+          Jawabanmu akan membantu melihat perkembangan
+          pemahaman tentang pencegahan bullying.
+        </p>
+      </div>
+    </div>
+
+    <div className="quiz-note">
+      <span>🌱</span>
+      <p>
+        Selesaikan tugas mingguan terlebih dahulu,
+        kemudian lanjutkan dengan kuis pembelajaran.
+      </p>
+    </div>
+  </div>
+)}
+
 
           
 {activeMenu === 'Refleksi Diri' && (
