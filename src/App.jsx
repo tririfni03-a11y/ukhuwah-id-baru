@@ -1614,73 +1614,95 @@ const handleDeleteMaterial = async (item) => {
       </div>
     </div>
 
-    <form onSubmit={handleSaveQuiz} className="material-form">
-      <h2>Buat Kuis Baru</h2>
+    
+<form onSubmit={handleSaveQuiz} className="material-form">
+  <div className="material-form-heading">
+    <span className="material-form-eyebrow">
+      PENGELOLAAN PEMBELAJARAN
+    </span>
+    <h2>Buat Kuis Baru</h2>
+    <p>
+      Susun pertanyaan dan pilihan jawaban untuk mengukur pemahaman peserta.
+    </p>
+  </div>
 
-      <label>Minggu Pembelajaran</label>
-      <select
-        value={quizWeek}
-        onChange={(e) => setQuizWeek(e.target.value)}
-      >
-        {[2, 3, 4, 5, 6, 7].map((week) => (
-          <option key={week} value={week}>
-            Minggu {week}
-          </option>
-        ))}
-      </select>
-
-      <label>Judul Kuis</label>
-      <input
-        type="text"
-        value={quizTitle}
-        onChange={(e) => setQuizTitle(e.target.value)}
-        placeholder="Masukkan judul kuis"
-        required
-      />
-
-      <label>Pertanyaan</label>
-      <textarea
-        value={quizQuestion}
-        onChange={(e) => setQuizQuestion(e.target.value)}
-        placeholder="Tuliskan pertanyaan kuis"
-        rows="4"
-        required
-      />
-
-      <label>Pilihan Jawaban</label>
-
-      {['A', 'B', 'C', 'D'].map((option) => (
-        <input
-          key={option}
-          type="text"
-          value={quizAnswers[option]}
-          onChange={(e) =>
-            setQuizAnswers({
-              ...quizAnswers,
-              [option]: e.target.value
-            })
-          }
-          placeholder={`Jawaban ${option}`}
-          required
-        />
+  <div className="material-form-group">
+    <label>Minggu Pembelajaran</label>
+    <select
+      value={quizWeek}
+      onChange={(e) => setQuizWeek(e.target.value)}
+    >
+      {[2, 3, 4, 5, 6, 7].map((week) => (
+        <option key={week} value={week}>
+          Minggu {week}
+        </option>
       ))}
+    </select>
+  </div>
 
-      <label>Jawaban yang Benar</label>
-      <select
-        value={quizCorrectAnswer}
-        onChange={(e) => setQuizCorrectAnswer(e.target.value)}
-      >
-        {['A', 'B', 'C', 'D'].map((option) => (
-          <option key={option} value={option}>
-            Jawaban {option}
-          </option>
-        ))}
-      </select>
+  <div className="material-form-group">
+    <label>Judul Kuis</label>
+    <input
+      type="text"
+      value={quizTitle}
+      onChange={(e) => setQuizTitle(e.target.value)}
+      placeholder="Masukkan judul kuis"
+      required
+    />
+  </div>
 
-      <button type="submit" disabled={quizLoading}>
-        {quizLoading ? 'Menyimpan...' : 'Simpan Kuis'}
-      </button>
-    </form>
+  <div className="material-form-group">
+    <label>Pertanyaan</label>
+    <textarea
+      value={quizQuestion}
+      onChange={(e) => setQuizQuestion(e.target.value)}
+      placeholder="Tuliskan pertanyaan kuis"
+      rows="4"
+      required
+    />
+  </div>
+
+  <div className="material-form-group">
+    <label>Pilihan Jawaban</label>
+    {['A', 'B', 'C', 'D'].map((option) => (
+      <input
+        key={option}
+        type="text"
+        value={quizAnswers[option]}
+        onChange={(e) =>
+          setQuizAnswers({
+            ...quizAnswers,
+            [option]: e.target.value
+          })
+        }
+        placeholder={`Jawaban ${option}`}
+        required
+      />
+    ))}
+  </div>
+
+  <div className="material-form-group">
+    <label>Jawaban yang Benar</label>
+    <select
+      value={quizCorrectAnswer}
+      onChange={(e) => setQuizCorrectAnswer(e.target.value)}
+    >
+      {['A', 'B', 'C', 'D'].map((option) => (
+        <option key={option} value={option}>
+          Jawaban {option}
+        </option>
+      ))}
+    </select>
+  </div>
+
+  <button
+    type="submit"
+    className="material-upload-button"
+    disabled={quizLoading}
+  >
+    {quizLoading ? 'Menyimpan...' : '✓  Simpan Kuis'}
+  </button>
+</form>
 
     <div className="material-list">
       <h2>Kuis yang Sudah Dibuat</h2>
@@ -1698,9 +1720,12 @@ const handleDeleteMaterial = async (item) => {
               <p>Belum ada kuis.</p>
             ) : (
               weekQuizzes.map((item) => (
-                <div key={item.id} className="material-item">
-                  <strong>{item.title}</strong>
-                </div>
+               <div key={item.id} className="material-item task-item quiz-item">
+  <div className="quiz-item-info">
+    <span className="material-form-eyebrow">KUIS PEMBELAJARAN</span>
+    <strong>{item.title}</strong>
+  </div>
+</div>
               ))
             )}
           </div>
