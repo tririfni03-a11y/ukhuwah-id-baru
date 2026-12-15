@@ -2973,3 +2973,113 @@ footer {
 .learning-weeks-modern .participant-week-card:hover .learning-arrow {
   transform: translate(3px, -3px);
 }
+
+/* =====================================
+   UKHUWAH.ID - LUXURY LEARNING CARDS
+===================================== */
+
+.learning-weeks-modern .participant-week-card {
+  min-height: 255px;
+  padding: 28px;
+  border: 1px solid rgba(255,255,255,.8);
+  border-radius: 23px;
+  box-shadow: 0 9px 25px rgba(30, 65, 45, .09);
+  transition: all .3s ease;
+}
+
+.learning-weeks-modern .participant-week-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 17px 32px rgba(30, 65, 45, .16);
+}
+
+.learning-weeks-modern .participant-week-icon {
+  width: 66px;
+  height: 66px;
+  border-radius: 21px;
+  font-size: 31px;
+  background: linear-gradient(
+    145deg,
+    rgba(255,255,255,.95),
+    rgba(226,211,166,.55)
+  );
+  border: 1px solid rgba(255,255,255,.9);
+  box-shadow: 0 7px 17px rgba(55, 77, 49, .12);
+}
+
+.learning-weeks-modern .participant-week-info small {
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 800;
+  opacity: .8;
+}
+
+.learning-weeks-modern .participant-week-info h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+  line-height: 1.35;
+  font-weight: 700;
+  margin: 10px 0 13px;
+}
+
+.learning-card-status {
+  font-size: 13px;
+  font-weight: 600;
+  opacity: .85;
+}
+
+.learning-card-bottom {
+  font-size: 13px;
+  font-weight: 800;
+  padding-top: 17px;
+  margin-top: 18px;
+}
+
+.learning-arrow {
+  width: 36px;
+  height: 36px;
+  font-size: 21px;
+  background: rgba(255,255,255,.75);
+  color: #42664b;
+}
+
+/* Gradasi emerald dan soft gold */
+
+.learning-card-sage {
+  background: linear-gradient(125deg, #dceadd 0%, #e9edda 55%, #f3e8cf 100%);
+  color: #31543c;
+}
+
+.learning-card-emerald {
+  background: linear-gradient(125deg, #cfe5d8 0%, #dcebdc 55%, #f0e6ce 100%);
+  color: #24543d;
+}
+
+.learning-card-gold {
+  background: linear-gradient(125deg, #e5ead7 0%, #eee9d5 55%, #f4e5c7 100%);
+  color: #725b35;
+}
+
+.learning-card-teal {
+  background: linear-gradient(125deg, #d1e8df 0%, #e2ecdc 55%, #f1e7d0 100%);
+  color: #2c5b50;
+}
+
+.learning-card-olive {
+  background: linear-gradient(125deg, #e0ead5 0%, #e9ecd9 55%, #f2e6cc 100%);
+  color: #53613b;
+}
+
+.learning-card-mint {
+  background: linear-gradient(125deg, #d2e9dc 0%, #e3eddb 55%, #f2e8d1 100%);
+  color: #32634b;
+}
+
+.learning-card-forest {
+  background: linear-gradient(125deg, #d1e2d5 0%, #e0e9d8 55%, #efe5ce 100%);
+  color: #294e3b;
+}
+
+.learning-card-champagne {
+  background: linear-gradient(125deg, #e1e9d8 0%, #eee9d9 55%, #f2dfbc 100%);
+  color: #735d3d;
+}
