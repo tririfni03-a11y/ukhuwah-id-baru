@@ -5329,3 +5329,70 @@ footer {
     font-size: 24px;
   }
 }
+
+/* ===== EVALUASI DAN REFLEKSI MINGGU 8 ===== */
+
+.reflection-page .reflection-answer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 18px 0 26px;
+  padding: 24px;
+  background: #ffffff;
+  border: 1px solid #dce9df;
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(32, 60, 49, 0.06);
+}
+
+.reflection-page .reflection-answer label {
+  color: #245c43;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.reflection-page .reflection-answer textarea {
+  display: block;
+  width: 100%;
+  min-height: 160px;
+  padding: 16px;
+  border: 1px solid #cbded0;
+  border-radius: 12px;
+  background: #f9fcf9;
+  color: #203c31;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.7;
+  resize: vertical;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.reflection-page .reflection-answer textarea:focus {
+  border-color: #39845c;
+  box-shadow: 0 0 0 3px rgba(57, 132, 92, 0.12);
+}
+
+.reflection-page .reflection-questions {
+  margin-top: 26px;
+  padding: 20px 22px;
+  background: #edf5ee;
+  border-left: 4px solid #39845c;
+  border-radius: 14px;
+}
+
+.reflection-page .reflection-questions h3 {
+  color: #245c43;
+  margin: 0 0 10px;
+}
+
+.reflection-page .reflection-questions p {
+  color: #536b5d;
+  line-height: 1.7;
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .reflection-page .reflection-answer {
+    padding: 16px;
+  }
+}
