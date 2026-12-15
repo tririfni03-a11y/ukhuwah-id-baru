@@ -117,6 +117,7 @@ const [taskDueDate, setTaskDueDate] = useState('');
 const [taskLoading, setTaskLoading] = useState(false);
 const [tasks, setTasks] = useState([]);
   const [taskSubmissions, setTaskSubmissions] = useState([]);
+  const [myTaskSubmissions, setMyTaskSubmissions] = useState([]);
   const [participants, setParticipants] = useState([]);
 const [participantLoading, setParticipantLoading] = useState(false);
 const [submissionLoading, setSubmissionLoading] = useState(false);
@@ -136,6 +137,8 @@ const [quizAnswers, setQuizAnswers] = useState({
 const [quizCorrectAnswer, setQuizCorrectAnswer] = useState('A');
 const [quizLoading, setQuizLoading] = useState(false);
 const [quizzes, setQuizzes] = useState([]);
+  const [quizQuestions, setQuizQuestions] = useState([]);
+const [selectedQuiz, setSelectedQuiz] = useState(null);
 
 
   const loadMaterials = async () => {
@@ -155,6 +158,7 @@ const [quizzes, setQuizzes] = useState([]);
 };
 
   const [learningProgress, setLearningProgress] = useState([]);
+  const [materialCompletions, setMaterialCompletions] = useState([]);
 const [progressLoading, setProgressLoading] = useState(false);
 
 const loadLearningProgress = async () => {
@@ -181,6 +185,26 @@ const loadLearningProgress = async () => {
     setProgressLoading(false);
   }
 };
+
+  const loadMaterialCompletions = async () => {
+  const userId = session?.user?.id;
+
+  if (!userId) return;
+
+  try {
+    const { data, error } = await supabase
+      .from('material_completions')
+      .select('material_id, week_id')
+      .eq('user_id', userId);
+
+    if (error) throw error;
+
+    setMaterialCompletions(data || []);
+  } catch (error) {
+    console.error('Gagal memuat penyelesaian materi:', error.message);
+  }
+};
+  
   const handleSubmitParticipantTask = async () => {
   const userId = session?.user?.id;
 
@@ -328,6 +352,7 @@ try {
     if (result.error) throw result.error;
 
     await loadLearningProgress();
+await loadMaterialCompletions();
   } catch (error) {
     console.error('Gagal memperbarui progres:', error.message);
     alert('Progres gagal disimpan. Silakan coba lagi.');
@@ -416,8 +441,17 @@ try {
   useEffect(() => {
   if (session?.user?.id && activeMenu === 'Progres') {
     loadLearningProgress();
+    loadMaterialCompletions();
+    loadMyTaskSubmissions();
+    loadReflections();
   }
 }, [session?.user?.id, activeMenu]);
+  useEffect(() => {
+  if (session?.user?.id && activeMenu === 'Kuis') {
+    loadQuizzes();
+  }
+}, [session?.user?.id, activeMenu]);
+  
   useEffect(() => {
   if (session?.user?.id && activeMenu === 'Pengumpulan Tugas') {
     loadTasks();
@@ -438,6 +472,24 @@ try {
   }
 
   setTasks(data || []);
+};
+
+  const loadMyTaskSubmissions = async () => {
+  const userId = session?.user?.id;
+
+  if (!userId) return;
+
+  const { data, error } = await supabase
+    .from('task_submissions')
+    .select('task_id, status')
+    .eq('user_id', userId);
+
+  if (error) {
+    console.error('Gagal memuat tugas peserta:', error.message);
+    return;
+  }
+
+  setMyTaskSubmissions(data || []);
 };
 
 const loadTaskSubmissions = async () => {
@@ -493,7 +545,6 @@ const loadParticipants = async () => {
   }
 };
 
-  
   const loadQuizzes = async () => {
   const { data, error } = await supabase
     .from('quizzes')
@@ -507,6 +558,22 @@ const loadParticipants = async () => {
   }
 
   setQuizzes(data || []);
+};
+
+  const loadQuizQuestions = async (quizId) => {
+  const { data, error } = await supabase
+    .from('quiz_questions')
+    .select('id, quiz_id, question, answer')
+    .eq('quiz_id', quizId);
+
+  if (error) {
+    console.error('Gagal memuat pertanyaan:', error.message);
+    alert('Pertanyaan kuis gagal dimuat.');
+    return;
+  }
+
+  setQuizQuestions(data || []);
+  setSelectedQuiz(quizId);
 };
 
   const handleSaveQuiz = async (e) => {
@@ -1770,11 +1837,13 @@ const handleDeleteMaterial = async (item) => {
               borderRadius: 14
             }}
           >
-            <span>Materi {index + 1}</span>
-            <h3>{item.category}</h3>
-            <h2>{item.title}</h2>
+           <h3 className="material-category-label">
+  {item.category?.toUpperCase()}
+</h3>
 
-            {item.description && <p>{item.description}</p>}
+<h2>{item.title}</h2>
+
+{item.description && <p>{item.description}</p>}
 
 {item.file_url && (
   <button
@@ -1838,28 +1907,41 @@ const handleDeleteMaterial = async (item) => {
 
         {profile?.role !== 'admin' && (
       <button
-        type="button"
-        onClick={() =>
-          updateLearningProgress(
-            Number(previewMaterial.week_id),
-            { material_completed: true }
-          )
+        <button
+  type="button"
+  onClick={async () => {
+    const userId = session?.user?.id;
+
+    if (!userId || !previewMaterial) return;
+
+    const { error } = await supabase
+      .from('material_completions')
+      .upsert(
+        {
+          user_id: userId,
+          material_id: previewMaterial.id,
+          week_id: Number(previewMaterial.week_id)
+        },
+        {
+          onConflict: 'user_id,material_id',
+          ignoreDuplicates: true
         }
-      >
-        Tandai Materi Selesai
-      </button>
-    )}
+      );
 
-    <button
-      type="button"
-      onClick={() => {
-        setPreviewMaterial(null);
-        setPreviewUrl('');
-      }}
-    >
-      Tutup Materi
-    </button>
+    if (error) {
+      console.error(error);
+      alert('Materi gagal ditandai selesai.');
+      return;
+    }
 
+    await loadMaterialCompletions();
+
+    setPreviewMaterial(null);
+    setPreviewUrl('');
+  }}
+>
+  Tandai Materi Selesai
+</button>
 {previewUrl && (
   <>
     {/\.(png|jpg|jpeg|gif|webp)$/i.test(previewMaterial.file_url) ? (
