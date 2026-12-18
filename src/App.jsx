@@ -2960,8 +2960,6 @@ const handleDeleteMaterial = async (item) => {
                 {index + 1}. {question.questions}
               </label>
 
-              weekQuizzes.some(quiz => quiz.id === selectedQuiz) && (
-
               {['A', 'B', 'C', 'D'].map(option => (
                 <label key={option}>
                   <input
