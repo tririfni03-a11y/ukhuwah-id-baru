@@ -1377,12 +1377,13 @@ const handleDeleteMaterial = async (item) => {
 
       <div className="participant-main">
         <header className="participant-topbar">
-          <button
+<button
   className="participant-sidebar-toggle"
   onClick={() => setSidebarOpen(!sidebarOpen)}
   aria-label="Tampilkan atau sembunyikan menu"
 >
-  ☰
+  <span>☰</span>
+  <span className="sidebar-toggle-text">MENU</span>
 </button>
           <div>
             <div className="participant-topbar-title">🌿 Ruang Kebersamaan</div>
