@@ -1507,7 +1507,7 @@ const handleDeleteMaterial = async (item) => {
           'Mind Mapping',
           'Qiraah Ayat',
           'Qiraah Hadis',
-          'PPT',
+          'Slide Materi',
           'Video Penjelasan Materi',
           'Kisah Inspiratif',
           'Video Role Playing',
@@ -2283,7 +2283,7 @@ const handleDeleteMaterial = async (item) => {
         <h3>02. Pelajari Materi Pembelajaran</h3>
         <p>
           Pada Minggu 2–7, pelajari materi secara berurutan:
-          mind mapping, qiraah ayat, qiraah hadis, PPT,
+          mind mapping, qiraah ayat, qiraah hadis, Slide Materi,
           video penjelasan materi, kisah inspiratif,
           video role playing, dan studi kasus.
         </p>
@@ -2554,7 +2554,7 @@ const handleDeleteMaterial = async (item) => {
             'Mind Mapping',
             'Qiraah Ayat',
             'Qiraah Hadis',
-            'PPT',
+            'Slide Materi',
             'Video Penjelasan Materi',
             'Kisah Inspiratif',
             'Video Role Playing',
@@ -2828,7 +2828,7 @@ const handleDeleteMaterial = async (item) => {
           'Mind Mapping',
           'Qiraah Ayat',
           'Qiraah Hadis',
-          'PPT',
+          'Slide Materi',
           'Video Penjelasan Materi',
           'Kisah Inspiratif',
           'Video Role Playing',
