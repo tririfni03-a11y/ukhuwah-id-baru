@@ -5679,6 +5679,7 @@ footer {
   }
 }
 
+
 /* =================================
    PANDUAN PENGGUNAAN UKHUWAH.ID
 ================================= */
@@ -5686,16 +5687,17 @@ footer {
 .public-guide {
   max-width: 1150px;
   margin: 65px auto;
-  padding: 45px 28px;
-  background: linear-gradient(145deg, #edf4ed, #e4eee6);
+  padding: 48px 30px;
+  background: linear-gradient(145deg, #edf5ef, #e3eee6);
   border: 1px solid rgba(33, 79, 66, 0.13);
   border-radius: 28px;
   scroll-margin-top: 30px;
+  box-shadow: 0 12px 35px rgba(25, 60, 45, 0.06);
 }
 
 .public-guide-heading {
   max-width: 700px;
-  margin: 0 auto 35px;
+  margin: 0 auto 38px;
   text-align: center;
 }
 
@@ -5708,53 +5710,110 @@ footer {
 
 .public-guide-heading p {
   color: #64766b;
-  line-height: 1.7;
+  line-height: 1.8;
 }
 
 .public-guide-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
+  gap: 22px;
 }
 
 .public-guide-card {
-  padding: 26px;
-  background: #fff;
+  position: relative;
+  overflow: hidden;
+  padding: 28px;
+  background: linear-gradient(145deg, #ffffff, #f7faf6);
   border: 1px solid rgba(33, 79, 66, 0.12);
-  border-radius: 20px;
+  border-radius: 22px;
   box-shadow: 0 8px 24px rgba(25, 60, 45, 0.07);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.public-guide-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, #176044, #c5a66a);
 }
 
 .public-guide-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 13px 28px rgba(25, 60, 45, 0.12);
+  transform: translateY(-6px);
+  box-shadow: 0 15px 30px rgba(25, 60, 45, 0.13);
 }
 
 .public-guide-card span {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 13px;
-  background: #e9dfc5;
-  color: #725a2c;
+  width: 46px;
+  height: 46px;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #176044, #4f8063);
+  color: #ffffff;
+  font-size: 0.95rem;
   font-weight: 800;
+  box-shadow: 0 5px 13px rgba(23, 96, 68, 0.18);
 }
 
 .public-guide-card h3 {
-  margin: 17px 0 9px;
+  margin: 19px 0 10px;
   color: #214f42;
-  font-size: 1.08rem;
+  font-size: 1.12rem;
+  font-weight: 800;
 }
 
 .public-guide-card p {
   margin: 0;
   color: #68786f;
   font-size: 0.94rem;
-  line-height: 1.7;
+  line-height: 1.8;
 }
+
+/* TOMBOL HERO */
+
+.hero-button-group {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.hero-button-group .hero-login-button,
+.hero-button-group .hero-guide-button {
+  width: auto;
+  min-width: 220px;
+  min-height: 51px;
+  margin-top: 8px;
+  padding: 0 25px;
+  border: 0;
+  border-radius: 11px;
+  background: linear-gradient(110deg, #176044, #4f8063);
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 5px 15px rgba(23, 96, 68, 0.15);
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+.hero-button-group .hero-login-button:hover,
+.hero-button-group .hero-guide-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 9px 22px rgba(23, 96, 68, 0.23);
+}
+
+/* RESPONSIVE */
 
 @media (max-width: 760px) {
   .public-guide-grid {
@@ -5771,41 +5830,14 @@ footer {
   .public-guide-grid {
     grid-template-columns: 1fr;
   }
-}
-.hero-button-group {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 14px;
-  flex-wrap: wrap;
-}
 
-.hero-guide-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 14px 25px;
-  border: 1px solid #c5a66a;
-  border-radius: 999px;
-  color: #214f42;
-  background: rgba(255, 255, 255, 0.9);
-  font-weight: 700;
-  text-decoration: none;
-  transition: all 0.25s ease;
-}
-
-.hero-guide-button:hover {
-  background: #e9dfc5;
-  transform: translateY(-2px);
-}
-
-@media (max-width: 520px) {
   .hero-button-group {
+    width: 100%;
     flex-direction: column;
   }
 
-  .hero-button-group button,
-  .hero-guide-button {
+  .hero-button-group .hero-login-button,
+  .hero-button-group .hero-guide-button {
     width: 100%;
   }
 }
