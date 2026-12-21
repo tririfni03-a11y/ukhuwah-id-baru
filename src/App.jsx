@@ -3480,12 +3480,7 @@ const handleDeleteMaterial = async (item) => {
             Belajar peduli. Tumbuh bersama. Saling menghargai.
           </div>
 
-          <button
-            className="primary-button hero-login-button"
-            type="button"
-            onClick={openLogin}
-          >
-<div className="hero-button-group">
+         <div className="hero-button-group">
   <button
     className="primary-button hero-login-button"
     type="button"
@@ -3644,9 +3639,7 @@ const handleDeleteMaterial = async (item) => {
         <div className="comic-action">
           <button
             className="primary-button"
-            type="button"
-            onClick={openLogin}
-          >
+            
             Mulai Perjalanan Belajar
           </button>
         </div>
