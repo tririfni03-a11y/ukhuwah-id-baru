@@ -1248,8 +1248,10 @@ if (session) {
   '⚠️', '🛡️', '🌱', '🏆'
 ];
 
+
 const participantMenuItems = [
   { name: 'Beranda', icon: '⌂' },
+  { name: 'Petunjuk Penggunaan', icon: 'ⓘ' },
   { name: 'Pembelajaran', icon: '▤' },
   { name: 'Perpustakaan Materi', icon: '▣' },
   { name: 'Pengumpulan Tugas', icon: '➤' },
@@ -2388,7 +2390,88 @@ const handleDeleteMaterial = async (item) => {
   </>
 )}
 
-         
+ 
+{activeMenu === 'Petunjuk Penggunaan' && (
+  <div className="participant-guide-section">
+    <div className="participant-guide-heading">
+      <span className="participant-eyebrow">
+        PANDUAN PESERTA UKHUWAH.ID
+      </span>
+      <h2>Petunjuk Penggunaan</h2>
+      <p>
+        Ikuti panduan berikut agar perjalanan belajarmu
+        selama delapan minggu berjalan dengan baik.
+      </p>
+    </div>
+
+    <div className="participant-guide-grid">
+      <div className="participant-guide-card">
+        <h3>01. Mulai dari Pengenalan</h3>
+        <p>
+          Awali perjalanan pada Minggu 1 dengan mengenal
+          platform UKHUWAH.ID, tujuan pembelajaran,
+          aturan, dan komitmen membangun pertemanan positif.
+        </p>
+      </div>
+
+      <div className="participant-guide-card">
+        <h3>02. Pelajari Materi Pembelajaran</h3>
+        <p>
+          Pada Minggu 2–7, pelajari materi secara berurutan:
+          mind mapping, qiraah ayat, qiraah hadis, PPT,
+          video penjelasan materi, kisah inspiratif,
+          video role playing, dan studi kasus.
+        </p>
+      </div>
+
+      <div className="participant-guide-card">
+        <h3>03. Kerjakan dan Kumpulkan Tugas</h3>
+        <p>
+          Baca studi kasus, pahami permasalahannya,
+          ikuti instruksi tugas, kemudian kumpulkan
+          jawaban melalui menu Pengumpulan Tugas.
+        </p>
+      </div>
+
+      <div className="participant-guide-card">
+        <h3>04. Kerjakan Kuis</h3>
+        <p>
+          Setelah menyelesaikan dan mengumpulkan tugas
+          pada minggu yang sama, kerjakan kuis untuk
+          mengukur pemahamanmu terhadap materi.
+        </p>
+      </div>
+
+      <div className="participant-guide-card">
+        <h3>05. Isi Refleksi Diri</h3>
+        <p>
+          Pada Minggu 2–7, tuliskan refleksi secara jujur
+          mengenai pengalaman, pemahaman, dan hal yang
+          kamu pelajari setiap minggu.
+        </p>
+      </div>
+
+      <div className="participant-guide-card">
+        <h3>06. Evaluasi dan Refleksi Akhir</h3>
+        <p>
+          Pada Minggu 8, ikuti kegiatan evaluasi dan
+          refleksi akhir sebagai penutup rangkaian
+          pembelajaran UKHUWAH.ID.
+        </p>
+      </div>
+
+      <div className="participant-guide-card">
+        <h3>07. Pantau Progres dan Sertifikat</h3>
+        <p>
+          Pantau perkembangan belajarmu melalui menu Progres.
+          Selesaikan seluruh persyaratan Minggu 1–8
+          untuk memenuhi ketentuan akses sertifikat.
+        </p>
+      </div>
+    </div>
+  </div>
+)}
+        
 {activeMenu === 'Pembelajaran' && (
   <>
     <div className="learning-hero">
