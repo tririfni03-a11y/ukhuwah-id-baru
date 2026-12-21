@@ -5958,3 +5958,116 @@ footer {
     grid-template-columns: 1fr;
   }
 }
+
+/* ===== PETUNJUK PENGGUNAAN PESERTA ===== */
+
+.participant-guide-section {
+  position: relative;
+  padding: 42px;
+  margin: 24px 0;
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at top right, rgba(190, 211, 188, 0.35), transparent 38%),
+    linear-gradient(135deg, #f8fbf6, #edf4ec);
+  border: 1px solid rgba(48, 91, 68, 0.12);
+  box-shadow: 0 14px 40px rgba(28, 65, 46, 0.08);
+}
+
+.participant-guide-section .participant-guide-heading {
+  max-width: 720px;
+  margin: 0 auto 34px;
+  text-align: center;
+}
+
+.participant-guide-section .participant-guide-heading .eyebrow {
+  display: inline-block;
+  padding: 8px 17px;
+  border-radius: 30px;
+  background: #dceadd;
+  color: #286044;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.participant-guide-section .participant-guide-heading h2 {
+  margin: 18px 0 12px;
+  color: #174b37;
+  font-size: clamp(25px, 4vw, 36px);
+  font-weight: 800;
+  letter-spacing: -0.8px;
+}
+
+.participant-guide-section .participant-guide-heading p {
+  color: #63796a;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.participant-guide-section .participant-guide-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.participant-guide-section .participant-guide-card {
+  position: relative;
+  padding: 26px;
+  overflow: hidden;
+  border: 1px solid rgba(49, 100, 69, 0.13);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 8px 22px rgba(35, 73, 49, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.participant-guide-section .participant-guide-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(35, 73, 49, 0.13);
+}
+
+.participant-guide-section .participant-guide-card > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 43px;
+  height: 43px;
+  margin-bottom: 17px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #245d43, #76a47d);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 800;
+  box-shadow: 0 5px 12px rgba(36, 93, 67, 0.2);
+}
+
+.participant-guide-section .participant-guide-card h3 {
+  margin: 0 0 11px;
+  color: #214d37;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.participant-guide-section .participant-guide-card p {
+  margin: 0;
+  color: #68796e;
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+@media (max-width: 700px) {
+  .participant-guide-section {
+    padding: 24px 17px;
+    border-radius: 20px;
+  }
+
+  .participant-guide-section .participant-guide-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .participant-guide-section .participant-guide-card {
+    padding: 21px;
+  }
+}
