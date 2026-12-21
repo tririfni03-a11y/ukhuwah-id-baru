@@ -6153,3 +6153,18 @@ footer {
 .participant-sidebar-toggle:hover {
   background: #164b37;
 }
+.participant-sidebar-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: auto;
+  padding: 0 15px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.sidebar-toggle-text {
+  font-size: 13px;
+  letter-spacing: 1px;
+}
