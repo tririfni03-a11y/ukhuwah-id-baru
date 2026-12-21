@@ -2164,6 +2164,56 @@ const handleDeleteMaterial = async (item) => {
       </div>
     </div>
 
+    <section className="participant-guide">
+  <div className="participant-guide-heading">
+    <span className="participant-eyebrow">
+      PANDUAN PESERTA
+    </span>
+    <h2>Mulai Perjalanan Belajarmu</h2>
+    <p>
+      Ikuti enam langkah berikut agar penggunaan
+      platform UKHUWAH.ID lebih mudah dan terarah.
+    </p>
+  </div>
+
+  <div className="participant-guide-grid">
+    <div className="participant-guide-card">
+      <span>01</span>
+      <h3>Lengkapi Profil</h3>
+      <p>Periksa identitas dan pastikan informasi profilmu sudah sesuai.</p>
+    </div>
+
+    <div className="participant-guide-card">
+      <span>02</span>
+      <h3>Pilih Pembelajaran</h3>
+      <p>Masuk ke menu Pembelajaran dan ikuti materi sesuai urutan minggu.</p>
+    </div>
+
+    <div className="participant-guide-card">
+      <span>03</span>
+      <h3>Pelajari Materi</h3>
+      <p>Baca dan pelajari seluruh materi yang tersedia pada setiap minggu.</p>
+    </div>
+
+    <div className="participant-guide-card">
+      <span>04</span>
+      <h3>Kumpulkan Tugas</h3>
+      <p>Kerjakan dan kirimkan tugas sesuai petunjuk yang diberikan.</p>
+    </div>
+
+    <div className="participant-guide-card">
+      <span>05</span>
+      <h3>Kerjakan Kuis</h3>
+      <p>Ikuti kuis setelah menyelesaikan tugas pada minggu terkait.</p>
+    </div>
+
+    <div className="participant-guide-card">
+      <span>06</span>
+      <h3>Pantau Progres</h3>
+      <p>Lihat perkembangan dan penyelesaian pembelajaranmu melalui menu Progres.</p>
+    </div>
+  </div>
+</section>
     
 <div className="participant-values">
   {values.map((value) => (
