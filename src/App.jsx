@@ -3637,12 +3637,14 @@ const handleDeleteMaterial = async (item) => {
         </div>
 
         <div className="comic-action">
-          <button
-            className="primary-button"
-            
-            Mulai Perjalanan Belajar
-          </button>
-        </div>
+  <button
+    className="primary-button"
+    type="button"
+    onClick={openLogin}
+  >
+    Mulai Perjalanan Belajar
+  </button>
+</div>
       </section>
 
       {showLogin && (
