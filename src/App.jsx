@@ -3485,11 +3485,74 @@ const handleDeleteMaterial = async (item) => {
             type="button"
             onClick={openLogin}
           >
-            Masuk ke UKHUWAH.ID
-          </button>
+<div className="hero-button-group">
+  <button
+    className="primary-button hero-login-button"
+    type="button"
+    onClick={openLogin}
+  >
+    Masuk ke UKHUWAH.ID
+  </button>
+
+  <a
+    className="hero-guide-button"
+    href="#panduan-penggunaan"
+  >
+    Petunjuk Penggunaan
+  </a>
+</div>
         </div>
       </section>
+        
+      <section className="public-guide" id="panduan-penggunaan">
+  <div className="public-guide-heading">
+    <span className="eyebrow">PANDUAN PENGGUNAAN</span>
+    <h2>Mulai Perjalanan Belajarmu</h2>
+    <p>
+      Ikuti langkah-langkah berikut untuk menggunakan
+      platform UKHUWAH.ID dengan mudah dan terarah.
+    </p>
+  </div>
 
+  <div className="public-guide-grid">
+    <article className="public-guide-card">
+      <span>01</span>
+      <h3>Daftar Akun</h3>
+      <p>Buat akun UKHUWAH.ID melalui menu pendaftaran.</p>
+    </article>
+
+    <article className="public-guide-card">
+      <span>02</span>
+      <h3>Masuk ke Platform</h3>
+      <p>Login menggunakan akun yang telah didaftarkan.</p>
+    </article>
+
+    <article className="public-guide-card">
+      <span>03</span>
+      <h3>Pelajari Materi</h3>
+      <p>Ikuti pembelajaran sesuai urutan minggu yang tersedia.</p>
+    </article>
+
+    <article className="public-guide-card">
+      <span>04</span>
+      <h3>Kerjakan Tugas</h3>
+      <p>Selesaikan dan kumpulkan tugas sesuai petunjuk.</p>
+    </article>
+
+    <article className="public-guide-card">
+      <span>05</span>
+      <h3>Ikuti Kuis</h3>
+      <p>Kerjakan kuis setelah menyelesaikan tugas mingguan.</p>
+    </article>
+
+    <article className="public-guide-card">
+      <span>06</span>
+      <h3>Pantau Progres</h3>
+      <p>Pantau perkembangan belajarmu melalui menu Progres.</p>
+    </article>
+  </div>
+</section>
+        
       <section className="comic-section">
         <div className="comic-heading">
           <span className="eyebrow">CERITA DAN REFLEKSI</span>
