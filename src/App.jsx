@@ -94,6 +94,7 @@ export default function App() {
   const [profile, setProfile] = useState(null);
   const [profileLoading, setProfileLoading] = useState(true);
   const [activeMenu, setActiveMenu] = useState('Beranda');
+  const [sidebarOpen, setSidebarOpen] = useState(true);
   const [selectedWeek, setSelectedWeek] = useState(1);
   const [materials, setMaterials] = useState([]);
   const [reflectionText, setReflectionText] = useState('');
@@ -1346,7 +1347,7 @@ const handleDeleteMaterial = async (item) => {
 
   return (
     <main className="participant-dashboard">
-      <aside className="participant-sidebar">
+      <aside className={`participant-sidebar ${sidebarOpen ? '' : 'sidebar-hidden'}`}>
         <div className="participant-brand">
           <h2>🌿 UKHUWAH.ID</h2>
           <p>Ruang Kebersamaan</p>
@@ -1376,6 +1377,13 @@ const handleDeleteMaterial = async (item) => {
 
       <div className="participant-main">
         <header className="participant-topbar">
+          <button
+  className="participant-sidebar-toggle"
+  onClick={() => setSidebarOpen(!sidebarOpen)}
+  aria-label="Tampilkan atau sembunyikan menu"
+>
+  ☰
+</button>
           <div>
             <div className="participant-topbar-title">🌿 Ruang Kebersamaan</div>
             <div className="participant-topbar-subtitle">
