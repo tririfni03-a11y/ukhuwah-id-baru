@@ -3499,51 +3499,72 @@ const handleDeleteMaterial = async (item) => {
         </div>
       </section>
         
-      <section className="public-guide" id="panduan-penggunaan">
+      
+<section className="public-guide" id="panduan-penggunaan">
   <div className="public-guide-heading">
     <span className="eyebrow">PANDUAN PENGGUNAAN</span>
     <h2>Mulai Perjalanan Belajarmu</h2>
     <p>
-      Ikuti langkah-langkah berikut untuk menggunakan
-      platform UKHUWAH.ID dengan mudah dan terarah.
+      Ikuti enam langkah berikut untuk mendaftar dan masuk
+      ke platform pembelajaran UKHUWAH.ID.
     </p>
   </div>
 
   <div className="public-guide-grid">
     <article className="public-guide-card">
       <span>01</span>
-      <h3>Daftar Akun</h3>
-      <p>Buat akun UKHUWAH.ID melalui menu pendaftaran.</p>
+      <h3>Klik Masuk</h3>
+      <p>
+        Pada halaman utama UKHUWAH.ID, klik tombol
+        Masuk ke UKHUWAH.ID untuk membuka halaman login.
+      </p>
     </article>
 
     <article className="public-guide-card">
       <span>02</span>
-      <h3>Masuk ke Platform</h3>
-      <p>Login menggunakan akun yang telah didaftarkan.</p>
+      <h3>Daftar Sekarang</h3>
+      <p>
+        Jika belum memiliki akun, klik tombol Daftar Sekarang
+        untuk memulai proses pendaftaran.
+      </p>
     </article>
 
     <article className="public-guide-card">
       <span>03</span>
-      <h3>Pelajari Materi</h3>
-      <p>Ikuti pembelajaran sesuai urutan minggu yang tersedia.</p>
+      <h3>Isi Data Pendaftaran</h3>
+      <p>
+        Masukkan seluruh data yang diminta dengan benar
+        dan lengkap, kemudian klik tombol Daftar.
+      </p>
     </article>
 
     <article className="public-guide-card">
       <span>04</span>
-      <h3>Kerjakan Tugas</h3>
-      <p>Selesaikan dan kumpulkan tugas sesuai petunjuk.</p>
+      <h3>Konfirmasi Email</h3>
+      <p>
+        Periksa email yang digunakan saat mendaftar.
+        Buka pesan konfirmasi, lalu klik Confirm Email Address.
+      </p>
     </article>
 
     <article className="public-guide-card">
       <span>05</span>
-      <h3>Ikuti Kuis</h3>
-      <p>Kerjakan kuis setelah menyelesaikan tugas mingguan.</p>
+      <h3>Kembali dan Login</h3>
+      <p>
+        Buka kembali UKHUWAH.ID. Klik tombol Masuk
+        yang berada di bawah tombol Daftar Sekarang.
+        Masukkan email dan kata sandi yang telah didaftarkan.
+      </p>
     </article>
 
     <article className="public-guide-card">
       <span>06</span>
-      <h3>Pantau Progres</h3>
-      <p>Pantau perkembangan belajarmu melalui menu Progres.</p>
+      <h3>Mulai Pembelajaran</h3>
+      <p>
+        Klik tombol Masuk. Jika login berhasil,
+        kamu akan diarahkan ke halaman selanjutnya
+        untuk memulai pembelajaran.
+      </p>
     </article>
   </div>
 </section>
